@@ -62,3 +62,37 @@
 @media (max-width: 440px) {
   .formRow { grid-template-columns: 1fr; }
 }
+
+.workflow div { position: relative; padding-inline-start: 25px; }
+.workflow div::before {
+  content: '';
+  position: absolute;
+  inset: 20px auto auto 0;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #e5b971;
+  border-radius: 50%;
+  background: #282117;
+}
+.workflow div:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset: 30px auto -20px 4px;
+  width: 1px;
+  background: #685234;
+}
+.discoveryPhoto {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin-top: 24px;
+  border-radius: 5px;
+  background: #25201a;
+}
+.discoveryPhoto img { object-fit: cover; object-position: center 44%; }
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: background-color .2s ease, box-shadow .2s ease; }
+  .button:hover { box-shadow: 0 4px 20px #e5b97124; }
+  .hero > div { animation: appear .45s ease-out both; }
+  @keyframes appear { from { opacity: 0; transform: translateY(5px); } }
+}

@@ -50,7 +50,7 @@ export default function Home() {
             <h2 id="work-title">Routing enquiries from Instagram</h2>
             <p>People message my business about consultations and courses. The workflow handles approved keyword replies and routes other messages to a draft for review.</p>
           </div>
-          <dl>
+          <dl className={styles.workflow} aria-label="How the enquiry workflow works">
             <div><dt>Intake</dt><dd>Check incoming messages for approved keywords.</dd></div>
             <div><dt>Reply</dt><dd>Use a predefined response for known requests.</dd></div>
             <div><dt>Review</dt><dd>Queue other replies as drafts so a person can review them.</dd></div>
@@ -63,6 +63,9 @@ export default function Home() {
             <h2 id="discovery-title">Which task would you take off your team’s plate?</h2>
             <p>Bring one recurring task. We’ll discuss how it works today, where it gets stuck, and whether automation is worth exploring.</p>
             <p>Share a few details and I’ll follow up by email to arrange a time.</p>
+            <div className={styles.discoveryPhoto}>
+              <Image src="/images/card-consultation.png" alt="Ashkan Faraa reviewing notes at his desk" fill sizes="(max-width: 740px) 90vw, 420px" />
+            </div>
           </div>
           <DiscoveryForm />
         </section>
