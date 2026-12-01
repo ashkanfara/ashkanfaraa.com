@@ -32,10 +32,11 @@ export async function POST(request: Request) {
   if (input.website) return Response.json({ error: 'Invalid form submission.' }, { status: 422 })
 
   // An already-open page from the previous build can still submit its original form.
-  const legacy = input.preferredTime === undefined
+  const preparation = input.kind === 'preparation'
+  const legacy = !preparation && input.preferredTime === undefined
   const limits = legacy
     ? { ...contactLimits, ...legacyLimits }
-    : { ...contactLimits, preferredTime: 150 }
+    : preparation ? { ...contactLimits, workflow: 1300 } : { ...contactLimits, preferredTime: 150 }
   const fields: Record<string, string> = {}
   for (const [field, limit] of Object.entries(limits)) {
     const value = input[field]
@@ -49,6 +50,16 @@ export async function POST(request: Request) {
   if (typeof notes !== 'string' || notes.trim().length > 1300) {
     return Response.json({ error: 'Keep your notes within 1,300 characters.' }, { status: 422 })
   }
+  if (preparation) {
+    for (const [field, limit] of Object.entries({ business: 120, role: 100, timing: 40 })) {
+      const value = input[field]
+      if (value === undefined || value === '') continue
+      if (typeof value !== 'string' || value.trim().length > limit || (field === 'timing' && !timeframes.includes(value))) {
+        return Response.json({ error: 'Check the optional business details.' }, { status: 422 })
+      }
+      fields[field] = value.trim()
+    }
+  }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fields.email) || (legacy && !timeframes.includes(fields.timing))) {
     return Response.json({ error: 'Check your email address and requested time.' }, { status: 422 })
   }
@@ -59,10 +70,11 @@ export async function POST(request: Request) {
   }
 
   try {
-    const details = legacy
-      ? [`Business: ${fields.business}`, `Role: ${fields.role}`, `Timeframe: ${fields.timing}`]
+    const details = legacy || preparation
+      ? [fields.business && `Business: ${fields.business}`, fields.role && `Role: ${fields.role}`, fields.timing && `Timeframe: ${fields.timing}`]
       : [`Preferred meeting time: ${fields.preferredTime}`]
-    const reason = ['AI consulting · Free 20-minute discovery call', ...details, notes.trim()]
+    const title = preparation ? 'AI consulting · Discovery call preparation' : 'AI consulting · Free 20-minute discovery call'
+    const reason = [title, ...details, notes.trim()]
       .filter(Boolean).join('\n')
     await createConsultationApp({ name: fields.name, email: fields.email, instagram: '', reason }, 'discovery')
     return Response.json({ ok: true }, { status: 201 })

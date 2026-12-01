@@ -4,38 +4,40 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { clarityEvent, clarityTag } from '@/lib/clarity'
 import styles from '@/app/consulting.module.css'
 
-export function DiscoveryLink({ children }: { children: ReactNode }) {
-  return <a className={styles.button} href="#discovery" onClick={() => clarityEvent('discovery_cta_clicked')}>{children}</a>
+export function DiscoveryLink({ children, bookingUrl }: { children: ReactNode; bookingUrl?: string }) {
+  return <a className={styles.button} href={bookingUrl ?? '#discovery'} onClick={() => {
+    clarityEvent(bookingUrl ? 'discovery_booking_started' : 'discovery_cta_clicked')
+  }}>{children}</a>
 }
 
-export function DiscoveryForm() {
+export function DiscoveryAttribution() {
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const host = document.referrer ? new URL(document.referrer).hostname : ''
+    if (params.get('utm_source')?.toLowerCase() === 'linkedin' || host === 'linkedin.com' || host.endsWith('.linkedin.com')) {
+      clarityTag('discovery_traffic_source', 'linkedin')
+    }
+  }, [])
+  return null
+}
+
+export function DiscoveryForm({ preparation = false }: { preparation?: boolean }) {
   const pending = useRef(false)
   const started = useRef(false)
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [error, setError] = useState('')
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    let linkedinReferrer = false
-    if (document.referrer) {
-      const host = new URL(document.referrer).hostname
-      linkedinReferrer = host === 'linkedin.com' || host.endsWith('.linkedin.com')
-    }
-    if (params.get('utm_source')?.toLowerCase() === 'linkedin' || linkedinReferrer) {
-      clarityTag('discovery_traffic_source', 'linkedin')
-    }
-  }, [])
-
   function recordStart() {
     if (started.current) return
     started.current = true
-    clarityEvent('discovery_request_started')
+    if (!preparation) clarityEvent('discovery_request_started')
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (pending.current) return
     const data = Object.fromEntries(new FormData(event.currentTarget))
+    if (preparation) data.kind = 'preparation'
     pending.current = true
     setStatus('sending')
     try {
@@ -51,7 +53,7 @@ export function DiscoveryForm() {
         return
       }
       setStatus('sent')
-      clarityEvent('discovery_request_received')
+      clarityEvent(preparation ? 'discovery_preparation_received' : 'discovery_request_received')
     } catch {
       setError('Please try again or email info@ashkanfaraa.com.')
       setStatus('error')
@@ -63,28 +65,50 @@ export function DiscoveryForm() {
   return (
     <div className={styles.formPanel}>
       <p role="status" className={status === 'sent' ? styles.confirmation : undefined}>
-        {status === 'sent' && 'Request received. I’ll email you to confirm a time for your free 20-minute call.'}
+        {status === 'sent' && (preparation ? 'Thanks. I’ll read your notes before our call.' : 'Request received. I’ll email you to confirm a time for your free 20-minute call.')}
       </p>
       {status !== 'sent' && (
         <form onSubmit={submit} onChange={recordStart} className={styles.form} data-clarity-mask="true">
-          <p>Suggest a time that suits you. I’ll confirm by email.</p>
+          <p>{preparation ? 'Use the email address from your booking.' : 'Suggest a time that suits you. I’ll confirm by email.'}</p>
           <div className={styles.formRow}>
             <label>Name<input name="name" autoComplete="name" maxLength={100} required /></label>
             <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
           </div>
-          <label>Preferred meeting time, including time zone
-            <input name="preferredTime" maxLength={150} required placeholder="e.g. Thursday morning, Melbourne time" />
-          </label>
-          <label>What would you like help with? (optional)
-            <textarea name="workflow" rows={3} maxLength={1300} />
-          </label>
+          {preparation ? (
+            <>
+              <div className={styles.formRow}>
+                <label>Business<input name="business" autoComplete="organization" maxLength={120} /></label>
+                <label>Your role<input name="role" autoComplete="organization-title" maxLength={100} /></label>
+              </div>
+              <label>What repeats, and how often?
+                <textarea name="workflow" rows={4} maxLength={1300} required />
+              </label>
+              <label>When would you like to start?
+                <select name="timing" defaultValue="">
+                  <option value="">Select a timeframe (optional)</option>
+                  <option>Within a month</option>
+                  <option>In one to three months</option>
+                  <option>Just exploring</option>
+                </select>
+              </label>
+            </>
+          ) : (
+            <>
+              <label>Preferred meeting time, including time zone
+                <input name="preferredTime" maxLength={150} required placeholder="e.g. Thursday morning, Melbourne time" />
+              </label>
+              <label>What would you like help with? (optional)
+                <textarea name="workflow" rows={3} maxLength={1300} />
+              </label>
+            </>
+          )}
           <div className={styles.trap} aria-hidden="true">
             <label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
           </div>
           <p className={styles.formNote}>I’ll use these details to respond. Please leave out confidential information.</p>
           {status === 'error' && <p role="alert" className={styles.error}>{error}</p>}
           <button className={styles.button} type="submit" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Sending…' : 'Book my free call'}
+            {status === 'sending' ? 'Sending…' : preparation ? 'Send my notes' : 'Request my free call'}
           </button>
         </form>
       )}

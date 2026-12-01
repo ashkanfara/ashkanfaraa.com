@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { DiscoveryForm, DiscoveryLink } from '@/components/sections/DiscoveryForm'
+import { DiscoveryAttribution, DiscoveryForm, DiscoveryLink } from '@/components/sections/DiscoveryForm'
 import styles from './consulting.module.css'
 
 export const metadata: Metadata = {
@@ -25,9 +25,9 @@ const projects = [
 ]
 
 const steps = [
-  ['Find the bottleneck', 'We pick a recurring task and agree what a better process would look like.'],
-  ['Build and test', 'I connect your tools and test the workflow with the people who use it.'],
-  ['Keep it working', 'I can help monitor the workflow and adjust it as your business changes.'],
+  ['Discover', 'We pick a recurring task and agree what a better process would look like.'],
+  ['Build', 'We agree on the scope. I connect your tools and test the workflow with your team, including any approval steps.'],
+  ['Improve', 'We review how the workflow is working. I can maintain it and help you expand when you’re ready.'],
 ]
 
 const faqs = [
@@ -37,9 +37,22 @@ const faqs = [
   ['Can my team approve important actions?', 'Yes. We can design approval steps for sensitive actions, such as sending customer replies or changing a business record.'],
 ]
 
+function getBookingUrl() {
+  try {
+    const url = new URL(process.env.DISCOVERY_BOOKING_URL ?? '')
+    if (url.protocol === 'https:' && !url.username && !url.password) return url.href
+  } catch {
+    // The request form remains available when no scheduling page is configured.
+  }
+  return null
+}
+
 export default function Home() {
+  const bookingUrl = getBookingUrl()
+  const callLabel = bookingUrl ? 'Book a free 20-minute call' : 'Request a free 20-minute call'
   return (
     <main id="main-content" className={styles.page}>
+      <DiscoveryAttribution />
       <div className={styles.shell}>
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
@@ -47,7 +60,7 @@ export default function Home() {
             <h1 id="hero-title">Less busywork.<br /><em>More business.</em></h1>
             <p className={styles.lead}>I help businesses save time, reduce manual work and grow with practical AI and automation solutions.</p>
             <div className={styles.actions}>
-              <DiscoveryLink>Book a free 20-minute call</DiscoveryLink>
+              <DiscoveryLink>{callLabel}</DiscoveryLink>
               <a className={styles.textLink} href="#work">See what’s possible</a>
             </div>
             <p className={styles.reassurance}>No pressure. No obligation. Just a conversation about your business.</p>
@@ -115,7 +128,7 @@ export default function Home() {
             <h2 id="about-title">I’m Ashkan Faraa.</h2>
             <p>I work directly with business owners and operations teams. My job is to understand what slows your team down and help you build a simpler way to do the work.</p>
             <p>I’m based in Melbourne and work with teams online.</p>
-            <DiscoveryLink>Book a free 20-minute call</DiscoveryLink>
+            <DiscoveryLink>{callLabel}</DiscoveryLink>
           </div>
         </section>
 
@@ -129,15 +142,21 @@ export default function Home() {
         <section id="discovery" className={styles.discovery} aria-labelledby="discovery-title">
           <div>
             <p className={styles.eyebrow}>Free 20-minute discovery call</p>
-            <h2 id="discovery-title">Let’s find out what’s possible for your business.</h2>
+            <h2 id="discovery-title">Discover what AI could do for your business.</h2>
             <ul>
               <li>Talk about the tasks that take up too much of your time.</li>
               <li>Identify where AI and automation could help.</li>
               <li>Discuss practical next steps.</li>
             </ul>
-            <p>No technical knowledge required. No obligation to proceed.</p>
+            <p>No technical knowledge required. No obligation to proceed. You’ll leave with practical ideas tailored to your business.</p>
           </div>
-          <DiscoveryForm />
+          {bookingUrl ? (
+            <div className={styles.formPanel}>
+              <p>Choose an available time in the calendar and confirm with your name and email.</p>
+              <DiscoveryLink bookingUrl={bookingUrl}>Book my free call</DiscoveryLink>
+              <p className={styles.formNote}>Already booked? <a className={styles.textLink} href="/en/discovery/preparation">Share a few details before we meet</a> (optional).</p>
+            </div>
+          ) : <DiscoveryForm />}
         </section>
 
         <footer className={styles.footer}>

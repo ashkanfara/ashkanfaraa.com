@@ -98,3 +98,7 @@
   .header :global(.brand > span) { font-size: .82rem; }
   .header :global(.brand small) { font-size: .54rem; }
 }
+
+.form select { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #89988f; border-radius: 3px; background: #fff; color: var(--ink); }
+.formPanel > .button { margin-block: 14px; }
+.page h1.prepTitle { font-size: clamp(2.1rem, 5vw, 4rem); }
