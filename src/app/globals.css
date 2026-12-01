@@ -77,9 +77,9 @@
 .closing-section .button-primary { margin-top: 27px; }
 main:not(.home-page) > section { max-width: 1200px; margin-inline: auto; }
 main p[style*="opacity"] { opacity: 1 !important; }
-html[lang="en"] main:not(.home-page) h1 { font-family: Georgia,'Times New Roman',serif; font-weight: 400 !important; }
+html[lang="en"] main:not(.home-page) h1 { font-family: inherit; font-weight: 800 !important; }
 footer > div { max-width: 1320px; margin-inline: auto; }
-html[lang="en"] body { font-family: Arial,Helvetica,sans-serif; --leading-body: 1.75; }
+html[lang="en"] body { font-family: var(--font-manrope),Arial,Helvetica,sans-serif; --leading-body: 1.75; }
 html[lang="fa"] .hero-copy h1 { font-family: var(--font-vazirmatn),Tahoma,sans-serif; max-width: 15ch; font-size: clamp(30px,3.3vw,48px); line-height: 1.5; letter-spacing: -.025em; }
 html[lang="fa"] .approach-section h2, html[lang="fa"] .section-heading h2, html[lang="fa"] .closing-section h2 { font-family: var(--font-vazirmatn),Tahoma,sans-serif; line-height: 1.65; }
 html[lang="fa"] .portrait-caption > span { font-family: var(--font-vazirmatn),Tahoma,sans-serif; }

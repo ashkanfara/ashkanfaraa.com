@@ -1,6 +1,7 @@
 import { createConsultationApp } from '@/lib/notion-en'
 
-const limits = { name: 100, email: 254, business: 120, role: 100, workflow: 1300, timing: 40 } as const
+const contactLimits = { name: 100, email: 254 }
+const legacyLimits = { business: 120, role: 100, workflow: 1300, timing: 40 }
 const timeframes = ['Within a month', 'In one to three months', 'Just exploring']
 const unavailable = 'Could not submit your request. Please try again or email info@ashkanfaraa.com.'
 
@@ -30,17 +31,26 @@ export async function POST(request: Request) {
   const input = body as Record<string, unknown>
   if (input.website) return Response.json({ error: 'Invalid form submission.' }, { status: 422 })
 
-  const fields = {} as Record<keyof typeof limits, string>
-  for (const field of Object.keys(limits) as (keyof typeof limits)[]) {
+  // An already-open page from the previous build can still submit its original form.
+  const legacy = input.preferredTime === undefined
+  const limits = legacy
+    ? { ...contactLimits, ...legacyLimits }
+    : { ...contactLimits, preferredTime: 150 }
+  const fields: Record<string, string> = {}
+  for (const [field, limit] of Object.entries(limits)) {
     const value = input[field]
-    if (typeof value !== 'string' || !value.trim() || value.trim().length > limits[field]) {
-      return Response.json({ error: 'Check that all fields are complete and within the character limits.' }, { status: 422 })
+    if (typeof value !== 'string' || !value.trim() || value.trim().length > limit) {
+      return Response.json({ error: 'Check that all required fields are complete and within the character limits.' }, { status: 422 })
     }
     fields[field] = value.trim()
   }
 
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fields.email) || !timeframes.includes(fields.timing)) {
-    return Response.json({ error: 'Check your email address and timeframe.' }, { status: 422 })
+  const notes = input.workflow ?? ''
+  if (typeof notes !== 'string' || notes.trim().length > 1300) {
+    return Response.json({ error: 'Keep your notes within 1,300 characters.' }, { status: 422 })
+  }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fields.email) || (legacy && !timeframes.includes(fields.timing))) {
+    return Response.json({ error: 'Check your email address and requested time.' }, { status: 422 })
   }
 
   if (!process.env.NOTION_TOKEN || !process.env.NOTION_CONSULTATION_DB_ID) {
@@ -49,14 +59,11 @@ export async function POST(request: Request) {
   }
 
   try {
-    const reason = [
-      'AI consulting · Free 20-minute discovery call',
-      `Business: ${fields.business}`,
-      `Role: ${fields.role}`,
-      `Timeframe: ${fields.timing}`,
-      '',
-      fields.workflow,
-    ].join('\n')
+    const details = legacy
+      ? [`Business: ${fields.business}`, `Role: ${fields.role}`, `Timeframe: ${fields.timing}`]
+      : [`Preferred meeting time: ${fields.preferredTime}`]
+    const reason = ['AI consulting · Free 20-minute discovery call', ...details, notes.trim()]
+      .filter(Boolean).join('\n')
     await createConsultationApp({ name: fields.name, email: fields.email, instagram: '', reason }, 'discovery')
     return Response.json({ ok: true }, { status: 201 })
   } catch {

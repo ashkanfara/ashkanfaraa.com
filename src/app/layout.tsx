@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Vazirmatn } from "next/font/google";
+import { Manrope, Vazirmatn } from "next/font/google";
 import { Header } from "@/components/layout/SiteHeader";
 import { headers } from 'next/headers';
 import { pageAlternates } from '@/lib/site-locale';
@@ -12,6 +12,8 @@ const vazirmatn = Vazirmatn({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
+
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap', preload: false });
 
 const baseMetadata: Metadata = {
   metadataBase: new URL('https://www.ashkanfaraa.com'),
@@ -48,7 +50,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={locale === 'fa' ? 'rtl' : 'ltr'}
-      className={`${vazirmatn.variable} h-full antialiased`}
+      className={`${vazirmatn.variable} ${locale === 'en' ? manrope.variable : ''} h-full antialiased`}
     >
       <body className="w-full min-h-full bg-background text-foreground">
         <ClarityScript />
