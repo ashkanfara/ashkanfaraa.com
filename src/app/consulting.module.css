@@ -28,7 +28,7 @@
 .heroCopy { min-width: 0; }
 .eyebrow { margin: 0; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-color); font-weight: 800; }
 .page h1, .page h2, .page h3 { font-weight: 800; line-height: 1.08; }
-.page h1 { font-size: clamp(2.55rem, 6vw, 5.85rem); letter-spacing: -.078em; margin-block: 16px 21px; }
+.page h1 { font-size: clamp(2.55rem, 6vw, 5.85rem); letter-spacing: -.062em; margin-block: 16px 21px; }
 .page h1 em { font-style: normal; color: var(--accent-color); }
 .page h2 { font-size: clamp(1.9rem, 4.5vw, 3.65rem); letter-spacing: -.064em; margin-block: 0 21px; max-width: 21ch; }
 .page .eyebrow + h2 { margin-top: 10px; }

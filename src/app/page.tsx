@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { DiscoveryAttribution, DiscoveryForm, DiscoveryLink } from '@/components/sections/DiscoveryForm'
 import styles from './consulting.module.css'
+import { getDiscoveryBookingUrl } from '@/lib/discovery-booking'
 
 export const metadata: Metadata = {
   title: 'Ashkan Faraa | AI Consulting & Business Automation',
@@ -37,18 +38,8 @@ const faqs = [
   ['Can my team approve important actions?', 'Yes. We can design approval steps for sensitive actions, such as sending customer replies or changing a business record.'],
 ]
 
-function getBookingUrl() {
-  try {
-    const url = new URL(process.env.DISCOVERY_BOOKING_URL ?? '')
-    if (url.protocol === 'https:' && !url.username && !url.password) return url.href
-  } catch {
-    // The request form remains available when no scheduling page is configured.
-  }
-  return null
-}
-
 export default function Home() {
-  const bookingUrl = getBookingUrl()
+  const bookingUrl = getDiscoveryBookingUrl()
   const callLabel = bookingUrl ? 'Book a free 20-minute call' : 'Request a free 20-minute call'
   return (
     <main id="main-content" className={styles.page}>
@@ -60,7 +51,7 @@ export default function Home() {
             <h1 id="hero-title">Less busywork.<br /><em>More business.</em></h1>
             <p className={styles.lead}>I help businesses save time, reduce manual work and grow with practical AI and automation solutions.</p>
             <div className={styles.actions}>
-              <DiscoveryLink>{callLabel}</DiscoveryLink>
+              <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
               <a className={styles.textLink} href="#work">See what’s possible</a>
             </div>
             <p className={styles.reassurance}>No pressure. No obligation. Just a conversation about your business.</p>
@@ -128,7 +119,7 @@ export default function Home() {
             <h2 id="about-title">I’m Ashkan Faraa.</h2>
             <p>I work directly with business owners and operations teams. My job is to understand what slows your team down and help you build a simpler way to do the work.</p>
             <p>I’m based in Melbourne and work with teams online.</p>
-            <DiscoveryLink>{callLabel}</DiscoveryLink>
+            <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
           </div>
         </section>
 

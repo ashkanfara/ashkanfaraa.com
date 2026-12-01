@@ -6,7 +6,8 @@ import styles from '@/app/consulting.module.css'
 
 export function DiscoveryLink({ children, bookingUrl }: { children: ReactNode; bookingUrl?: string }) {
   return <a className={styles.button} href={bookingUrl ?? '#discovery'} onClick={() => {
-    clarityEvent(bookingUrl ? 'discovery_booking_started' : 'discovery_cta_clicked')
+    clarityEvent('discovery_cta_clicked')
+    if (bookingUrl) clarityEvent('discovery_booking_started')
   }}>{children}</a>
 }
 
@@ -14,8 +15,20 @@ export function DiscoveryAttribution() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const host = document.referrer ? new URL(document.referrer).hostname : ''
-    if (params.get('utm_source')?.toLowerCase() === 'linkedin' || host === 'linkedin.com' || host.endsWith('.linkedin.com')) {
+    if (params.get('utm_source')?.toLowerCase() !== 'linkedin' && host !== 'linkedin.com' && !host.endsWith('.linkedin.com')) return
+    if (window.clarity) {
       clarityTag('discovery_traffic_source', 'linkedin')
+      return
+    }
+    const timer = window.setInterval(() => {
+      if (!window.clarity) return
+      clarityTag('discovery_traffic_source', 'linkedin')
+      window.clearInterval(timer)
+    }, 250)
+    const stop = window.setTimeout(() => window.clearInterval(timer), 5000)
+    return () => {
+      window.clearInterval(timer)
+      window.clearTimeout(stop)
     }
   }, [])
   return null
