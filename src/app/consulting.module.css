@@ -24,11 +24,11 @@
 .header :global(.menu-toggle), .header :global(.language-link) { border-color: #a6b4a9; }
 .header :global(.site-nav a:hover) { color: #245849; text-decoration: underline; text-underline-offset: .32em; }
 .shell { width: min(1250px, calc(100% - 72px)); margin-inline: auto; }
-.hero { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(22px, 4vw, 58px); align-items: center; padding-bottom: clamp(40px, 7vw, 96px); }
+.hero { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(22px, 3.4vw, 52px); align-items: center; padding-bottom: clamp(40px, 7vw, 96px); }
 .heroCopy { min-width: 0; }
 .eyebrow { margin: 0; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-color); font-weight: 800; }
 .page h1, .page h2, .page h3 { font-weight: 800; line-height: 1.08; }
-.page h1 { font-size: clamp(2.55rem, 6vw, 5.85rem); letter-spacing: -.062em; margin-block: 16px 21px; }
+.page h1 { font-size: clamp(2.5rem, 5.6vw, 5.5rem); letter-spacing: -.062em; margin-block: 16px 21px; }
 .page h1 em { font-style: normal; color: var(--accent-color); }
 .page h2 { font-size: clamp(1.9rem, 4.5vw, 3.65rem); letter-spacing: -.064em; margin-block: 0 21px; max-width: 21ch; }
 .page .eyebrow + h2 { margin-top: 10px; }
@@ -51,8 +51,8 @@
 .problem, .about, .faq, .discovery { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 6vw, 76px); align-items: start; }
 .problem ul, .discovery ul { margin: 0; padding-left: 1.15em; list-style: disc; }
 .problem li, .discovery li { padding-left: .25em; margin-bottom: 8px; }
-.opportunities, .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 28px; margin-top: 24px; }
-.opportunities article, .steps article { border-top: 1px solid var(--rule); padding-top: 16px; }
+.opportunities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 28px; margin-top: 24px; }
+.opportunities article { border-top: 1px solid var(--rule); padding-top: 16px; }
 .workflow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 30px 0 0; padding: 0; color: #f6fff9; background: #22483d; border-radius: 3px; }
 .workflow li { display: grid; gap: 3px; padding: 18px 22px; }
 .workflow li + li { border-inline-start: 1px solid #779388; }
@@ -64,8 +64,6 @@
 .projects dt { font-weight: 800; }
 .projects dd { margin: 0; }
 .about { align-items: center; }
-.aboutPhoto { position: relative; aspect-ratio: 1.52; overflow: hidden; border-radius: 3px; background: #302419; }
-.aboutPhoto img { object-fit: cover; object-position: center 47%; }
 .about p + p, .about .button { margin-top: 13px; }
 .faq details { border-bottom: 1px solid var(--rule); padding-block: 10px; }
 .faq summary { font-weight: 800; cursor: pointer; padding-block: 5px; }
@@ -90,10 +88,10 @@
   .page { padding-top: 98px; }
   .hero, .problem, .about, .faq, .discovery { grid-template-columns: 1fr; }
   .portrait { aspect-ratio: 1.08; }
-  .opportunities, .steps, .projects { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .opportunities, .projects { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 480px) {
-  .opportunities, .steps, .projects, .workflow, .formRow { grid-template-columns: 1fr; }
+  .opportunities, .projects, .workflow, .formRow { grid-template-columns: 1fr; }
   .workflow li + li { border-inline-start: 0; border-top: 1px solid #779388; }
   .header :global(.brand > span) { font-size: .82rem; }
   .header :global(.brand small) { font-size: .54rem; }
@@ -102,3 +100,93 @@
 .form select { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #89988f; border-radius: 3px; background: #fff; color: var(--ink); }
 .formPanel > .button { margin-block: 14px; }
 .page h1.prepTitle { font-size: clamp(2.1rem, 5vw, 4rem); }
+
+.workflowExplorer {
+  display: grid;
+  grid-template-columns: minmax(155px, .42fr) minmax(0, 1.58fr);
+  gap: clamp(22px, 4vw, 55px);
+  margin-top: 30px;
+}
+.workflowTabs { display: grid; align-content: start; }
+.workflowTabs button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--rule);
+  text-align: start;
+  color: var(--muted-text);
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.workflowTabs button:hover { background: #ebeee6; }
+.workflowTabs button[aria-selected="true"] { color: var(--accent-color); background: #e3ebe3; }
+.stepMarker {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  border: 1px solid #6d8a7e;
+  border-radius: 50%;
+}
+.workflowTabs button[aria-selected="true"] .stepMarker {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px #cbdcd2;
+}
+.workflowStage {
+  min-height: 300px;
+  padding: clamp(21px, 4.2vw, 56px);
+  background: #22483d;
+  color: #fbfdf9;
+  border-radius: 4px;
+}
+.workflowStage h3 { font-size: clamp(1.5rem, 3.2vw, 2.5rem); }
+.page .workflowStage p { color: #e3eee8; }
+.workflowStage .exampleLabel { font-weight: 800; margin-top: 24px; }
+.stageJourney { list-style: none; margin: 9px 0 0; padding: 0; }
+.stageJourney li {
+  position: relative;
+  padding: 7px 0 7px 24px;
+  border-bottom: 1px solid #648278;
+}
+.stageJourney li::before {
+  content: '';
+  position: absolute;
+  inset: 1em auto auto 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c9e0d1;
+}
+.discoveryWithPhoto {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  grid-template-areas: 'photo copy' 'photo booking';
+  column-gap: clamp(22px, 5vw, 64px);
+  row-gap: 18px;
+  align-content: start;
+}
+.discoveryCopy { grid-area: copy; align-self: end; }
+.discoveryBooking { grid-area: booking; }
+.discoveryPhoto {
+  grid-area: photo;
+  position: relative;
+  align-self: center;
+  aspect-ratio: 1122 / 1402;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #302419;
+}
+.discoveryPhoto img { object-fit: contain; }
+@media (max-width: 760px) {
+  .workflowExplorer { grid-template-columns: minmax(95px, .43fr) minmax(0, 1.57fr); gap: 12px; }
+  .workflowTabs button { gap: 8px; font-size: .9rem; padding-inline: 8px; }
+  .discoveryWithPhoto { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'booking' 'photo'; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heroCopy { animation: consultingEnter .38s ease-out both; }
+  .stageContent { animation: consultingEnter .25s ease-out both; }
+  .workflowTabs button, .button { transition: background-color .18s ease, color .18s ease; }
+  @keyframes consultingEnter { from { opacity: 0; transform: translateY(6px); } }
+}

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { DiscoveryAttribution, DiscoveryForm, DiscoveryLink } from '@/components/sections/DiscoveryForm'
 import styles from './consulting.module.css'
+import { ConsultingWorkflow } from '@/components/sections/ConsultingWorkflow'
 import { getDiscoveryBookingUrl } from '@/lib/discovery-booking'
 
 export const metadata: Metadata = {
@@ -23,12 +24,6 @@ const projects = [
   { title: 'Clinic contracts and signatures', type: 'Illustrative scenario', problem: 'Staff spend time checking who has signed and chasing missing paperwork.', solution: 'Use a shared checklist to send the right documents and flag outstanding signatures.', benefit: 'Staff can see what’s ready and who needs a reminder.' },
   { title: 'Logistics assignments', type: 'Illustrative scenario', problem: 'Dispatchers look through scattered messages for assignments and past deliveries.', solution: 'Keep each assignment and its delivery history in one place.', benefit: 'Dispatchers can see who owns a job and look up what happened.' },
   { title: 'Renovation handoffs', type: 'Illustrative scenario', problem: 'Approvals and changes get buried in long message threads.', solution: 'Put decisions, documents and next steps into one shared job record.', benefit: 'The team can find the latest decision before starting the next task.' },
-]
-
-const steps = [
-  ['Discover', 'We pick a recurring task and agree what a better process would look like.'],
-  ['Build', 'We agree on the scope. I connect your tools and test the workflow with your team, including any approval steps.'],
-  ['Improve', 'We review how the workflow is working. I can maintain it and help you expand when you’re ready.'],
 ]
 
 const faqs = [
@@ -57,7 +52,7 @@ export default function Home() {
             <p className={styles.reassurance}>No pressure. No obligation. Just a conversation about your business.</p>
           </div>
           <figure className={styles.portrait}>
-            <Image src="/images/portrait.jpg" alt="Ashkan Faraa seated in his study" fill preload sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1250px) 44vw, 530px" />
+            <Image src="/images/portrait.jpg" alt="Ashkan Faraa seated in his study" fill preload sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1250px) 53vw, 650px" />
             <figcaption><strong>Ashkan Faraa</strong><span>AI consultant · Melbourne, Australia</span></figcaption>
           </figure>
         </section>
@@ -104,19 +99,16 @@ export default function Home() {
         </section>
 
         <section id="approach" className={styles.section} aria-labelledby="approach-title">
-          <h2 id="approach-title">Start with one task.</h2>
-          <div className={styles.steps}>
-            {steps.map(([title, description]) => <article key={title}><h3>{title}</h3><p>{description}</p></article>)}
-          </div>
+          <h2 id="approach-title">Start with one workflow.</h2>
+          <ConsultingWorkflow />
         </section>
 
         <section className={styles.about} aria-labelledby="about-title">
-          <div className={styles.aboutPhoto}>
-            <Image src="/images/card-consultation.png" alt="Ashkan Faraa reviewing notes at his desk" fill sizes="(max-width: 760px) calc(100vw - 36px), 510px" />
-          </div>
           <div>
             <p className={styles.eyebrow}>Meet your consultant</p>
             <h2 id="about-title">I’m Ashkan Faraa.</h2>
+          </div>
+          <div>
             <p>I work directly with business owners and operations teams. My job is to understand what slows your team down and help you build a simpler way to do the work.</p>
             <p>I’m based in Melbourne and work with teams online.</p>
             <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
@@ -130,8 +122,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="discovery" className={styles.discovery} aria-labelledby="discovery-title">
-          <div>
+        <section id="discovery" className={`${styles.discovery} ${styles.discoveryWithPhoto}`} aria-labelledby="discovery-title">
+          <div className={styles.discoveryCopy}>
             <p className={styles.eyebrow}>Free 20-minute discovery call</p>
             <h2 id="discovery-title">Discover what AI could do for your business.</h2>
             <ul>
@@ -141,6 +133,7 @@ export default function Home() {
             </ul>
             <p>No technical knowledge required. No obligation to proceed. You’ll leave with practical ideas tailored to your business.</p>
           </div>
+          <div className={styles.discoveryBooking}>
           {bookingUrl ? (
             <div className={styles.formPanel}>
               <p>Choose an available time in the calendar and confirm with your name and email.</p>
@@ -148,6 +141,10 @@ export default function Home() {
               <p className={styles.formNote}>Already booked? <a className={styles.textLink} href="/en/discovery/preparation">Share a few details before we meet</a> (optional).</p>
             </div>
           ) : <DiscoveryForm />}
+          </div>
+          <figure className={styles.discoveryPhoto}>
+            <Image src="/images/card-consultation.png" alt="Ashkan Faraa writing in an open notebook at his desk" fill sizes="(max-width: 760px) calc(100vw - 80px), (max-width: 1250px) 40vw, 460px" />
+          </figure>
         </section>
 
         <footer className={styles.footer}>
