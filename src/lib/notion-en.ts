@@ -65,10 +65,11 @@ export async function createConsultationApp(data: {
   instagram: string
   email:     string
   reason:    string
-}): Promise<string> {
+}, kind: 'strategy' | 'discovery' = 'strategy'): Promise<string> {
   const res = await fetch(`${NOTION_API}/pages`, {
     method:  'POST',
     headers: headers(),
+    signal: AbortSignal.timeout(10000),
     body: JSON.stringify({
       parent: { database_id: process.env.NOTION_CONSULTATION_DB_ID! },
       properties: {
@@ -77,7 +78,7 @@ export async function createConsultationApp(data: {
         Instagram:         { rich_text: richText(data.instagram) },
         Reason:            { rich_text: richText(data.reason) },
         'Provider Order ID': { rich_text: richText('') },
-        Amount:            { rich_text: richText('450.00') },
+        Amount:            { rich_text: richText(kind === 'discovery' ? '0.00' : '450.00') },
         Currency:          { rich_text: richText('AUD') },
         Status:            { select: { name: 'pending' } },
       },
@@ -85,7 +86,8 @@ export async function createConsultationApp(data: {
   })
   if (!res.ok) throw new Error(`Notion createConsultationApp: ${await res.text()}`)
   const page = await res.json()
-  console.log('[EN consultation] ✓ Saved to Notion. Page ID:', page.id, '| Name:', data.name, '| Email:', data.email)
+  if (typeof page.id !== 'string' || !page.id) throw new Error('Notion did not return a consultation page ID.')
+  console.log('[EN consultation] Saved to Notion. Page ID:', page.id)
   return page.id as string
 }
 

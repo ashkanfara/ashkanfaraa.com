@@ -1,0 +1,64 @@
+.page {
+  background: #141210;
+  color: #f3eee7;
+  padding-top: clamp(100px, 10vw, 145px);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(28px, 7vw, 100px); align-items: center; padding-block: 10px 70px; }
+.eyebrow { font-size: .875rem; letter-spacing: .11em; text-transform: uppercase; color: #dfb76d; font-weight: 600; }
+.page h1, .page h2, .page h3 { font-family: Georgia, serif; font-weight: 400; line-height: 1.1; }
+.page h1 { font-size: clamp(3.35rem, 7.5vw, 7.5rem); letter-spacing: -.075em; margin-block: 18px 24px; }
+.page h1 em { font-weight: inherit; color: #e5b971; }
+.page h2 { font-size: clamp(2.1rem, 4.8vw, 4.15rem); letter-spacing: -.055em; margin-block: 12px 20px; }
+.page h3 { font-size: 1.55rem; letter-spacing: -.02em; margin-bottom: 12px; }
+.page p:not(.eyebrow) { color: #d0c6bc; }
+.lead { font-size: clamp(1.125rem, 2vw, 1.35rem); max-width: 40ch; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; }
+.button { display: inline-flex; justify-content: center; align-items: center; text-align: center; min-height: 48px; padding: 12px 20px; border-radius: 5px; background: #e5b971; color: #19140d; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.button:hover { background: #f4d29a; }
+.button:disabled { opacity: .75; cursor: wait; }
+.textLink, .footer a { color: inherit; text-underline-offset: 5px; text-decoration: underline; }
+.portrait { position: relative; min-height: 470px; overflow: hidden; border-radius: 7px; background: #25201a; }
+.portrait img { object-fit: cover; object-position: center 18%; }
+.portrait figcaption { position: absolute; inset: auto 0 0; display: grid; padding: 56px 26px 20px; background: linear-gradient(transparent, #17130eea); color: #fff4e4; }
+.portrait strong { font: 1.55rem Georgia, serif; }
+.portrait span { font-size: .9375rem; }
+.section, .discovery { border-top: 1px solid #46392b; padding-block: clamp(44px, 7vw, 88px); }
+.section, .caseStudy, .discovery { scroll-margin-top: 100px; }
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+.services article { background: #211d18; padding: 25px; border-radius: 5px; border: 1px solid #393027; }
+.caseStudy { display: grid; gap: clamp(22px, 5vw, 70px); grid-template-columns: 1.05fr 1fr; padding: clamp(24px, 5vw, 54px); margin-bottom: clamp(44px, 7vw, 88px); background: #282117; border: 1px solid #4a3b29; border-radius: 7px; }
+.caseStudy dl { align-self: center; }
+.caseStudy dl div { padding-block: 12px; border-bottom: 1px solid #4a3b29; }
+.caseStudy dt { color: #e5b971; font-weight: 700; }
+.caseStudy dd { margin: 0; color: #ded4c9; }
+.discovery { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(24px, 6vw, 80px); }
+.discovery > div:first-child p + p { margin-top: 14px; }
+.formPanel { padding: clamp(18px, 4vw, 32px); background: #211d18; border: 1px solid #45392c; border-radius: 7px; min-width: 0; }
+.form { display: grid; gap: 16px; }
+.formRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.form label { display: grid; gap: 5px; font-size: .9375rem; }
+.form input, .form textarea, .form select { width: 100%; min-width: 0; min-height: 44px; font-size: 1rem; padding: 9px 11px; border: 1px solid #6a5947; border-radius: 4px; background: #171410; color: #f3eee7; color-scheme: dark; }
+.form textarea { resize: vertical; }
+.form input::placeholder, .form textarea::placeholder { color: #b8a99a; }
+.formNote { font-size: .875rem; }
+.form .error { color: #ffae9c; }
+.confirmation { padding-block: 12px; font-weight: 600; }
+.trap { display: none; }
+.page :focus-visible { outline: 2px solid #f4d29a; outline-offset: 4px; }
+.footer { border-top: 1px solid #46392b; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 30px; padding-block: 28px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+
+@media (max-width: 740px) {
+  .shell { width: calc(100% - 36px); }
+  .hero, .services, .caseStudy, .discovery { grid-template-columns: 1fr; }
+  .hero { padding-bottom: 44px; }
+  .portrait { min-height: clamp(300px, 90vw, 460px); }
+}
+
+@media (max-width: 440px) {
+  .formRow { grid-template-columns: 1fr; }
+}
