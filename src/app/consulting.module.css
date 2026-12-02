@@ -180,7 +180,7 @@
 .discoveryPhoto img { object-fit: contain; filter: brightness(1.15); }
 @media (min-width: 761px) {
   .heroCopy { container-type: inline-size; }
-  .heroCopy h1 { font-size: clamp(2.25rem, 13.5cqi, 4.85rem); }
+  .heroCopy h1 { font-size: clamp(2.25rem, 10.5cqi, 4.15rem); }
 }
 @media (max-width: 760px) {
   .shell, .header :global(.header-inner) { width: calc(100% - 36px); }

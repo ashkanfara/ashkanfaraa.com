@@ -7,7 +7,7 @@ import styles from './consulting.module.css'
 
 export const metadata: Metadata = {
   title: 'Ashkan Faraa | AI Consulting & Business Automation',
-  description: 'Build connected workflows that help your team handle more work. Book a free, no-obligation 20-minute workflow review.',
+  description: 'Take on more work without chasing every job. Book a free, no-obligation 20-minute workflow review with Ashkan Faraa.',
 }
 
 export default function Home() {
@@ -20,11 +20,11 @@ export default function Home() {
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>AI consulting &amp; automation</p>
-            <h1 id="hero-title">Make room<br /><em>to grow.</em></h1>
-            <p className={styles.lead}>I design and build systems that help your team take on more work without adding more manual steps.</p>
+            <h1 id="hero-title">Take on more work<br /><em>without chasing every job.</em></h1>
+            <p className={styles.lead}>I connect your tools and build the workflows your team needs to keep approvals, handoffs and delivery moving as you grow.</p>
             <div className={styles.actions}>
               <DiscoveryLink>Book a free workflow review</DiscoveryLink>
-              <a className={styles.textLink} href="#approach">See what you could change</a>
+              <a className={styles.textLink} href="#approach">See how the work flows</a>
             </div>
             <p className={styles.heroNote}>20 minutes with Ashkan · No obligation</p>
           </div>
@@ -42,7 +42,7 @@ export default function Home() {
 
         <section id="approach" className={styles.approach} aria-labelledby="approach-title">
           <div className={styles.sectionIntro}>
-            <h2 id="approach-title">Give your team room to take on more.</h2>
+            <h2 id="approach-title">Keep work moving as demand grows.</h2>
           </div>
           <ConsultingWorkflow />
         </section>
@@ -50,12 +50,12 @@ export default function Home() {
         <section id="work" className={styles.work} aria-labelledby="work-title">
           <div className={styles.measureIntro}>
             <p className={styles.eyebrow}>On your free call</p>
-            <h2 id="work-title">Find what to improve before you grow.</h2>
-            <p>Tell me where you want to grow. We’ll look at what would strain your team as volume rises and what’s worth changing first.</p>
+            <h2 id="work-title">Leave with a clear first step.</h2>
+            <p>If jobs are increasing and handoffs still rely on someone remembering to chase them, bring that process. In 20 minutes, we’ll identify one workflow to improve and what a first build would need to do.</p>
           </div>
           <dl className={styles.measurements}>
-            <div><dt>Spot the scaling constraint</dt><dd>Find where higher demand would put pressure on your current process.</dd></div>
-            <div><dt>Leave with a first step</dt><dd>Identify one workflow to improve and what the change needs to do.</dd></div>
+            <div><dt>Agree the scope</dt><dd>If you choose to go ahead, we agree what the system should do before I build it.</dd></div>
+            <div><dt>Test with your team</dt><dd>I test the build with your real examples and hand it over so your team knows how to use it.</dd></div>
           </dl>
         </section>
 
@@ -65,7 +65,7 @@ export default function Home() {
           </figure>
           <div className={styles.discoveryCopy}>
             <p className={styles.eyebrow}>Free workflow review · 20 minutes</p>
-            <h2 id="discovery-title">Build for your next stage of growth.</h2>
+            <h2 id="discovery-title">Find the workflow to improve first.</h2>
             <p>No obligation. You don’t need to know what to automate yet.</p>
             <DiscoveryForm bookingUrl={bookingUrl ?? undefined} />
           </div>
