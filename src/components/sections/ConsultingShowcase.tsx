@@ -2,10 +2,20 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
-import { FreightDemo, RenovationDemo } from './ShowcaseDemos'
+import { FreightDemo, RenovationDemo, WorkflowExample } from './ShowcaseDemos'
 import styles from '@/app/consulting.module.css'
 
-const projects = [
+const projects: {
+  name: string
+  mark: string
+  brand: string
+  brief: string
+  solution: string
+  note?: string
+  screens?: string[][]
+  demo?: typeof FreightDemo
+  steps?: [string, string][]
+}[] = [
   {
     name: 'Lead Desk',
     mark: 'LD',
@@ -40,12 +50,61 @@ const projects = [
     ],
   },
   {
-    name: 'Freight Desk',
-    mark: 'FD',
+    name: 'Vet Gate',
+    mark: 'VG',
     brand: 'Southern Track Freight',
-    brief: 'In this sample freight operation, dispatch needs to match a load to a truck with enough capacity and the right paperwork.',
-    solution: 'Freight Desk flags capacity and paperwork issues before dispatch assigns the load.',
+    brief: 'A small transport business needs to check whether a driver is suitable before offering them a job.',
+    solution: 'Vet Gate checks licence class and site induction, then shows dispatch which checks still need attention.',
     demo: FreightDemo,
+  },
+  {
+    name: 'DM Inbox',
+    mark: 'DM',
+    brand: 'Ashkan Faraa',
+    brief: 'People asked about consultations and courses on Instagram, often using the same phrases.',
+    solution: 'Our internal workflow sends approved replies for known keywords and prepares other messages for human review.',
+    steps: [
+      ['Read the message', 'A follower messages the business asking how to book a consultation.'],
+      ['Match an approved reply', 'An approved keyword can trigger an existing reply with the booking information.'],
+      ['Route for review', 'A question outside the approved replies goes into the review queue as a draft.'],
+    ],
+  },
+  {
+    name: 'Job Handover',
+    mark: 'JH',
+    brand: 'Wattle Works',
+    brief: 'In this sample field-services team, details from approved jobs get passed around in messages.',
+    solution: 'The workflow creates a job brief from the agreed scope, flags missing details and assigns an owner.',
+    steps: [
+      ['Accept the job', 'The customer accepts a service estimate for a site visit.'],
+      ['Build a brief', 'The address, access instructions and agreed work are carried into one job record.'],
+      ['Hand over', 'The coordinator checks missing details and assigns the job to the field team.'],
+    ],
+  },
+  {
+    name: 'Weekly Operations',
+    mark: 'WO',
+    brand: 'Banksia Supply',
+    brief: 'In this sample wholesale business, the team rebuilds the same spreadsheet every Monday.',
+    solution: 'The workflow gathers the latest figures in one report and surfaces orders that need attention.',
+    steps: [
+      ['Gather the data', 'Bring open orders and shipment updates into the weekly report.'],
+      ['Flag exceptions', 'Mark orders without a delivery date and highlight items that slipped since last week.'],
+      ['Review and share', 'The operations lead checks the report before sharing it with the team.'],
+    ],
+  },
+  {
+    name: 'Clinic Records',
+    mark: 'CR',
+    brand: 'Psychology practice',
+    brief: 'A psychology practice needed client documents, session notes and Medicare administration in one workflow.',
+    solution: 'The workflow files documents and notes in the client record and connects the clinic’s Medicare administration so staff can track the response.',
+    note: 'Recreated workflow with fictional records. This walkthrough uses sample data.',
+    steps: [
+      ['File documents', 'An intake form and referral are filed under the sample client record.'],
+      ['Save a session note', 'A fictional session note is saved alongside the relevant appointment.'],
+      ['Track Medicare status', 'The walkthrough shows a sample submission moving from sent to response received.'],
+    ],
   },
 ]
 
@@ -53,6 +112,10 @@ export function ConsultingShowcase() {
   const [selection, setSelection] = useState({ project: 0, screen: 0 })
   const project = projects[selection.project]
   const Demo = project.demo
+  const move = (direction: number) => setSelection(({ project }) => ({
+    project: (project + direction + projects.length) % projects.length,
+    screen: 0,
+  }))
 
   return (
     <section id="showcase" className={styles.showcase} aria-labelledby="showcase-title">
@@ -65,13 +128,20 @@ export function ConsultingShowcase() {
           </button>
         ))}
       </div>
+      <div className={styles.showcaseSteps} role="group" aria-label="Browse portfolio">
+        <button type="button" onClick={() => move(-1)}>Previous example</button>
+        <p aria-live="polite">{selection.project + 1} of {projects.length}</p>
+        <button type="button" onClick={() => move(1)}>Next example</button>
+      </div>
       <div className={styles.showcaseProject}>
         <div aria-live="polite">
           <p className={styles.eyebrow}>{project.brand}</p>
           <h3>{project.name}</h3>
         </div>
-        {Demo ? <Demo /> : project.screens && (
-          <ShowcaseScreens screens={project.screens} note={project.note} screen={selection.screen}
+        {Demo ? <Demo /> : project.steps ? (
+          <WorkflowExample key={project.name} steps={project.steps} note={project.note} />
+        ) : project.screens && (
+          <ShowcaseScreens screens={project.screens} note={project.note ?? ""} screen={selection.screen}
             onSelect={screen => setSelection({ project: selection.project, screen })} />
         )}
         <dl className={styles.showcaseSummary}>

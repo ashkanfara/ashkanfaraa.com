@@ -42,36 +42,51 @@ export function RenovationDemo() {
   )
 }
 
-const vehicles = [
-  { name: 'Truck 12', type: 'Curtainsider', capacity: '12 t', documents: 'On file', result: 'Ready for dispatch review', reason: 'The vehicle type, capacity and documents match this sample load.', ready: true },
-  { name: 'Truck 24', type: 'Curtainsider', capacity: '6 t', documents: 'On file', result: 'Capacity mismatch', reason: 'This sample load weighs 8 t. Choose a vehicle with enough payload capacity.', ready: false },
-  { name: 'Truck 37', type: 'Curtainsider', capacity: '10 t', documents: 'Pending', result: 'Documents need review', reason: 'The vehicle has enough capacity. Dispatch needs to review its outstanding documents first.', ready: false },
+const drivers = [
+  { name: 'Driver 12', licence: 'Verified for this job', induction: 'Complete', result: 'Ready for dispatch review', reason: 'Licence class and site induction match the sample job.', ready: true },
+  { name: 'Driver 24', licence: 'Class mismatch', induction: 'Complete', result: 'Licence class mismatch', reason: 'The sample job needs a different licence class.', ready: false },
+  { name: 'Driver 37', licence: 'Verified for this job', induction: 'Pending', result: 'Induction needs review', reason: 'Dispatch must verify the site induction before assigning the job.', ready: false },
 ]
 
 export function FreightDemo() {
   const [selected, setSelected] = useState(0)
   const [assigned, setAssigned] = useState(false)
-  const truck = vehicles[selected]
+  const driver = drivers[selected]
 
   return (
     <div className={styles.demoPanel}>
-      <p className={styles.eyebrow}>Sample load · Melbourne to Geelong</p>
-      <p><strong>8 t of palletised building materials</strong> · Curtainsider required</p>
-      <div className={styles.showcaseSteps} role="group" aria-label="Choose a truck">
-        {vehicles.map(({ name }, index) => (
+      <p className={styles.eyebrow}>Sample delivery · Melbourne to Geelong</p>
+      <p><strong>Building materials delivery</strong> · Check the driver before offering the job.</p>
+      <div className={styles.showcaseSteps} role="group" aria-label="Choose a driver">
+        {drivers.map(({ name }, index) => (
           <button key={name} type="button" aria-pressed={index === selected} onClick={() => setSelected(index)}>{name}</button>
         ))}
       </div>
       <dl className={styles.demoChecks}>
-        <div><dt>Vehicle</dt><dd>{truck.type}</dd></div>
-        <div><dt>Payload capacity</dt><dd>{truck.capacity}</dd></div>
-        <div><dt>Documents</dt><dd>{truck.documents}</dd></div>
+        <div><dt>Licence</dt><dd>{driver.licence}</dd></div>
+        <div><dt>Site induction</dt><dd>{driver.induction}</dd></div>
       </dl>
-      <p role="status"><strong>{truck.ready && assigned ? 'Sample load assigned' : truck.result}</strong><br />{truck.reason}</p>
+      <p role="status"><strong>{driver.ready && assigned ? 'Sample job assigned' : driver.result}</strong><br />{driver.reason}</p>
       <div className={styles.showcaseSteps}>
-        {truck.ready && <button type="button" onClick={() => setAssigned(!assigned)}>{assigned ? 'Reset assignment' : 'Assign sample load'}</button>}
+        {driver.ready && <button type="button" onClick={() => setAssigned(!assigned)}>{assigned ? 'Reset assignment' : 'Assign sample job'}</button>}
       </div>
-      <p className={styles.demoNote}>Simulated workflow with sample vehicles. Dispatch is responsible for real-world checks.</p>
+      <p className={styles.demoNote}>Simulated checks. Dispatch reviews the evidence and makes the assignment.</p>
+    </div>
+  )
+}
+
+export function WorkflowExample({ steps, note }: { steps: [string, string][], note?: string }) {
+  const [step, setStep] = useState(0)
+
+  return (
+    <div className={styles.demoPanel}>
+      <div className={styles.showcaseSteps} role="group" aria-label="Explore the workflow">
+        {steps.map(([title], index) => (
+          <button key={title} type="button" aria-pressed={step === index} onClick={() => setStep(index)}>{title}</button>
+        ))}
+      </div>
+      <p role="status">{steps[step][1]}</p>
+      {note && <p className={styles.demoNote}>{note}</p>}
     </div>
   )
 }
