@@ -33,10 +33,12 @@ export async function POST(request: Request) {
 
   // An already-open page from the previous build can still submit its original form.
   const preparation = input.kind === 'preparation'
-  const intake = input.kind === 'booking-intake'
+  const workflowReview = input.kind === 'workflow-review'
+  const intake = workflowReview || input.kind === 'booking-intake'
   const legacy = !preparation && !intake && input.preferredTime === undefined
   const limits = legacy
     ? { ...contactLimits, ...legacyLimits }
+    : workflowReview ? { ...contactLimits, business: 180, workflow: 1300, process: 900 }
     : preparation || intake ? { ...contactLimits, workflow: 1300 } : { ...contactLimits, preferredTime: 150 }
   const fields: Record<string, string> = {}
   for (const [field, limit] of Object.entries(limits)) {
@@ -53,7 +55,8 @@ export async function POST(request: Request) {
   }
   if (preparation || intake) {
     // Older versions of the booking form can still submit without the new fields.
-    const optionalDetails = preparation ? { business: 120, role: 100, timing: 40 } : { business: 180, goal: 250 }
+    const optionalDetails = preparation ? { business: 120, role: 100, timing: 40 }
+      : workflowReview ? { goal: 250 } : { business: 180, goal: 250 }
     for (const [field, limit] of Object.entries(optionalDetails)) {
       const value = input[field]
       if (value === undefined || value === '') continue
@@ -79,7 +82,7 @@ export async function POST(request: Request) {
         ? [fields.business && `Business: ${fields.business}`, fields.goal && `Desired outcome: ${fields.goal}`]
         : [`Preferred meeting time: ${fields.preferredTime}`]
     const title = preparation ? 'AI consulting · Discovery call preparation' : intake ? 'AI consulting · Pre-booking enquiry' : 'AI consulting · Free 20-minute discovery call'
-    const reason = [title, ...details, notes.trim()]
+    const reason = [title, ...details, workflowReview ? `Recurring work: ${fields.workflow}` : notes.trim(), fields.process && `Current process: ${fields.process}`]
       .filter(Boolean).join('\n')
     await createConsultationApp({ name: fields.name, email: fields.email, instagram: '', reason }, 'discovery')
     return Response.json({ ok: true }, { status: 201 })

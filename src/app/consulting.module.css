@@ -167,6 +167,21 @@
 }
 .workflowOutcome .textLink { color: var(--accent-color); }
 .work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(20px, 5vw, 70px); }
+.businessExamples {
+  display: grid;
+  grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+  align-items: start;
+  gap: clamp(20px,5vw,64px);
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(35px,6vw,75px);
+}
+.businessExamples h2 { margin-top: 8px; }
+.businessExamples p { max-width: 43ch; }
+.businessExamples ul { list-style: none; padding: 0; }
+.businessExamples li { display: grid; gap: 3px; padding-block: 12px; border-bottom: 1px solid var(--rule); }
+.businessExamples li:first-child { padding-top: 0; }
+.businessExamples strong { color: var(--accent-color); }
+.businessExamples li span { color: var(--muted-text); }
 .measureIntro p { max-width: 42ch; }
 .measurements { display: grid; gap: 18px; margin: 0; }
 .measurements div { padding: 13px 0 0; border-top: 1px solid var(--rule); }
@@ -185,7 +200,7 @@
 @media (max-width: 760px) {
   .shell, .header :global(.header-inner) { width: calc(100% - 36px); }
   .page { padding-top: 98px; }
-  .hero, .work, .discoveryWithPhoto, .preparation { grid-template-columns: 1fr; }
+  .hero, .work, .businessExamples, .discoveryWithPhoto, .preparation { grid-template-columns: 1fr; }
   .portrait { aspect-ratio: 1.08; }
   .discoveryCopy { grid-row: 1; }
 }

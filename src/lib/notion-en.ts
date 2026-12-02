@@ -21,7 +21,10 @@ function headers() {
 }
 
 function richText(content: string) {
-  return [{ text: { content: content || '' } }]
+  content = content || ''
+  // A Notion rich-text object accepts at most 2,000 characters.
+  if (content.length <= 2000) return [{ text: { content } }]
+  return Array.from(content.matchAll(/[\s\S]{1,1000}/gu), ([segment]) => ({ text: { content: segment } }))
 }
 
 // ── Course Purchases ──────────────────────────────────────────

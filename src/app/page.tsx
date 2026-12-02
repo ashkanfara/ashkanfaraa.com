@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   description: 'Take on more work without chasing every job. Book a free, no-obligation 20-minute workflow review with Ashkan Faraa.',
 }
 
+const businessExamples = [
+  ['Consulting firms', 'Turn a new enquiry into a brief, assign the next step and prepare a proposal for review.'],
+  ['Migration practices', 'Collect documents, flag what’s missing and keep case officers in charge of decisions.'],
+  ['Creators & Instagram businesses', 'Sort sponsorship enquiries, track commitments and route replies for approval.'],
+  ['Construction teams', 'Turn site updates into actions and send variations to the right person for approval.'],
+]
+
 export default function Home() {
   const bookingUrl = getDiscoveryBookingUrl()
 
@@ -47,6 +54,19 @@ export default function Home() {
           <ConsultingWorkflow />
         </section>
 
+        <section className={styles.businessExamples} aria-labelledby="examples-title">
+          <div>
+            <p className={styles.eyebrow}>Ways to use AI and automation</p>
+            <h2 id="examples-title">What does your team do over and over?</h2>
+            <p>Start with work your team already understands. I can connect the tools, automate routine steps and build in a person’s approval where it matters.</p>
+          </div>
+          <ul>
+            {businessExamples.map(([business, workflow]) => (
+              <li key={business}><strong>{business}</strong><span>{workflow}</span></li>
+            ))}
+          </ul>
+        </section>
+
         <section id="work" className={styles.work} aria-labelledby="work-title">
           <div className={styles.measureIntro}>
             <p className={styles.eyebrow}>On your free call</p>
@@ -66,7 +86,7 @@ export default function Home() {
           <div className={styles.discoveryCopy}>
             <p className={styles.eyebrow}>Free workflow review · 20 minutes</p>
             <h2 id="discovery-title">Find the workflow to improve first.</h2>
-            <p>No obligation. You don’t need to know what to automate yet.</p>
+            <p>Describe one process before you book so we can get straight to what would help your team.</p>
             <DiscoveryForm bookingUrl={bookingUrl ?? undefined} />
           </div>
         </section>
