@@ -58,6 +58,7 @@
 .workflow li + li { border-inline-start: 1px solid #779388; }
 .workflow span { color: #e3eee8; }
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.portfolioIntro { max-width: 58ch; margin: -8px 0 0; }
 .projects article { background: #e9ede5; border: 1px solid var(--rule); padding: clamp(18px, 3vw, 34px); border-radius: 3px; }
 .projects h3 { margin-block: 8px 16px; font-size: 1.45rem; }
 .projects dl { display: grid; gap: 10px; }
