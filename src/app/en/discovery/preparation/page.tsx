@@ -19,7 +19,7 @@ export default function DiscoveryPreparationPage() {
           </div>
           <DiscoveryForm preparation />
         </section>
-        <footer className={styles.footer}><a href="/">Back to AI consulting</a></footer>
+        <footer className={styles.footer}><a href="/">Back to technology consulting</a></footer>
       </div>
     </main>
   )
