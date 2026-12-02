@@ -11,10 +11,10 @@ import { DM_ROUTINE_PROMPT_VERSION } from '@/lib/dm-routine-contract'
  * still explicitly click Approve & Send.
  *
  * Auth:
- *   Authorization: Bearer <DM_CALLBACK_SECRET>
+ *   Authorization: Bearer <DM_WORKER_CALLBACK_SECRET or legacy DM_CALLBACK_SECRET>
  *   — constant-time comparison
  *   — not admin-session: caller is the Claude Routine, not a browser
- *   — DM_CALLBACK_SECRET is never logged or returned
+ *   — callback secrets are never logged or returned
  *
  * Expected JSON body:
  *   { buffer_id, sender_id, generation_id, draft_text, prompt_version, draft_source }
@@ -56,7 +56,8 @@ const MAX_DRAFT_LENGTH        = 1000
 // ── Auth ─────────────────────────────────────────────────────────────────────
 
 function verifyBearer(req: NextRequest): boolean {
-  const secret = process.env.DM_CALLBACK_SECRET
+  // The dedicated worker key takes precedence; the shared key is a legacy fallback only.
+  const secret = process.env.DM_WORKER_CALLBACK_SECRET || process.env.DM_CALLBACK_SECRET
   if (!secret) return false
 
   const authHeader = req.headers.get('authorization') ?? ''
