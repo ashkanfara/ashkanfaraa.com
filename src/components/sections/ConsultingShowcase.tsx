@@ -9,9 +9,9 @@ const projects = [
   {
     name: 'Lead Desk',
     mark: 'LD',
-    label: 'Based on a CRM we built',
+    brand: 'Harbour Build',
     description: 'Capture applications, flag priority leads and draft tailored replies for review.',
-    note: 'Screens recreated with sample data.',
+    note: 'Based on a CRM we built. Harbour Build and the information shown are sample data.',
     screens: [
       ['Prioritise leads', 'lead-desk', 'Lead inbox showing application details and reasons for prioritising a lead.'],
       ['Review an AI draft', 'lead-reply', 'Editable reply alongside the original application, with options to approve or assign it.'],
@@ -20,14 +20,14 @@ const projects = [
   {
     name: 'Renovation Studio',
     mark: 'RS',
-    label: 'Product concept',
+    brand: 'Lomana Renovation',
     description: 'Follow a sample Melbourne renovation for Lomana Renovation, from the first kitchen photo to revised designs, a PDF proposal and client sign-off.',
     demo: RenovationDemo,
   },
   {
     name: 'Client Portal',
     mark: 'CP',
-    label: 'Product concept',
+    brand: 'Paperbark Advisory',
     description: 'Give clients a document checklist and let the team see what’s missing, with reminders ready to send.',
     note: 'Illustrative screens with sample data.',
     screens: [
@@ -39,7 +39,7 @@ const projects = [
   {
     name: 'Freight Desk',
     mark: 'FD',
-    label: 'Product concept',
+    brand: 'Southern Track Freight',
     description: 'Check whether a truck matches its load, flag missing documents and keep dispatch in control of assignment.',
     demo: FreightDemo,
   },
@@ -63,7 +63,7 @@ export function ConsultingShowcase() {
       </div>
       <div className={styles.showcaseProject}>
         <div aria-live="polite">
-          <p className={styles.eyebrow}>{project.label}</p>
+          <p className={styles.eyebrow}>{project.brand}</p>
           <h3>{project.name}</h3>
           <p>{project.description}</p>
         </div>
