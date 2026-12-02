@@ -13,7 +13,7 @@ export function RenovationDemo() {
 
   return (
     <div className={styles.demoPanel}>
-      <p className={styles.eyebrow}>Lomana Renovation · Fictional company</p>
+      <p className={styles.eyebrow}>Lomana Renovation</p>
       <ol className={styles.demoStages}>
         {stages.map((name, index) => (
           <li key={name} aria-current={index === stage ? 'step' : undefined}>{name}</li>
