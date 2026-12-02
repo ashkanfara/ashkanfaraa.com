@@ -2,18 +2,16 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { DiscoveryAttribution, DiscoveryForm, DiscoveryLink } from '@/components/sections/DiscoveryForm'
 import { ConsultingWorkflow } from '@/components/sections/ConsultingWorkflow'
-import { ConsultingTours } from '@/components/sections/ConsultingTours'
 import { getDiscoveryBookingUrl } from '@/lib/discovery-booking'
 import styles from './consulting.module.css'
 
 export const metadata: Metadata = {
   title: 'Ashkan Faraa | AI Consulting & Business Automation',
-  description: 'Practical AI and automation for teams that want to spend less time on admin. Book a free 20-minute discovery call.',
+  description: 'Business systems design and implementation. Connect your people, tools and teams so work moves from sale to delivery.',
 }
 
 export default function Home() {
   const bookingUrl = getDiscoveryBookingUrl()
-  const callLabel = bookingUrl ? 'Book my free call' : 'Request a free call'
 
   return (
     <main id="main-content" className={styles.page}>
@@ -22,11 +20,11 @@ export default function Home() {
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>AI consulting &amp; automation</p>
-            <h1 id="hero-title">Less busywork.<br /><em>More business.</em></h1>
-            <p className={styles.lead}>Automate enquiries, follow-ups and everyday admin.</p>
+            <h1 id="hero-title">Make work flow<br /><em>across your business.</em></h1>
+            <p className={styles.lead}>I design and build the systems that move work between your people, tools and teams.</p>
             <div className={styles.actions}>
-              <DiscoveryLink>{callLabel}</DiscoveryLink>
-              <a className={styles.textLink} href="#approach">See a workflow in action</a>
+              <DiscoveryLink>Tell me what’s slowing you down</DiscoveryLink>
+              <a className={styles.textLink} href="#approach">See how the handoff works</a>
             </div>
           </div>
           <figure className={styles.portrait}>
@@ -36,22 +34,28 @@ export default function Home() {
         </section>
 
         <section id="opportunities" className={styles.opportunityStrip} aria-label="What you can automate">
-          <p>Faster replies<span>Enquiries &amp; follow-ups</span></p>
-          <p>Less manual admin<span>Documents &amp; approvals</span></p>
-          <p>Tools that work together<span>Data entry &amp; reporting</span></p>
+          <p>Connect your systems<span>Sales, delivery and finance</span></p>
+          <p>Build in human approval<span>Decisions stay with the right people</span></p>
+          <p>Make work visible<span>Track owners, status and exceptions</span></p>
         </section>
 
         <section id="approach" className={styles.approach} aria-labelledby="approach-title">
           <div className={styles.sectionIntro}>
-            <h2 id="approach-title">Start with one workflow.</h2>
+            <h2 id="approach-title">From approved quote to invoice.</h2>
           </div>
           <ConsultingWorkflow />
         </section>
 
         <section id="work" className={styles.work} aria-labelledby="work-title">
-          <h2 id="work-title">What this looks like.</h2>
-          <ConsultingTours />
-          <p className={styles.internalWork}>Built for my own business: approved replies and human review for Instagram enquiries.</p>
+          <div className={styles.measureIntro}>
+            <p className={styles.eyebrow}>How we work</p>
+            <h2 id="work-title">Agree on what better means.</h2>
+            <p>We map the work as it happens today and choose what to measure before I build. Then we test the new process with your team.</p>
+          </div>
+          <dl className={styles.measurements}>
+            <div><dt>Time to start</dt><dd>From quote approval to a job ready for delivery.</dd></div>
+            <div><dt>Repeat data entry</dt><dd>How often your team copies the same information between tools.</dd></div>
+          </dl>
         </section>
 
         <section id="discovery" className={`${styles.discovery} ${styles.discoveryWithPhoto}`} aria-labelledby="discovery-title">
@@ -60,7 +64,7 @@ export default function Home() {
           </figure>
           <div className={styles.discoveryCopy}>
             <p className={styles.eyebrow}>Free discovery call · 20 minutes</p>
-            <h2 id="discovery-title">Bring me one task.</h2>
+            <h2 id="discovery-title">Where does work get stuck?</h2>
             <DiscoveryForm bookingUrl={bookingUrl ?? undefined} />
           </div>
         </section>

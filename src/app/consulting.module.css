@@ -87,9 +87,7 @@
 .work { border-top: 1px solid var(--rule); }
 .sectionIntro { display: flex; gap: 16px 28px; justify-content: space-between; align-items: end; flex-wrap: wrap; margin-bottom: 22px; }
 .sectionIntro h2 { margin: 0; }
-.workflowRunway { position: relative; }
 .workflowExplorer {
-  --assembly: 1;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -120,98 +118,50 @@
 .diagramHeader { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; align-items: center; margin-bottom: clamp(12px, 3vw, 34px); }
 .diagramHeader p { font-size: .875rem; }
 .motionToggle { color: var(--accent-color); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; cursor: pointer; font-size: .875rem; }
-.assemblyLayers {
+.handoff {
+  position: relative;
   display: grid;
-  gap: 10px;
-  width: min(100%, 690px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 3vw, 38px);
   list-style: none;
-  margin: 0 auto;
   padding: 0;
 }
-.assemblyLayer {
-  --spread: 0;
-  position: relative;
-  min-width: 0;
+.handoff::before, .handoff::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 7px;
 }
-.assemblyLayer:nth-child(1) { --shift: -140px; --lift: -16px; }
-.assemblyLayer:nth-child(2) { --shift: 112px; --lift: 0px; }
-.assemblyLayer:nth-child(3) { --shift: -90px; --lift: 19px; }
-.layerButton {
-  display: grid;
-  grid-template-columns: minmax(80px, .7fr) minmax(0, 1.65fr) minmax(88px, .65fr);
-  align-items: center;
-  gap: 10px 16px;
-  width: 100%;
-  text-align: start;
-  color: var(--foreground);
-  padding: clamp(12px, 2vw, 20px);
-  background: #211a15f2;
-  border: 1px solid #826147;
-  border-radius: 5px;
-  cursor: pointer;
+.handoff::before { right: calc(33.333% - 18px); height: 1px; background: #9b7954; }
+.handoff::after {
+  width: 8px;
+  height: 8px;
+  top: 3.5px;
+  left: 4px;
+  border-radius: 50%;
+  background: #f5cf96;
+  box-shadow: 0 0 16px #ffc778;
+  opacity: 0;
 }
-.layerButton:hover, .layerButton[aria-pressed="true"] {
-  border-color: #ebb96d;
-  background: #322419;
-  box-shadow: 0 6px 28px #0006;
+.handoff li { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding-top: 28px; }
+.handoffNode {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border: 1px solid #c69861;
+  border-radius: 100%;
+  background: #251a13;
 }
-.layerStep { color: #f0bc78; font-size: .875rem; font-weight: 800; }
-.layerButton strong { font-size: clamp(.9375rem, 2vw, 1.27rem); line-height: 1.2; }
-.layerStatus { justify-self: start; border: 1px solid #806244; border-radius: 100px; padding: 4px 8px; color: #ecd1ab; font-size: .8125rem; }
-.assemblyDetail {
-  width: min(100%, 690px);
-  min-height: 2.75em;
-  margin: 18px auto 0;
-  color: var(--foreground);
-}
-.assemblyResults {
-  width: min(100%, 690px);
-  margin: 12px auto 0;
-  padding-top: 15px;
-  border-top: 1px solid #70553a;
-}
-.assemblyResults ul { display: flex; flex-wrap: wrap; gap: 7px 18px; padding: 7px 0 0; list-style: none; }
-.assemblyResults li { color: var(--foreground); font-size: .875rem; }
-.assemblyResults li::before { content: '✓'; color: var(--accent-color); margin-right: 6px; }
-.tour {
-  display: grid;
-  grid-template-columns: minmax(150px,.55fr) minmax(0,1.45fr);
-  gap: 13px;
-}
-.tourChoices { display: grid; align-content: start; gap: 8px; }
-.tourChoices button, .tourTrack button {
-  min-height: 44px;
-  padding: 8px 12px;
-  text-align: left;
-  color: var(--muted);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  background: var(--surface);
-  font-weight: 700;
-  cursor: pointer;
-}
-.tourChoices button[aria-pressed="true"], .tourTrack button[aria-current="step"] {
-  border-color: #a57c4b;
-  color: var(--accent-color);
-  background: #2f2318;
-}
-.tourPanel {
-  min-width: 0;
-  display: grid;
-  gap: 14px;
-  padding: clamp(14px,3vw,31px);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  background: linear-gradient(136deg,#291e16,var(--surface) 62%);
-}
-.tourToolbar { display: flex; gap: 3px 12px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
-.tourToolbar p { font-size: .875rem; }
-.tourTrack { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; padding: 0; list-style: none; }
-.tourTrack button { width: 100%; padding-inline: 6px; text-align: center; font-size: .875rem; }
-.tourView { border: 1px solid var(--rule); background: #100d0b; border-radius: 4px; min-height: 138px; padding: 16px; }
-.tourView h3 { margin-block: 6px; }
-.tourOutcome strong { margin-right: 7px; color: var(--accent-color); }
-.internalWork { margin-top: 13px; font-size: .9rem; }
+.handoff strong { font-size: clamp(1rem, 2vw, 1.35rem); line-height: 1.3; }
+.handoffDetail { color: var(--muted-text); font-size: .875rem; max-width: 27ch; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(20px, 5vw, 70px); }
+.measureIntro p { max-width: 42ch; }
+.measurements { display: grid; gap: 18px; margin: 0; }
+.measurements div { padding: 13px 0 0; border-top: 1px solid var(--rule); }
+.measurements dt { color: var(--accent-color); font-weight: 800; }
+.measurements dd { margin: 4px 0 0; }
 .discovery { border: 1px solid var(--rule); border-radius: 5px; background: var(--surface); padding: clamp(18px, 4vw, 48px); }
 .discoveryWithPhoto { display: grid; grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr); align-items: center; gap: clamp(20px, 6vw, 72px); }
 .preparation { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 5vw, 60px); align-items: start; }
@@ -225,7 +175,7 @@
 @media (max-width: 760px) {
   .shell, .header :global(.header-inner) { width: calc(100% - 36px); }
   .page { padding-top: 98px; }
-  .hero, .tour, .discoveryWithPhoto, .preparation { grid-template-columns: 1fr; }
+  .hero, .work, .discoveryWithPhoto, .preparation { grid-template-columns: 1fr; }
   .portrait { aspect-ratio: 1.08; }
   .discoveryCopy { grid-row: 1; }
 }
@@ -233,35 +183,30 @@
   .opportunityStrip, .formRow { grid-template-columns: 1fr; }
   .page .opportunityStrip p { padding: 12px 0; }
   .opportunityStrip p + p { border-left: 0; border-top: 1px solid var(--rule); }
-  .layerButton { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
-  .layerButton strong { grid-row: 2; grid-column: 1 / -1; }
-  .layerStatus { grid-row: 1; grid-column: 2; }
-  .assemblyLayer:nth-child(1) { --shift: -22px; }
-  .assemblyLayer:nth-child(2) { --shift: 18px; }
-  .assemblyLayer:nth-child(3) { --shift: -14px; }
+  .handoff { grid-template-columns: 1fr; }
+  .handoff li { padding: 0 0 0 26px; }
+  .handoff::before { right: auto; top: 7px; bottom: 60px; width: 1px; height: auto; }
   .header :global(.brand > span) { font-size: .82rem; }
   .header :global(.brand small) { font-size: .54rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tourView { animation: consultingEnter .24s ease-out both; }
   .heroCopy { animation: consultingEnter .38s ease-out both; }
-  .layerButton { transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease; }
   @keyframes consultingEnter { from { opacity: 0; transform: translateY(6px); } }
 }
-@media (min-height: 650px) and (prefers-reduced-motion: no-preference) {
-  .workflowRunway[data-motion="true"] { min-height: max(730px, 115vh); }
-  .workflowRunway[data-motion="true"] .workflowExplorer { position: sticky; top: 100px; }
-  .workflowRunway[data-motion="true"][data-paused="false"] .assemblyLayer {
-    transform: translate3d(calc(var(--shift) * var(--spread)), calc(var(--lift) * var(--spread)), 0);
+@media (min-width: 481px) and (prefers-reduced-motion: no-preference) {
+  .workflowExplorer[data-playing="true"] .handoff::after { animation: handoffTravel 4.8s ease-in-out infinite; }
+  @keyframes handoffTravel {
+    0%, 12% { left: 4px; opacity: 0; }
+    17% { opacity: 1; }
+    75%, 90% { left: calc(66.667% + 15px); opacity: 1; }
+    100% { left: calc(66.667% + 15px); opacity: 0; }
   }
-  .workflowRunway[data-motion="true"][data-paused="false"] .assemblyLayer:nth-child(1) { --spread: clamp(0, 1 - var(--assembly) * 3, 1); }
-  .workflowRunway[data-motion="true"][data-paused="false"] .assemblyLayer:nth-child(2) { --spread: clamp(0, 2 - var(--assembly) * 3, 1); }
-  .workflowRunway[data-motion="true"][data-paused="false"] .assemblyLayer:nth-child(3) { --spread: clamp(0, 3 - var(--assembly) * 3, 1); }
 }
-
-@media (min-height: 650px) and (prefers-reduced-motion: no-preference) {
-  .workflowRunway[data-motion="true"][data-paused="false"] .assemblyResults {
-    --reveal: clamp(0, (var(--assembly) - .67) * 3, 1);
-    transform: translateY(calc((1 - var(--reveal)) * 12px));
+@media (max-width: 480px) and (prefers-reduced-motion: no-preference) {
+  .workflowExplorer[data-playing="true"] .handoffNode { animation: handoffPulse 4.8s ease-in-out infinite; }
+  .handoff li:nth-child(2) .handoffNode { animation-delay: 1.1s; }
+  .handoff li:nth-child(3) .handoffNode { animation-delay: 2.2s; }
+  @keyframes handoffPulse {
+    14%, 32% { background: #f5cf96; box-shadow: 0 0 12px #ffc778; }
   }
 }
