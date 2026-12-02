@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { DiscoveryAttribution, DiscoveryForm, DiscoveryLink } from '@/components/sections/DiscoveryForm'
+import { ConsultingShowcase } from '@/components/sections/ConsultingShowcase'
 import { ConsultingWorkflow } from '@/components/sections/ConsultingWorkflow'
 import { getDiscoveryBookingUrl } from '@/lib/discovery-booking'
 import styles from './consulting.module.css'
@@ -69,6 +70,8 @@ export default function Home() {
             ))}
           </ul>
         </section>
+
+        <ConsultingShowcase />
 
         <section id="work" className={styles.work} aria-labelledby="work-title">
           <div className={styles.measureIntro}>

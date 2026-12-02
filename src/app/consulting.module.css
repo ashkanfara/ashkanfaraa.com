@@ -248,3 +248,61 @@
     14%, 32% { background: #f5cf96; box-shadow: 0 0 12px #ffc778; }
   }
 }
+
+.showcase {
+  scroll-margin-top: 96px;
+  padding-block: clamp(40px, 7vw, 88px);
+  border-top: 1px solid var(--rule);
+}
+.showcasePicker, .showcaseSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 20px;
+}
+.showcasePicker button, .showcaseSteps button {
+  padding: 10px 14px;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.showcasePicker button[aria-pressed="true"], .showcaseSteps button[aria-pressed="true"] {
+  border-color: #d6ae6f;
+  background: #30271e;
+  color: #ffe4b5;
+}
+.showcasePicker span {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-inline-end: 8px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: .7rem;
+  letter-spacing: .08em;
+}
+.showcaseProject {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: clamp(14px, 3.5vw, 42px);
+}
+.showcaseProject h3 { margin-block: 6px; }
+.showcaseProject figure { margin: 0; }
+.showcaseProject figure a { display: block; }
+.showcaseProject img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.showcaseProject figcaption {
+  margin-top: 10px;
+  color: var(--muted-text);
+  font-size: .875rem;
+}
