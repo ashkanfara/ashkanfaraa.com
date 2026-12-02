@@ -106,6 +106,19 @@ const projects: {
       ['Track Medicare status', 'The walkthrough shows a sample submission moving from sent to response received.'],
     ],
   },
+  {
+    name: 'Atlas',
+    mark: 'AT',
+    brand: 'Personal Health & Content',
+    brief: 'Personal health notes and meal logs can end up in different apps, while ideas for content get lost in separate notes.',
+    solution: 'Atlas brings everyday tracking into one view and suggests content ideas from topics you choose to share.',
+    note: 'Walkthrough with fictional entries. Content ideas can be reviewed before sharing.',
+    steps: [
+      ['Log a meal', 'Add a sample lunch to the daily log alongside your personal notes.'],
+      ['Review the week', 'See meals and routines together and pick a topic, such as preparing lunches ahead.'],
+      ['Create content ideas', 'Turn the selected topic into ideas for a short video, a checklist or a post without including private entries.'],
+    ],
+  },
 ]
 
 export function ConsultingShowcase() {
