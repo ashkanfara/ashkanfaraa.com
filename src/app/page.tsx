@@ -28,7 +28,7 @@ export default function Home() {
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>AI automation · Websites &amp; apps · Business systems</p>
             <h1 id="hero-title">Take on more work<br /><em>without chasing every job.</em></h1>
-            <p className={styles.lead}>I build websites, apps and automations that cut manual work and keep teams in sync. That frees your team to serve more customers without adding more admin.</p>
+            <p className={styles.lead}>I’ve built tools and automations for businesses that needed to get work out of inboxes and spreadsheets. I build websites, apps and connected systems that help your team serve more customers with less admin.</p>
             <div className={styles.actions}>
               <DiscoveryLink>Book a free workflow review</DiscoveryLink>
               <a className={styles.textLink} href="#approach">See how the work flows</a>
