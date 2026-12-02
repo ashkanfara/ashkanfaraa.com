@@ -7,7 +7,7 @@ import styles from './consulting.module.css'
 
 export const metadata: Metadata = {
   title: 'Ashkan Faraa | AI Consulting & Business Automation',
-  description: 'Find where repetitive work costs your team time and what is worth automating. Book a free, no-obligation 20-minute workflow review.',
+  description: 'Build connected workflows that help your team handle more work. Book a free, no-obligation 20-minute workflow review.',
 }
 
 export default function Home() {
@@ -20,8 +20,8 @@ export default function Home() {
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>AI consulting &amp; automation</p>
-            <h1 id="hero-title">What is manual work<br /><em>costing you?</em></h1>
-            <p className={styles.lead}>Every week, your team spends time copying information and chasing handoffs. In 20 minutes, we’ll find where that time goes and what’s worth fixing first.</p>
+            <h1 id="hero-title">Make room<br /><em>to grow.</em></h1>
+            <p className={styles.lead}>I design and build systems that help your team take on more work without adding more manual steps.</p>
             <div className={styles.actions}>
               <DiscoveryLink>Book a free workflow review</DiscoveryLink>
               <a className={styles.textLink} href="#approach">See what you could change</a>
@@ -50,13 +50,12 @@ export default function Home() {
         <section id="work" className={styles.work} aria-labelledby="work-title">
           <div className={styles.measureIntro}>
             <p className={styles.eyebrow}>On your free call</p>
-            <h2 id="work-title">Find the first fix worth making.</h2>
-            <p>Bring one task your team repeats. We’ll estimate what it costs in time and what could change. If building a solution makes sense, I can design it, connect your tools and test it with your team.</p>
+            <h2 id="work-title">Find what to improve before you grow.</h2>
+            <p>Tell me where you want to grow. We’ll look at what would strain your team as volume rises and what’s worth changing first.</p>
           </div>
           <dl className={styles.measurements}>
-            <div><dt>Time you could get back</dt><dd>Estimate the hours spent on one recurring process.</dd></div>
-            <div><dt>What those hours cost</dt><dd>Translate the time into an estimate using your numbers.</dd></div>
-            <div><dt>Capacity you could free up</dt><dd>Identify what to change first so the team can handle more work.</dd></div>
+            <div><dt>Spot the scaling constraint</dt><dd>Find where higher demand would put pressure on your current process.</dd></div>
+            <div><dt>Leave with a first step</dt><dd>Identify one workflow to improve and what the change needs to do.</dd></div>
           </dl>
         </section>
 
@@ -66,7 +65,7 @@ export default function Home() {
           </figure>
           <div className={styles.discoveryCopy}>
             <p className={styles.eyebrow}>Free workflow review · 20 minutes</p>
-            <h2 id="discovery-title">See what you could get back.</h2>
+            <h2 id="discovery-title">Build for your next stage of growth.</h2>
             <p>No obligation. You don’t need to know what to automate yet.</p>
             <DiscoveryForm bookingUrl={bookingUrl ?? undefined} />
           </div>

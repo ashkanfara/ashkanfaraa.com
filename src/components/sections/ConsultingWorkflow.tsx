@@ -9,44 +9,6 @@ const handoffs = [
   ['Oversight', 'Catch delays early', 'See what’s on track and flag exceptions for a person to review.'],
 ]
 
-const hoursFormat = new Intl.NumberFormat('en-AU', { maximumFractionDigits: 1 })
-const moneyFormat = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 })
-
-function WorkflowEstimate() {
-  const [frequency, setFrequency] = useState(12)
-  const [minutes, setMinutes] = useState(10)
-  const [hourlyCost, setHourlyCost] = useState('')
-  const hours = frequency * minutes / 60
-  const cost = Number(hourlyCost)
-
-  return (
-    <div className={styles.workflowEstimate}>
-      <div>
-        <p className={styles.eyebrow}>Illustrative estimate</p>
-        <h3>What could your team get back?</h3>
-        <p>Change the numbers to match one task.</p>
-      </div>
-      <div className={styles.estimateControls}>
-        <label>Times per week <strong>{frequency}</strong>
-          <input type="range" min="1" max="100" value={frequency} onChange={event => setFrequency(event.currentTarget.valueAsNumber)} />
-        </label>
-        <label>Minutes you could remove each time <strong>{minutes}</strong>
-          <input type="range" min="1" max="60" value={minutes} onChange={event => setMinutes(event.currentTarget.valueAsNumber)} />
-        </label>
-        <label className={styles.hourlyCost}>
-          Staff cost per hour (AUD, optional)
-          <input type="number" min="0" step="any" inputMode="decimal" placeholder="e.g. 50" value={hourlyCost} onChange={event => setHourlyCost(event.currentTarget.value)} />
-        </label>
-      </div>
-      <output className={styles.estimateTotal}>
-        <strong>{hoursFormat.format(hours)} hours</strong> of staff time per week
-        {cost > 0 && Number.isFinite(cost * hours) && <span>{moneyFormat.format(cost * hours)} in staff time per week</span>}
-      </output>
-      <p className={styles.estimateNote}>Based on your inputs. Staff time value represents capacity your team could use elsewhere.</p>
-    </div>
-  )
-}
-
 export function ConsultingWorkflow() {
   const scene = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
@@ -98,7 +60,14 @@ export function ConsultingWorkflow() {
           </li>
         ))}
       </ol>
-      <WorkflowEstimate />
+      <div className={styles.workflowOutcome}>
+        <div>
+          <p className={styles.eyebrow}>Built to handle more</p>
+          <h3>Take on more work. Keep it under control.</h3>
+          <p>New work follows a repeatable process, and your team can see what needs their attention.</p>
+        </div>
+        <a className={styles.textLink} href="#discovery">Find your first workflow to scale</a>
+      </div>
     </div>
   )
 }
