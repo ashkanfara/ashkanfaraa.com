@@ -33,9 +33,11 @@ export async function POST(request: Request) {
 
   // An already-open page from the previous build can still submit its original form.
   const preparation = input.kind === 'preparation'
-  const legacy = !preparation && input.preferredTime === undefined
+  const intake = input.kind === 'intake'
+  const legacy = !preparation && !intake && input.preferredTime === undefined
   const limits = legacy
     ? { ...contactLimits, ...legacyLimits }
+    : intake ? { ...contactLimits, business: 120, role: 100, workflow: 1300 }
     : preparation ? { ...contactLimits, workflow: 1300 } : { ...contactLimits, preferredTime: 150 }
   const fields: Record<string, string> = {}
   for (const [field, limit] of Object.entries(limits)) {
@@ -50,7 +52,7 @@ export async function POST(request: Request) {
   if (typeof notes !== 'string' || notes.trim().length > 1300) {
     return Response.json({ error: 'Keep your notes within 1,300 characters.' }, { status: 422 })
   }
-  if (preparation) {
+  if (preparation || intake) {
     for (const [field, limit] of Object.entries({ business: 120, role: 100, timing: 40 })) {
       const value = input[field]
       if (value === undefined || value === '') continue
@@ -70,10 +72,10 @@ export async function POST(request: Request) {
   }
 
   try {
-    const details = legacy || preparation
+    const details = legacy || preparation || intake
       ? [fields.business && `Business: ${fields.business}`, fields.role && `Role: ${fields.role}`, fields.timing && `Timeframe: ${fields.timing}`]
       : [`Preferred meeting time: ${fields.preferredTime}`]
-    const title = preparation ? 'AI consulting · Discovery call preparation' : 'AI consulting · Free 20-minute discovery call'
+    const title = preparation ? 'Technology consulting · Discovery call preparation' : intake ? 'Technology consulting · Pre-booking discovery questionnaire' : 'Technology consulting · Free 20-minute discovery call'
     const reason = [title, ...details, notes.trim()]
       .filter(Boolean).join('\n')
     await createConsultationApp({ name: fields.name, email: fields.email, instagram: '', reason }, 'discovery')
