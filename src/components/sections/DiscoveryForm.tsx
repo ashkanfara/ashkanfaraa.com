@@ -86,7 +86,7 @@ export function DiscoveryForm({ preparation = false, bookingUrl }: { preparation
       {status === 'sent' && intake && <a className={styles.button} href={bookingUrl}>Open booking calendar</a>}
       {status !== 'sent' && (
         <form onSubmit={submit} onChange={recordStart} className={styles.form} data-clarity-mask="true">
-          <p>{preparation ? 'Use the email address from your booking.' : intake ? 'Share a bit about the problem, then pick a time.' : 'Suggest a time that suits you. I’ll confirm by email.'}</p>
+          <p>{preparation ? 'Use the email address from your booking.' : intake ? 'Tell me what takes time, then pick a slot.' : 'Suggest a time that suits you. I’ll confirm by email.'}</p>
           <div className={styles.formRow}>
             <label>Name<input name="name" autoComplete="name" maxLength={100} required /></label>
             <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
@@ -110,8 +110,8 @@ export function DiscoveryForm({ preparation = false, bookingUrl }: { preparation
               </label>
             </>
           ) : intake ? (
-            <label>Which part of your work is slow or gets stuck between people or tools?
-              <textarea name="workflow" rows={3} maxLength={1300} placeholder="e.g. We re-enter job details in three tools after a quote is approved." required />
+            <label>What does your team keep doing by hand?
+              <textarea name="workflow" rows={3} maxLength={1300} placeholder="e.g. We copy new orders into a spreadsheet and chase approvals by email." required />
             </label>
           ) : (
             <>

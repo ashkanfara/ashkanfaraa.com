@@ -42,6 +42,7 @@
 .page p:not(.eyebrow), .page dd { color: var(--muted-text); }
 .lead { font-size: clamp(1.0625rem, 1.8vw, 1.32rem); max-width: 43ch; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 26px; }
+.heroNote { margin-top: 12px; font-size: .875rem; }
 .button { display: inline-flex; justify-content: center; align-items: center; text-align: center; min-height: 48px; padding: 10px 18px; border-radius: 4px; background: var(--accent-color); color: #17120b; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
 .button:hover { background: #f4d29a; }
 .button:disabled { opacity: .75; cursor: wait; }
