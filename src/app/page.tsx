@@ -6,8 +6,8 @@ import { getDiscoveryBookingUrl } from '@/lib/discovery-booking'
 import styles from './consulting.module.css'
 
 export const metadata: Metadata = {
-  title: 'Ashkan Faraa | AI Consulting & Business Automation',
-  description: 'Take on more work without chasing every job. Book a free, no-obligation 20-minute workflow review with Ashkan Faraa.',
+  title: 'Ashkan Faraa | Technology Consultant',
+  description: 'Technology consulting, websites and apps, and AI automation for growing businesses. Book a free 20-minute workflow review.',
 }
 
 const businessExamples = [
@@ -26,9 +26,9 @@ export default function Home() {
       <div className={styles.shell}>
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>AI consulting &amp; automation</p>
+            <p className={styles.eyebrow}>AI automation · Websites &amp; apps · Business systems</p>
             <h1 id="hero-title">Take on more work<br /><em>without chasing every job.</em></h1>
-            <p className={styles.lead}>I connect your tools and build the workflows your team needs to keep approvals, handoffs and delivery moving as you grow.</p>
+            <p className={styles.lead}>I build websites, apps and automations that cut manual work and keep teams in sync. That frees your team to serve more customers without adding more admin.</p>
             <div className={styles.actions}>
               <DiscoveryLink>Book a free workflow review</DiscoveryLink>
               <a className={styles.textLink} href="#approach">See how the work flows</a>
@@ -37,7 +37,7 @@ export default function Home() {
           </div>
           <figure className={styles.portrait}>
             <Image src="/images/portrait.jpg" alt="Ashkan Faraa seated in his study" fill preload sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1250px) 54vw, 685px" />
-            <figcaption><strong>Ashkan Faraa</strong><span>AI consultant · Melbourne</span></figcaption>
+            <figcaption><strong>Ashkan Faraa</strong><span>Technology Consultant · Melbourne</span></figcaption>
           </figure>
         </section>
 
