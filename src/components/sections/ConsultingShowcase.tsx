@@ -10,7 +10,8 @@ const projects = [
     name: 'Lead Desk',
     mark: 'LD',
     brand: 'Harbour Build',
-    description: 'Capture applications, flag priority leads and draft tailored replies for review.',
+    brief: 'New applications were competing for attention in one inbox.',
+    solution: 'The CRM captures applications, flags priority leads and prepares a reply so the team can review it and respond sooner.',
     note: 'Based on a CRM we built. Harbour Build and the information shown are sample data.',
     screens: [
       ['Prioritise leads', 'lead-desk', 'Lead inbox showing application details and reasons for prioritising a lead.'],
@@ -21,14 +22,16 @@ const projects = [
     name: 'Renovation Studio',
     mark: 'RS',
     brand: 'Lomana Renovation',
-    description: 'Follow a sample Melbourne renovation for Lomana Renovation, from the first kitchen photo to revised designs, a PDF proposal and client sign-off.',
+    brief: 'In this sample renovation, a homeowner wants to see what an older Melbourne kitchen could become before committing.',
+    solution: 'The studio pairs the existing photo with a new design, keeps contractor review and client sign-off in order, and gives the client a visual PDF proposal.',
     demo: RenovationDemo,
   },
   {
     name: 'Client Portal',
     mark: 'CP',
     brand: 'Paperbark Advisory',
-    description: 'Give clients a document checklist and let the team see what’s missing, with reminders ready to send.',
+    brief: 'In this sample advisory practice, staff spend time checking which clients still owe documents.',
+    solution: 'The portal gives clients a checklist and shows staff what’s missing, so they can send reminders and move complete cases into review.',
     note: 'Illustrative screens with sample data.',
     screens: [
       ['Collect documents', 'client-documents', 'Client checklist showing received and missing documents.'],
@@ -40,7 +43,8 @@ const projects = [
     name: 'Freight Desk',
     mark: 'FD',
     brand: 'Southern Track Freight',
-    description: 'Check whether a truck matches its load, flag missing documents and keep dispatch in control of assignment.',
+    brief: 'In this sample freight operation, dispatch needs to match a load to a truck with enough capacity and the right paperwork.',
+    solution: 'Freight Desk flags capacity and paperwork issues before dispatch assigns the load.',
     demo: FreightDemo,
   },
 ]
@@ -65,12 +69,15 @@ export function ConsultingShowcase() {
         <div aria-live="polite">
           <p className={styles.eyebrow}>{project.brand}</p>
           <h3>{project.name}</h3>
-          <p>{project.description}</p>
         </div>
         {Demo ? <Demo /> : project.screens && (
           <ShowcaseScreens screens={project.screens} note={project.note} screen={selection.screen}
             onSelect={screen => setSelection({ project: selection.project, screen })} />
         )}
+        <dl className={styles.showcaseSummary}>
+          <div><dt>The brief</dt><dd>{project.brief}</dd></div>
+          <div><dt>What it does</dt><dd>{project.solution}</dd></div>
+        </dl>
       </div>
     </section>
   )

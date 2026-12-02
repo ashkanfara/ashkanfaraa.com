@@ -337,3 +337,14 @@
 }
 .demoPanel figure + p { margin-top: 16px; }
 .demoPanel .showcaseSteps a { align-self: center; text-decoration: underline; }
+
+.showcaseSummary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 16px 28px;
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+.showcaseSummary dt { font-weight: 650; }
+.showcaseSummary dd { margin: 4px 0 0; color: var(--muted-text); }
