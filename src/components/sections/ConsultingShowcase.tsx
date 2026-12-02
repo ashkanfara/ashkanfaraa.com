@@ -111,12 +111,14 @@ const projects: {
     mark: 'AT',
     brand: 'Personal Health & Content',
     brief: 'Personal health notes and meal logs can end up in different apps, while ideas for content get lost in separate notes.',
-    solution: 'Atlas brings everyday tracking into one view and suggests content ideas from topics you choose to share.',
+    solution: 'Atlas brings everyday tracking into one view and turns a topic you choose into content ideas and a practical filming plan.',
     note: 'Walkthrough with fictional entries. Content ideas can be reviewed before sharing.',
     steps: [
       ['Log a meal', 'Add a sample lunch to the daily log alongside your personal notes.'],
       ['Review the week', 'See meals and routines together and pick a topic, such as preparing lunches ahead.'],
-      ['Create content ideas', 'Turn the selected topic into ideas for a short video, a checklist or a post without including private entries.'],
+      ['Create content ideas', 'Turn the selected topic into ideas for a short video, a checklist or a post. Only the chosen topic is used in this example.'],
+      ['Plan the shoot', 'For a lunch-prep video, film on the kitchen bench near a window. Start with a wide shot of the ingredients, capture the prep from overhead, then finish with a close-up of the packed lunch.'],
+      ['Prepare to publish', 'Record the clips, pick a cover frame and review the caption before choosing when to post.'],
     ],
   },
 ]
