@@ -4,11 +4,8 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { clarityEvent, clarityTag } from '@/lib/clarity'
 import styles from '@/app/consulting.module.css'
 
-export function DiscoveryLink({ children, bookingUrl }: { children: ReactNode; bookingUrl?: string }) {
-  return <a className={styles.button} href={bookingUrl ?? '#discovery'} onClick={() => {
-    clarityEvent('discovery_cta_clicked')
-    if (bookingUrl) clarityEvent('discovery_booking_started')
-  }}>{children}</a>
+export function DiscoveryLink({ children }: { children: ReactNode }) {
+  return <a className={styles.button} href="#discovery" onClick={() => clarityEvent('discovery_cta_clicked')}>{children}</a>
 }
 
 export function DiscoveryAttribution() {
@@ -34,7 +31,8 @@ export function DiscoveryAttribution() {
   return null
 }
 
-export function DiscoveryForm({ preparation = false }: { preparation?: boolean }) {
+export function DiscoveryForm({ preparation = false, bookingUrl }: { preparation?: boolean; bookingUrl?: string }) {
+  const intake = Boolean(bookingUrl) && !preparation
   const pending = useRef(false)
   const started = useRef(false)
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -51,6 +49,7 @@ export function DiscoveryForm({ preparation = false }: { preparation?: boolean }
     if (pending.current) return
     const data = Object.fromEntries(new FormData(event.currentTarget))
     if (preparation) data.kind = 'preparation'
+    if (intake) data.kind = 'booking-intake'
     pending.current = true
     setStatus('sending')
     try {
@@ -67,6 +66,10 @@ export function DiscoveryForm({ preparation = false }: { preparation?: boolean }
       }
       setStatus('sent')
       clarityEvent(preparation ? 'discovery_preparation_received' : 'discovery_request_received')
+      if (intake && bookingUrl) {
+        clarityEvent('discovery_booking_started')
+        window.location.assign(bookingUrl)
+      }
     } catch {
       setError('Please try again or email info@ashkanfaraa.com.')
       setStatus('error')
@@ -78,11 +81,12 @@ export function DiscoveryForm({ preparation = false }: { preparation?: boolean }
   return (
     <div className={styles.formPanel}>
       <p role="status" className={status === 'sent' ? styles.confirmation : undefined}>
-        {status === 'sent' && (preparation ? 'Thanks. I’ll read your notes before our call.' : 'Request received. I’ll email you to confirm a time for your free 20-minute call.')}
+        {status === 'sent' && (preparation ? 'Thanks. I’ll read your notes before our call.' : intake ? 'Details saved. Opening the calendar…' : 'Request received. I’ll email you to confirm a time for your free 20-minute call.')}
       </p>
+      {status === 'sent' && intake && <a className={styles.button} href={bookingUrl}>Open booking calendar</a>}
       {status !== 'sent' && (
         <form onSubmit={submit} onChange={recordStart} className={styles.form} data-clarity-mask="true">
-          <p>{preparation ? 'Use the email address from your booking.' : 'Suggest a time that suits you. I’ll confirm by email.'}</p>
+          <p>{preparation ? 'Use the email address from your booking.' : intake ? 'Tell me what you have in mind, then pick a time.' : 'Suggest a time that suits you. I’ll confirm by email.'}</p>
           <div className={styles.formRow}>
             <label>Name<input name="name" autoComplete="name" maxLength={100} required /></label>
             <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
@@ -105,6 +109,10 @@ export function DiscoveryForm({ preparation = false }: { preparation?: boolean }
                 </select>
               </label>
             </>
+          ) : intake ? (
+            <label>What would you like to automate?
+              <textarea name="workflow" rows={3} maxLength={1300} placeholder="e.g. We lose track of quotes that need a follow-up." required />
+            </label>
           ) : (
             <>
               <label>Preferred meeting time, including time zone
@@ -121,7 +129,7 @@ export function DiscoveryForm({ preparation = false }: { preparation?: boolean }
           <p className={styles.formNote}>I’ll use these details to respond. Please leave out confidential information.</p>
           {status === 'error' && <p role="alert" className={styles.error}>{error}</p>}
           <button className={styles.button} type="submit" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Sending…' : preparation ? 'Send my notes' : 'Request my free call'}
+            {status === 'sending' ? 'Sending…' : preparation ? 'Send my notes' : intake ? 'Continue to calendar' : 'Request my free call'}
           </button>
         </form>
       )}

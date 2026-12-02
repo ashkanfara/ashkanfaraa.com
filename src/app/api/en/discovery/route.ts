@@ -33,10 +33,11 @@ export async function POST(request: Request) {
 
   // An already-open page from the previous build can still submit its original form.
   const preparation = input.kind === 'preparation'
-  const legacy = !preparation && input.preferredTime === undefined
+  const intake = input.kind === 'booking-intake'
+  const legacy = !preparation && !intake && input.preferredTime === undefined
   const limits = legacy
     ? { ...contactLimits, ...legacyLimits }
-    : preparation ? { ...contactLimits, workflow: 1300 } : { ...contactLimits, preferredTime: 150 }
+    : preparation || intake ? { ...contactLimits, workflow: 1300 } : { ...contactLimits, preferredTime: 150 }
   const fields: Record<string, string> = {}
   for (const [field, limit] of Object.entries(limits)) {
     const value = input[field]
@@ -72,8 +73,8 @@ export async function POST(request: Request) {
   try {
     const details = legacy || preparation
       ? [fields.business && `Business: ${fields.business}`, fields.role && `Role: ${fields.role}`, fields.timing && `Timeframe: ${fields.timing}`]
-      : [`Preferred meeting time: ${fields.preferredTime}`]
-    const title = preparation ? 'AI consulting · Discovery call preparation' : 'AI consulting · Free 20-minute discovery call'
+      : intake ? [] : [`Preferred meeting time: ${fields.preferredTime}`]
+    const title = preparation ? 'AI consulting · Discovery call preparation' : intake ? 'AI consulting · Pre-booking enquiry' : 'AI consulting · Free 20-minute discovery call'
     const reason = [title, ...details, notes.trim()]
       .filter(Boolean).join('\n')
     await createConsultationApp({ name: fields.name, email: fields.email, instagram: '', reason }, 'discovery')

@@ -68,7 +68,7 @@
 .page h1.prepTitle { font-size: clamp(2.1rem, 5vw, 4rem); }
 
 
-.opportunityStrip, .approach, .work, .discovery, .faq { scroll-margin-top: 96px; }
+.opportunityStrip, .approach, .work, .discovery { scroll-margin-top: 96px; }
 .opportunityStrip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -84,15 +84,28 @@
 .opportunityStrip p + p { border-left: 1px solid var(--rule); }
 .opportunityStrip span { display: block; font-size: .875rem; color: var(--muted-text); font-weight: 500; }
 .approach, .work { padding-block: clamp(38px, 7vw, 88px); }
-.work, .faq { border-top: 1px solid var(--rule); }
+.work { border-top: 1px solid var(--rule); }
 .sectionIntro { display: flex; gap: 16px 28px; justify-content: space-between; align-items: end; flex-wrap: wrap; margin-bottom: 22px; }
 .sectionIntro h2 { margin: 0; }
-.sectionIntro p { max-width: 35ch; }
 .workflowExplorer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: clamp(18px, 4vw, 48px);
   border: 1px solid var(--rule);
   border-radius: 5px;
   background: radial-gradient(ellipse at 63% 0%, #37271a 0%, transparent 68%), var(--surface);
+}
+.workflowExplorer::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -60% -25%;
+  background:
+    radial-gradient(ellipse at 45% 45%, #d0964a40, transparent 36%),
+    radial-gradient(ellipse at 72% 62%, #8a55382b, transparent 33%);
+  opacity: .7;
+  pointer-events: none;
 }
 .diagramHeader { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 27px; }
 .diagramHeader p { font-size: .9rem; }
@@ -143,15 +156,9 @@
 .discovery { border: 1px solid var(--rule); border-radius: 5px; background: var(--surface); padding: clamp(18px, 4vw, 48px); }
 .discoveryWithPhoto { display: grid; grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr); align-items: center; gap: clamp(20px, 6vw, 72px); }
 .preparation { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 5vw, 60px); align-items: start; }
-.discoveryCopy p { max-width: 43ch; }
-.discoveryCopy .actions { align-items: flex-start; flex-direction: column; }
+.discoveryCopy .formPanel { margin-top: 15px; }
 .discoveryPhoto { position: relative; aspect-ratio: 1122 / 1402; overflow: hidden; border-radius: 4px; }
 .discoveryPhoto img { object-fit: contain; filter: brightness(1.15); }
-.faq { display: grid; grid-template-columns: minmax(0,.65fr) minmax(0,1.35fr); padding-block: clamp(28px,5vw,56px); margin-top: 28px; gap: 12px 40px; align-items: start; }
-.faq details { border-bottom: 1px solid var(--rule); padding-block: 8px; }
-.faq summary { cursor: pointer; font-weight: 700; padding-block: 4px; }
-.faq details p { padding-bottom: 6px; }
-.faq > .button { justify-self: start; grid-column: 2; }
 @media (min-width: 761px) {
   .heroCopy { container-type: inline-size; }
   .heroCopy h1 { font-size: clamp(2.25rem, 13.5cqi, 4.85rem); }
@@ -159,10 +166,9 @@
 @media (max-width: 760px) {
   .shell, .header :global(.header-inner) { width: calc(100% - 36px); }
   .page { padding-top: 98px; }
-  .hero, .featuredWork, .faq, .discoveryWithPhoto, .preparation { grid-template-columns: 1fr; }
+  .hero, .featuredWork, .discoveryWithPhoto, .preparation { grid-template-columns: 1fr; }
   .portrait { aspect-ratio: 1.08; }
   .discoveryCopy { grid-row: 1; }
-  .faq > .button { grid-column: auto; }
 }
 @media (max-width: 480px) {
   .opportunityStrip, .examples ul, .formRow { grid-template-columns: 1fr; }
@@ -186,12 +192,15 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .heroCopy { animation: consultingEnter .38s ease-out both; }
+  .workflowExplorer::before { animation: workflowLight 9s ease-in-out infinite alternate; }
   .stageJourney::after { animation: followWorkflow 6s ease-in-out infinite; }
   .stageJourney .diagramNode { animation: lightNode 6s ease-out infinite; }
   .stageJourney li:nth-child(2) .diagramNode { animation-delay: 1.6s; }
   .stageJourney li:nth-child(3) .diagramNode { animation-delay: 3.2s; }
+  .workflowExplorer[data-paused="true"]::before,
   .workflowExplorer[data-paused="true"] .stageJourney::after,
   .workflowExplorer[data-paused="true"] .diagramNode { animation-play-state: paused; }
+  @keyframes workflowLight { from { transform: translateX(-19%) scale(.85); opacity: .48; } to { transform: translateX(21%) scale(1.15); opacity: .92; } }
   @keyframes consultingEnter { from { opacity: 0; transform: translateY(6px); } }
   @keyframes followWorkflow { 0%, 100% { transform: scaleX(0); } 60%, 92% { transform: scaleX(1); } }
   @keyframes lightNode { 0%, 25% { background-color: #efc987; } 40%, 100% { background-color: var(--surface); } }

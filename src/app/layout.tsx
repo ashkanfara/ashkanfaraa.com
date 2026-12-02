@@ -5,7 +5,6 @@ import { headers } from 'next/headers';
 import { pageAlternates } from '@/lib/site-locale';
 import { ClarityScript } from "@/components/analytics/ClarityScript";
 import "./globals.css";
-import { getDiscoveryBookingUrl } from '@/lib/discovery-booking';
 
 const vazirmatn = Vazirmatn({
   variable: "--font-vazirmatn",
@@ -56,7 +55,7 @@ export default async function RootLayout({
       <body className="w-full min-h-full bg-background text-foreground">
         <ClarityScript />
         {requestHeaders.has('x-site-path') && <a className="skip-link" href="#main-content">{locale === 'fa' ? 'رفتن به محتوای اصلی' : 'Skip to content'}</a>}
-        <Header discoveryBookingUrl={getDiscoveryBookingUrl()} />
+        <Header />
         {children}
       </body>
     </html>

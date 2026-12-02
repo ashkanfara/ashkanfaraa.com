@@ -16,14 +16,9 @@ const ideas = [
   ['Renovation approvals', 'Keep decisions and changes with the job.'],
 ]
 
-const questions = [
-  ['Is the call free?', 'Yes. The first 20 minutes are free. Detailed assessments, implementation and ongoing support are paid services.'],
-  ['Can we keep our current tools?', 'Often, yes. We start with what your team already uses and flag any gaps before you commit.'],
-]
-
 export default function Home() {
   const bookingUrl = getDiscoveryBookingUrl()
-  const callLabel = bookingUrl ? 'Book a free 20-minute call' : 'Request a free 20-minute call'
+  const callLabel = bookingUrl ? 'Book my free call' : 'Request a free call'
 
   return (
     <main id="main-content" className={styles.page}>
@@ -33,9 +28,9 @@ export default function Home() {
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>AI consulting &amp; automation</p>
             <h1 id="hero-title">Less busywork.<br /><em>More business.</em></h1>
-            <p className={styles.lead}>I build practical automations for the work that slows your team down.</p>
+            <p className={styles.lead}>Automate enquiries, follow-ups and everyday admin.</p>
             <div className={styles.actions}>
-              <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
+              <DiscoveryLink>{callLabel}</DiscoveryLink>
               <a className={styles.textLink} href="#approach">See a workflow in action</a>
             </div>
           </div>
@@ -54,7 +49,6 @@ export default function Home() {
         <section id="approach" className={styles.approach} aria-labelledby="approach-title">
           <div className={styles.sectionIntro}>
             <h2 id="approach-title">Start with one workflow.</h2>
-            <p>Pick one repetitive task. I’ll help you simplify it, test it with your team and improve it over time.</p>
           </div>
           <ConsultingWorkflow />
         </section>
@@ -65,7 +59,7 @@ export default function Home() {
             <div>
               <p className={styles.eyebrow}>Built for my business</p>
               <h3>Instagram enquiries</h3>
-              <p>Common questions get an approved reply. Messages that need judgement can go to a human for review.</p>
+              <p>Routine replies go out from approved templates. Your team reviews the rest.</p>
             </div>
             <ol className={styles.branch} aria-label="Instagram enquiry routing">
               <li>Incoming message</li>
@@ -90,20 +84,8 @@ export default function Home() {
           <div className={styles.discoveryCopy}>
             <p className={styles.eyebrow}>Free discovery call · 20 minutes</p>
             <h2 id="discovery-title">Bring me one task.</h2>
-            <p>I’ll help you work out whether it’s worth automating and what a sensible first step could be.</p>
-            {bookingUrl ? (
-              <div className={styles.actions}>
-                <DiscoveryLink bookingUrl={bookingUrl}>Book my free call</DiscoveryLink>
-                <p className={styles.formNote}>Already booked? <a className={styles.textLink} href="/en/discovery/preparation">Optional call preparation</a></p>
-              </div>
-            ) : <DiscoveryForm />}
+            <DiscoveryForm bookingUrl={bookingUrl ?? undefined} />
           </div>
-        </section>
-
-        <section className={styles.faq} aria-labelledby="faq-title">
-          <h2 id="faq-title">Before we talk</h2>
-          <div>{questions.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
-          <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
         </section>
 
         <footer className={styles.footer}>
