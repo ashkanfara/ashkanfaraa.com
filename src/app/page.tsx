@@ -137,7 +137,7 @@ export default function Home() {
           <div className={styles.discoveryBooking}>
           {bookingUrl ? (
             <div className={styles.formPanel}>
-              <p>Choose an available time in the calendar and confirm with your name and email.</p>
+              <p>Answer a few quick questions first. After you submit, choose an available time in the calendar and confirm with your name and email.</p>
               <DiscoveryLink bookingUrl={bookingUrl}>Book my free call</DiscoveryLink>
               <p className={styles.formNote}>Already booked? <a className={styles.textLink} href="/en/discovery/preparation">Share a few details before we meet</a> (optional).</p>
             </div>
