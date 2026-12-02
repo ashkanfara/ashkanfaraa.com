@@ -306,3 +306,34 @@
   color: var(--muted-text);
   font-size: .875rem;
 }
+
+.demoPanel {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.demoStages, .demoChecks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0;
+  margin-block: 16px;
+  list-style: none;
+}
+.demoStages li, .demoChecks div {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.demoStages li[aria-current] {
+  border-color: #d6ae6f;
+  color: #ffe4b5;
+}
+.demoChecks dt, .demoNote { color: var(--muted-text); font-size: .875rem; }
+.demoChecks dd { margin: 0; }
+.showcaseProject .demoComparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.demoPanel figure + p { margin-top: 16px; }
+.demoPanel .showcaseSteps a { align-self: center; text-decoration: underline; }

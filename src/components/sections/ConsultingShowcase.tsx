@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
+import { FreightDemo, RenovationDemo } from './ShowcaseDemos'
 import styles from '@/app/consulting.module.css'
 
 const projects = [
@@ -21,11 +22,7 @@ const projects = [
     mark: 'RS',
     label: 'Product concept',
     description: 'Turn a kitchen photo and client brief into design revisions, a visual PDF proposal and sign-off before scheduling.',
-    note: 'Illustrative screens and design renders.',
-    screens: [
-      ['Compare designs', 'renovation-studio', 'Existing kitchen and revised concept side by side, with the design brief.'],
-      ['Review and approve', 'renovation-approval', 'Client sign-off screen showing contractor review, revision history and the PDF proposal.'],
-    ],
+    demo: RenovationDemo,
   },
   {
     name: 'Client Portal',
@@ -39,13 +36,19 @@ const projects = [
       ['Prepare reminders', 'document-workflow', 'Document workflow that checks requirements and prepares a reminder.'],
     ],
   },
+  {
+    name: 'Freight Desk',
+    mark: 'FD',
+    label: 'Product concept',
+    description: 'Check whether a truck matches its load, flag missing documents and keep dispatch in control of assignment.',
+    demo: FreightDemo,
+  },
 ]
 
 export function ConsultingShowcase() {
   const [selection, setSelection] = useState({ project: 0, screen: 0 })
   const project = projects[selection.project]
-  const [screenName, file, alt] = project.screens[selection.screen]
-  const src = `/images/work/${file}.webp`
+  const Demo = project.demo
 
   return (
     <section id="showcase" className={styles.showcase} aria-labelledby="showcase-title">
@@ -64,22 +67,40 @@ export function ConsultingShowcase() {
           <h3>{project.name}</h3>
           <p>{project.description}</p>
         </div>
-        <div className={styles.showcaseSteps} role="group" aria-label="Choose a screen">
-          {project.screens.map(([name], index) => (
-            <button key={name} type="button" aria-pressed={index === selection.screen}
-              onClick={() => setSelection({ project: selection.project, screen: index })}>
-              {name}
-            </button>
-          ))}
-        </div>
-        <figure>
-          <a href={src} target="_blank" rel="noreferrer" aria-label={`Open full-size image: ${screenName} (new tab)`}>
-            <Image src={src} alt={alt} width={1536} height={1024}
-              sizes="(max-width: 760px) calc(100vw - 60px), 1100px" />
-          </a>
-          <figcaption>{project.note}</figcaption>
-        </figure>
+        {Demo ? <Demo /> : project.screens && (
+          <ShowcaseScreens screens={project.screens} note={project.note} screen={selection.screen}
+            onSelect={screen => setSelection({ project: selection.project, screen })} />
+        )}
       </div>
     </section>
+  )
+}
+
+function ShowcaseScreens({ screens, note, screen, onSelect }: {
+  screens: string[][]
+  note: string
+  screen: number
+  onSelect: (screen: number) => void
+}) {
+  const [screenName, file, alt] = screens[screen]
+  const src = `/images/work/${file}.webp`
+
+  return (
+    <>
+      <div className={styles.showcaseSteps} role="group" aria-label="Choose a screen">
+        {screens.map(([name], index) => (
+          <button key={name} type="button" aria-pressed={index === screen} onClick={() => onSelect(index)}>
+            {name}
+          </button>
+        ))}
+      </div>
+      <figure>
+        <a href={src} target="_blank" rel="noreferrer" aria-label={`Open full-size image: ${screenName} (new tab)`}>
+          <Image src={src} alt={alt} width={1536} height={1024}
+            sizes="(max-width: 760px) calc(100vw - 60px), 1100px" />
+        </a>
+        <figcaption>{note}</figcaption>
+      </figure>
+    </>
   )
 }
