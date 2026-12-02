@@ -13,7 +13,7 @@ export function Header({ discoveryBookingUrl }: { discoveryBookingUrl: string | 
   const [open, setOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   const links = consulting
-    ? [{ label: 'What’s possible', href: '/#opportunities' }, { label: 'Portfolio', href: '/#work' }, { label: 'Discovery call', href: discoveryBookingUrl ?? '/#discovery' }]
+    ? [{ label: 'What’s possible', href: '/#opportunities' }, { label: 'Portfolio', href: '/#work' }, { label: 'Discovery call', href: '/en/discovery/intake' }]
     : en
     ? [{ label: 'The approach', href: '/#approach' }, { label: 'Private session', href: '/en/consultation' }, { label: 'The course', href: '/en/course' }]
     : [{ label: 'نگاه من', href: '/fa#approach' }, { label: 'جلسه خصوصی', href: '/consultation' }, { label: 'دوره مهاجرت', href: '/course' }]
