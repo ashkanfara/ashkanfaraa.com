@@ -97,6 +97,14 @@ export function ConsultingWorkflow() {
           ))}
         </ol>
         <p className={styles.assemblyDetail} role="status">{stages[active].detail}</p>
+        <div className={styles.assemblyResults}>
+          <p className={styles.eyebrow}>Potential results</p>
+          <ul>
+            <li>Less time drafting replies</li>
+            <li>Fewer missed follow-ups</li>
+            <li>More chances to win the work</li>
+          </ul>
+        </div>
       </div>
     </div>
   )

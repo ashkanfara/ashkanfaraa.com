@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { DiscoveryAttribution, DiscoveryForm, DiscoveryLink } from '@/components/sections/DiscoveryForm'
 import { ConsultingWorkflow } from '@/components/sections/ConsultingWorkflow'
+import { ConsultingTours } from '@/components/sections/ConsultingTours'
 import { getDiscoveryBookingUrl } from '@/lib/discovery-booking'
 import styles from './consulting.module.css'
 
@@ -9,12 +10,6 @@ export const metadata: Metadata = {
   title: 'Ashkan Faraa | AI Consulting & Business Automation',
   description: 'Practical AI and automation for teams that want to spend less time on admin. Book a free 20-minute discovery call.',
 }
-
-const ideas = [
-  ['Clinic paperwork', 'Send contracts and track missing signatures.'],
-  ['Delivery assignments', 'See who owns each job and what happened last.'],
-  ['Renovation approvals', 'Keep decisions and changes with the job.'],
-]
 
 export default function Home() {
   const bookingUrl = getDiscoveryBookingUrl()
@@ -55,26 +50,8 @@ export default function Home() {
 
         <section id="work" className={styles.work} aria-labelledby="work-title">
           <h2 id="work-title">What this looks like.</h2>
-          <article className={styles.featuredWork}>
-            <div>
-              <p className={styles.eyebrow}>Built for my business</p>
-              <h3>Instagram enquiries</h3>
-              <p>Routine replies go out from approved templates. Your team reviews the rest.</p>
-            </div>
-            <ol className={styles.branch} aria-label="Instagram enquiry routing">
-              <li>Incoming message</li>
-              <li><span>Known question</span>Approved reply</li>
-              <li><span>Needs judgement</span>Draft for review</li>
-            </ol>
-          </article>
-          <div className={styles.examples}>
-            <p className={styles.eyebrow}>Illustrative examples</p>
-            <ul>
-              {ideas.map(([title, description]) => (
-                <li key={title}><strong>{title}</strong><span>{description}</span></li>
-              ))}
-            </ul>
-          </div>
+          <ConsultingTours />
+          <p className={styles.internalWork}>Built for my own business: approved replies and human review for Instagram enquiries.</p>
         </section>
 
         <section id="discovery" className={`${styles.discovery} ${styles.discoveryWithPhoto}`} aria-labelledby="discovery-title">
