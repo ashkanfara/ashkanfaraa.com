@@ -21,10 +21,10 @@ export default function Home() {
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>AI consulting &amp; automation</p>
             <h1 id="hero-title">Make work flow<br /><em>across your business.</em></h1>
-            <p className={styles.lead}>I design and build the systems that move work between your people, tools and teams.</p>
+            <p className={styles.lead}>I design and implement systems that connect your tools, reduce manual work and keep teams on the same page.</p>
             <div className={styles.actions}>
               <DiscoveryLink>Tell me what’s slowing you down</DiscoveryLink>
-              <a className={styles.textLink} href="#approach">See how the handoff works</a>
+              <a className={styles.textLink} href="#approach">See what I build</a>
             </div>
           </div>
           <figure className={styles.portrait}>
@@ -34,14 +34,14 @@ export default function Home() {
         </section>
 
         <section id="opportunities" className={styles.opportunityStrip} aria-label="What you can automate">
-          <p>Connect your systems<span>Sales, delivery and finance</span></p>
-          <p>Build in human approval<span>Decisions stay with the right people</span></p>
-          <p>Make work visible<span>Track owners, status and exceptions</span></p>
+          <p>Workflow design<span>Map the process and agree what to fix</span></p>
+          <p>Systems integration<span>Connect the software your team already uses</span></p>
+          <p>AI and automation<span>Automate routine steps and build in approvals</span></p>
         </section>
 
         <section id="approach" className={styles.approach} aria-labelledby="approach-title">
           <div className={styles.sectionIntro}>
-            <h2 id="approach-title">From approved quote to invoice.</h2>
+            <h2 id="approach-title">Get work moving. Know where it stands.</h2>
           </div>
           <ConsultingWorkflow />
         </section>
@@ -50,10 +50,10 @@ export default function Home() {
           <div className={styles.measureIntro}>
             <p className={styles.eyebrow}>How we work</p>
             <h2 id="work-title">Agree on what better means.</h2>
-            <p>We map the work as it happens today and choose what to measure before I build. Then we test the new process with your team.</p>
+            <p>Work directly with me from mapping the process and agreeing on success measures to testing the build with your team.</p>
           </div>
           <dl className={styles.measurements}>
-            <div><dt>Time to start</dt><dd>From quote approval to a job ready for delivery.</dd></div>
+            <div><dt>Time to start</dt><dd>From new work coming in to your team being ready to start.</dd></div>
             <div><dt>Repeat data entry</dt><dd>How often your team copies the same information between tools.</dd></div>
           </dl>
         </section>

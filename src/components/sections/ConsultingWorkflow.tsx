@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import styles from '@/app/consulting.module.css'
 
 const handoffs = [
-  ['Sales', 'Quote approved', 'The agreed scope and price become the starting point.'],
-  ['Operations', 'Job ready to start', 'The team receives the scope, dates and owner in one place.'],
-  ['Finance', 'Invoice ready to review', 'The agreed details carry through to a draft invoice.'],
+  ['Intake', 'Start work sooner', 'New work goes into one place with the details your team needs.'],
+  ['Delivery', 'Keep handoffs clear', 'The next person gets the task, due date and context together.'],
+  ['Oversight', 'Catch delays early', 'See what’s on track and flag exceptions for a person to review.'],
 ]
 
 export function ConsultingWorkflow() {
@@ -45,12 +45,12 @@ export function ConsultingWorkflow() {
         <video ref={video} className={styles.workflowVideo} src="/video/workflow-light.mp4" muted loop playsInline preload="none" aria-hidden="true" />
       )}
       <div className={styles.diagramHeader}>
-        <p>Illustrative workflow</p>
+        <p>Example · From new work to delivery</p>
         {allowMotion && <button className={styles.motionToggle} type="button" onClick={() => setPaused(current => !current)}>
           {paused ? 'Play motion' : 'Pause motion'}
         </button>}
       </div>
-      <ol className={styles.handoff} aria-label="Quote-to-invoice workflow">
+      <ol className={styles.handoff} aria-label="New work to delivery workflow">
         {handoffs.map(([team, title, detail]) => (
           <li key={team}>
             <span className={styles.handoffNode} aria-hidden="true" />
