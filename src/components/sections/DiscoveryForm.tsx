@@ -5,9 +5,9 @@ import { clarityEvent, clarityTag } from '@/lib/clarity'
 import styles from '@/app/consulting.module.css'
 
 export function DiscoveryLink({ children, bookingUrl }: { children: ReactNode; bookingUrl?: string }) {
-  return <a className={styles.button} href={bookingUrl ?? '#discovery'} onClick={() => {
+  return <a className={styles.button} href={bookingUrl ? '/en/discovery/intake' : '#discovery'} onClick={() => {
     clarityEvent('discovery_cta_clicked')
-    if (bookingUrl) clarityEvent('discovery_booking_started')
+    if (bookingUrl) clarityEvent('discovery_intake_started')
   }}>{children}</a>
 }
 
@@ -34,7 +34,7 @@ export function DiscoveryAttribution() {
   return null
 }
 
-export function DiscoveryForm({ preparation = false }: { preparation?: boolean }) {
+export function DiscoveryForm({ preparation = false, intake = false, bookingUrl }: { preparation?: boolean; intake?: boolean; bookingUrl?: string }) {
   const pending = useRef(false)
   const started = useRef(false)
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -51,6 +51,7 @@ export function DiscoveryForm({ preparation = false }: { preparation?: boolean }
     if (pending.current) return
     const data = Object.fromEntries(new FormData(event.currentTarget))
     if (preparation) data.kind = 'preparation'
+    if (intake) data.kind = 'intake'
     pending.current = true
     setStatus('sending')
     try {
@@ -65,8 +66,13 @@ export function DiscoveryForm({ preparation = false }: { preparation?: boolean }
         setStatus('error')
         return
       }
+      if (intake && bookingUrl) {
+        clarityEvent('discovery_intake_received')
+        window.location.assign(bookingUrl)
+        return
+      }
       setStatus('sent')
-      clarityEvent(preparation ? 'discovery_preparation_received' : 'discovery_request_received')
+      clarityEvent(preparation ? 'discovery_preparation_received' : intake ? 'discovery_intake_received' : 'discovery_request_received')
     } catch {
       setError('Please try again or email info@ashkanfaraa.com.')
       setStatus('error')
@@ -78,20 +84,20 @@ export function DiscoveryForm({ preparation = false }: { preparation?: boolean }
   return (
     <div className={styles.formPanel}>
       <p role="status" className={status === 'sent' ? styles.confirmation : undefined}>
-        {status === 'sent' && (preparation ? 'Thanks. I’ll read your notes before our call.' : 'Request received. I’ll email you to confirm a time for your free 20-minute call.')}
+        {status === 'sent' && (preparation ? 'Thanks. I’ll read your notes before our call.' : intake ? 'Your answers were received. Please email info@ashkanfaraa.com to choose a time.' : 'Request received. I’ll email you to confirm a time for your free 20-minute call.')}
       </p>
       {status !== 'sent' && (
         <form onSubmit={submit} onChange={recordStart} className={styles.form} data-clarity-mask="true">
-          <p>{preparation ? 'Use the email address from your booking.' : 'Suggest a time that suits you. I’ll confirm by email.'}</p>
+          <p>{preparation ? 'Use the email address from your booking.' : intake ? 'Answer a few questions first. The booking calendar opens after you submit.' : 'Suggest a time that suits you. I’ll confirm by email.'}</p>
           <div className={styles.formRow}>
             <label>Name<input name="name" autoComplete="name" maxLength={100} required /></label>
             <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
           </div>
-          {preparation ? (
+          {preparation || intake ? (
             <>
               <div className={styles.formRow}>
-                <label>Business<input name="business" autoComplete="organization" maxLength={120} /></label>
-                <label>Your role<input name="role" autoComplete="organization-title" maxLength={100} /></label>
+                <label>Business<input name="business" autoComplete="organization" maxLength={120} required={intake} /></label>
+                <label>Your role<input name="role" autoComplete="organization-title" maxLength={100} required={intake} /></label>
               </div>
               <label>What repeats, and how often?
                 <textarea name="workflow" rows={4} maxLength={1300} required />
@@ -121,7 +127,7 @@ export function DiscoveryForm({ preparation = false }: { preparation?: boolean }
           <p className={styles.formNote}>I’ll use these details to respond. Please leave out confidential information.</p>
           {status === 'error' && <p role="alert" className={styles.error}>{error}</p>}
           <button className={styles.button} type="submit" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Sending…' : preparation ? 'Send my notes' : 'Request my free call'}
+            {status === 'sending' ? 'Sending…' : intake ? 'Continue to calendar' : preparation ? 'Send my notes' : 'Request my free call'}
           </button>
         </form>
       )}
