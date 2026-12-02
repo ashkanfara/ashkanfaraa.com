@@ -7,6 +7,7 @@ const handoffs = [
   ['Intake', 'Start work sooner', 'New work goes into one place with the details your team needs.'],
   ['Delivery', 'Keep handoffs clear', 'The next person gets the task, due date and context together.'],
   ['Oversight', 'Catch delays early', 'See what’s on track and flag exceptions for a person to review.'],
+  ['Growth', 'Take on more without chasing every job', 'Picture a busier week where your team keeps work moving and you can focus on growing the business.'],
 ]
 
 export function ConsultingWorkflow() {
@@ -61,11 +62,6 @@ export function ConsultingWorkflow() {
         ))}
       </ol>
       <div className={styles.workflowOutcome}>
-        <div>
-          <p className={styles.eyebrow}>Built to handle more</p>
-          <h3>Take on more work. Keep it under control.</h3>
-          <p>New work follows a repeatable process, and your team can see what needs their attention.</p>
-        </div>
         <a className={styles.textLink} href="#discovery">Find your first workflow to scale</a>
       </div>
     </div>
