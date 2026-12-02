@@ -41,10 +41,13 @@ export default function Home() {
           </figure>
         </section>
 
-        <section id="opportunities" className={styles.opportunityStrip} aria-label="What you can automate">
-          <p>Fix the recurring bottleneck<span>Workflow design</span></p>
-          <p>Enter information once<span>Systems integration</span></p>
-          <p>Handle more work with the same team<span>Automation with human approval</span></p>
+        <section id="opportunities" className={styles.services} aria-labelledby="services-title">
+          <h2 id="services-title">Technology that makes work easier.</h2>
+          <div className={styles.opportunityStrip}>
+            <p>Technology consulting<span>Choose and set up the right platforms. Get help planning how your tools fit together.</span></p>
+            <p>Websites &amp; business apps<span>Build a website, client portal or internal tool. Website builds can include technical SEO.</span></p>
+            <p>AI &amp; workflow automation<span>Connect existing software and automate routine steps, with human approval where it matters.</span></p>
+          </div>
         </section>
 
         <section id="approach" className={styles.approach} aria-labelledby="approach-title">
@@ -71,7 +74,7 @@ export default function Home() {
           <div className={styles.measureIntro}>
             <p className={styles.eyebrow}>On your free call</p>
             <h2 id="work-title">Leave with a clear first step.</h2>
-            <p>If jobs are increasing and handoffs still rely on someone remembering to chase them, bring that process. In 20 minutes, we’ll identify one workflow to improve and what a first build would need to do.</p>
+            <p>Bring a workflow that slows your team down or a tool you need. In 20 minutes, we’ll identify what to improve or build first and what it needs to do.</p>
           </div>
           <dl className={styles.measurements}>
             <div><dt>Agree the scope</dt><dd>If you choose to go ahead, we agree what the system should do before I build it.</dd></div>
@@ -85,8 +88,8 @@ export default function Home() {
           </figure>
           <div className={styles.discoveryCopy}>
             <p className={styles.eyebrow}>Free workflow review · 20 minutes</p>
-            <h2 id="discovery-title">Find the workflow to improve first.</h2>
-            <p>Describe one process before you book so we can get straight to what would help your team.</p>
+            <h2 id="discovery-title">Find what to build or improve first.</h2>
+            <p>Share a process or project before you book so we can get straight to what would help your team.</p>
             <DiscoveryForm bookingUrl={bookingUrl ?? undefined} />
           </div>
         </section>

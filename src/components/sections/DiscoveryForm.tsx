@@ -86,7 +86,7 @@ export function DiscoveryForm({ preparation = false, bookingUrl }: { preparation
       {status === 'sent' && intake && <a className={styles.button} href={bookingUrl}>Open booking calendar</a>}
       {status !== 'sent' && (
         <form onSubmit={submit} onChange={recordStart} className={styles.form} data-clarity-mask="true">
-          <p>{preparation ? 'Use the email address from your booking.' : intake ? 'Tell me about one process your team runs regularly. Then choose a time.' : 'Suggest a time that suits you. I’ll confirm by email.'}</p>
+          <p>{preparation ? 'Use the email address from your booking.' : intake ? 'Tell me about one process or project. Then choose a time.' : 'Suggest a time that suits you. I’ll confirm by email.'}</p>
           <div className={styles.formRow}>
             <label>Name<input name="name" autoComplete="name" maxLength={100} required /></label>
             <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
@@ -114,13 +114,13 @@ export function DiscoveryForm({ preparation = false, bookingUrl }: { preparation
               <label>What does your business do?
                 <input name="business" maxLength={180} placeholder="e.g. We run a commercial cleaning business." required />
               </label>
-              <label>What work repeats or takes up too much time?
-                <textarea name="workflow" rows={3} maxLength={1300} placeholder="e.g. We chase missing paperwork for every new client." required />
+              <label>What would you like to improve or build?
+                <textarea name="workflow" rows={3} maxLength={1300} placeholder="e.g. We need a client portal so we can stop chasing paperwork." required />
               </label>
-              <label>How does it work today?
-                <textarea name="process" rows={3} maxLength={900} placeholder="What starts it, what does each person do, and where does it slow down?" required />
+              <label>How does it work today, or what should the new tool do?
+                <textarea name="process" rows={3} maxLength={900} placeholder="Tell me what happens now, or who would use the new tool and what they need it to do." required />
               </label>
-              <label>What would you like to improve? (optional)
+              <label>What would a good result look like? (optional)
                 <input name="goal" maxLength={250} placeholder="e.g. Get orders to the team faster." />
               </label>
             </>

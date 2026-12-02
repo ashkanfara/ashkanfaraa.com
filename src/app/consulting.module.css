@@ -69,7 +69,8 @@
 .page h1.prepTitle { font-size: clamp(2.1rem, 5vw, 4rem); }
 
 
-.opportunityStrip, .approach, .work, .discovery { scroll-margin-top: 96px; }
+.services, .approach, .work, .discovery { scroll-margin-top: 96px; }
+.services h2 { max-width: none; }
 .opportunityStrip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -83,7 +84,7 @@
 }
 .opportunityStrip p:first-child { padding-left: 0; }
 .opportunityStrip p + p { border-left: 1px solid var(--rule); }
-.opportunityStrip span { display: block; font-size: .875rem; color: var(--muted-text); font-weight: 500; }
+.opportunityStrip span { display: block; margin-top: 5px; font-size: .875rem; color: var(--muted-text); font-weight: 500; }
 .approach, .work { padding-block: clamp(38px, 7vw, 88px); }
 .work { border-top: 1px solid var(--rule); }
 .sectionIntro { display: flex; gap: 16px 28px; justify-content: space-between; align-items: end; flex-wrap: wrap; margin-bottom: 22px; }

@@ -82,7 +82,7 @@ export async function POST(request: Request) {
         ? [fields.business && `Business: ${fields.business}`, fields.goal && `Desired outcome: ${fields.goal}`]
         : [`Preferred meeting time: ${fields.preferredTime}`]
     const title = preparation ? 'AI consulting · Discovery call preparation' : intake ? 'AI consulting · Pre-booking enquiry' : 'AI consulting · Free 20-minute discovery call'
-    const reason = [title, ...details, workflowReview ? `Recurring work: ${fields.workflow}` : notes.trim(), fields.process && `Current process: ${fields.process}`]
+    const reason = [title, ...details, workflowReview ? `Work or project: ${fields.workflow}` : notes.trim(), fields.process && `Current process or requirements: ${fields.process}`]
       .filter(Boolean).join('\n')
     await createConsultationApp({ name: fields.name, email: fields.email, instagram: '', reason }, 'discovery')
     return Response.json({ ok: true }, { status: 201 })
