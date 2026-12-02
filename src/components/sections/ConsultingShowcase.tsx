@@ -21,7 +21,7 @@ const projects = [
     name: 'Renovation Studio',
     mark: 'RS',
     label: 'Product concept',
-    description: 'Turn a kitchen photo and client brief into design revisions, a visual PDF proposal and sign-off before scheduling.',
+    description: 'See how Lomana Renovation, a fictional Melbourne builder, could turn a kitchen photo and client brief into design revisions, a visual PDF proposal and sign-off before scheduling.',
     demo: RenovationDemo,
   },
   {
