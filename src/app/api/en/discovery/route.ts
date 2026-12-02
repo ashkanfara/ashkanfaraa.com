@@ -51,8 +51,10 @@ export async function POST(request: Request) {
   if (typeof notes !== 'string' || notes.trim().length > 1300) {
     return Response.json({ error: 'Keep your notes within 1,300 characters.' }, { status: 422 })
   }
-  if (preparation) {
-    for (const [field, limit] of Object.entries({ business: 120, role: 100, timing: 40 })) {
+  if (preparation || intake) {
+    // Older versions of the booking form can still submit without the new fields.
+    const optionalDetails = preparation ? { business: 120, role: 100, timing: 40 } : { business: 180, goal: 250 }
+    for (const [field, limit] of Object.entries(optionalDetails)) {
       const value = input[field]
       if (value === undefined || value === '') continue
       if (typeof value !== 'string' || value.trim().length > limit || (field === 'timing' && !timeframes.includes(value))) {
@@ -73,7 +75,9 @@ export async function POST(request: Request) {
   try {
     const details = legacy || preparation
       ? [fields.business && `Business: ${fields.business}`, fields.role && `Role: ${fields.role}`, fields.timing && `Timeframe: ${fields.timing}`]
-      : intake ? [] : [`Preferred meeting time: ${fields.preferredTime}`]
+      : intake
+        ? [fields.business && `Business: ${fields.business}`, fields.goal && `Desired outcome: ${fields.goal}`]
+        : [`Preferred meeting time: ${fields.preferredTime}`]
     const title = preparation ? 'AI consulting · Discovery call preparation' : intake ? 'AI consulting · Pre-booking enquiry' : 'AI consulting · Free 20-minute discovery call'
     const reason = [title, ...details, notes.trim()]
       .filter(Boolean).join('\n')
