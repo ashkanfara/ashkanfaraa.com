@@ -87,60 +87,82 @@
 .work { border-top: 1px solid var(--rule); }
 .sectionIntro { display: flex; gap: 16px 28px; justify-content: space-between; align-items: end; flex-wrap: wrap; margin-bottom: 22px; }
 .sectionIntro h2 { margin: 0; }
+.workflowRunway { position: relative; }
 .workflowExplorer {
+  --assembly: 1;
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  min-width: 0;
   padding: clamp(18px, 4vw, 48px);
-  border: 1px solid var(--rule);
-  border-radius: 5px;
-  background: radial-gradient(ellipse at 63% 0%, #37271a 0%, transparent 68%), var(--surface);
+  border: 1px solid #69513b;
+  border-radius: 7px;
+  background: radial-gradient(ellipse at 67% 34%, #35251a, #18140f 65%, #13100d);
+}
+.workflowVideo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .8;
+  pointer-events: none;
 }
 .workflowExplorer::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -60% -25%;
-  background:
-    radial-gradient(ellipse at 45% 45%, #d0964a40, transparent 36%),
-    radial-gradient(ellipse at 72% 62%, #8a55382b, transparent 33%);
-  opacity: .7;
+  inset: 0;
+  background: linear-gradient(145deg, #14100c29, #100d0bd4);
   pointer-events: none;
 }
-.diagramHeader { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 27px; }
-.diagramHeader p { font-size: .9rem; }
+.diagramHeader { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; align-items: center; margin-bottom: clamp(12px, 3vw, 34px); }
+.diagramHeader p { font-size: .875rem; }
 .motionToggle { color: var(--accent-color); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; cursor: pointer; font-size: .875rem; }
-.stageJourney {
-  position: relative;
+.assemblyLayers {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  padding: 0;
+  gap: 10px;
+  width: min(100%, 690px);
   list-style: none;
+  margin: 0 auto;
+  padding: 0;
 }
-.stageJourney::before, .stageJourney::after {
-  content: '';
-  position: absolute;
-  top: 7px;
-  left: 8px;
-  right: calc(33.333% - 18px);
-  height: 1px;
-  background: #735638;
+.assemblyLayer {
+  --spread: 0;
+  position: relative;
+  min-width: 0;
 }
-.stageJourney::after { background: #efc987; transform: scaleX(0); transform-origin: left; }
-.stageJourney li { position: relative; display: grid; gap: 5px; padding-top: 29px; }
-.stageJourney strong { font-size: clamp(1rem, 2vw, 1.33rem); }
-.stageJourney li > span:last-child { color: var(--muted-text); font-size: .9rem; }
-.diagramNode {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  width: 15px;
-  height: 15px;
-  border: 1px solid #c29861;
-  background: var(--surface);
-  border-radius: 50%;
+.assemblyLayer:nth-child(1) { --shift: -140px; --lift: -16px; }
+.assemblyLayer:nth-child(2) { --shift: 112px; --lift: 0px; }
+.assemblyLayer:nth-child(3) { --shift: -90px; --lift: 19px; }
+.layerButton {
+  display: grid;
+  grid-template-columns: minmax(80px, .7fr) minmax(0, 1.65fr) minmax(88px, .65fr);
+  align-items: center;
+  gap: 10px 16px;
+  width: 100%;
+  text-align: start;
+  color: var(--foreground);
+  padding: clamp(12px, 2vw, 20px);
+  background: #211a15f2;
+  border: 1px solid #826147;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.layerButton:hover, .layerButton[aria-pressed="true"] {
+  border-color: #ebb96d;
+  background: #322419;
+  box-shadow: 0 6px 28px #0006;
+}
+.layerStep { color: #f0bc78; font-size: .875rem; font-weight: 800; }
+.layerButton strong { font-size: clamp(.9375rem, 2vw, 1.27rem); line-height: 1.2; }
+.layerStatus { justify-self: start; border: 1px solid #806244; border-radius: 100px; padding: 4px 8px; color: #ecd1ab; font-size: .8125rem; }
+.assemblyDetail {
+  width: min(100%, 690px);
+  min-height: 2.75em;
+  margin: 18px auto 0;
+  color: var(--foreground);
 }
 .featuredWork { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); align-items: center; gap: clamp(20px,5vw,64px); background: var(--surface); border: 1px solid var(--rule); border-radius: 5px; padding: clamp(20px,4vw,50px); }
 .featuredWork h3 { font: 400 clamp(1.75rem, 3.2vw, 2.65rem)/1.1 Georgia,serif; margin: 8px 0 12px; }
@@ -174,38 +196,27 @@
   .opportunityStrip, .examples ul, .formRow { grid-template-columns: 1fr; }
   .page .opportunityStrip p { padding: 12px 0; }
   .opportunityStrip p + p { border-left: 0; border-top: 1px solid var(--rule); }
-  .stageJourney { grid-template-columns: 1fr; padding-left: 0; }
-  .stageJourney li { padding: 0 0 0 27px; }
-  .stageJourney::before, .stageJourney::after {
-    top: 7px;
-    bottom: 30px;
-    left: 7px;
-    width: 1px;
-    height: auto;
-  }
-  .stageJourney::after { transform: scaleY(0); transform-origin: top; }
+  .layerButton { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+  .layerButton strong { grid-row: 2; grid-column: 1 / -1; }
+  .layerStatus { grid-row: 1; grid-column: 2; }
+  .assemblyLayer:nth-child(1) { --shift: -22px; }
+  .assemblyLayer:nth-child(2) { --shift: 18px; }
+  .assemblyLayer:nth-child(3) { --shift: -14px; }
   .header :global(.brand > span) { font-size: .82rem; }
   .header :global(.brand small) { font-size: .54rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .motionToggle { display: none; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .heroCopy { animation: consultingEnter .38s ease-out both; }
-  .workflowExplorer::before { animation: workflowLight 9s ease-in-out infinite alternate; }
-  .stageJourney::after { animation: followWorkflow 6s ease-in-out infinite; }
-  .stageJourney .diagramNode { animation: lightNode 6s ease-out infinite; }
-  .stageJourney li:nth-child(2) .diagramNode { animation-delay: 1.6s; }
-  .stageJourney li:nth-child(3) .diagramNode { animation-delay: 3.2s; }
-  .workflowExplorer[data-paused="true"]::before,
-  .workflowExplorer[data-paused="true"] .stageJourney::after,
-  .workflowExplorer[data-paused="true"] .diagramNode { animation-play-state: paused; }
-  @keyframes workflowLight { from { transform: translateX(-19%) scale(.85); opacity: .48; } to { transform: translateX(21%) scale(1.15); opacity: .92; } }
+  .layerButton { transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease; }
   @keyframes consultingEnter { from { opacity: 0; transform: translateY(6px); } }
-  @keyframes followWorkflow { 0%, 100% { transform: scaleX(0); } 60%, 92% { transform: scaleX(1); } }
-  @keyframes lightNode { 0%, 25% { background-color: #efc987; } 40%, 100% { background-color: var(--surface); } }
-  @media (max-width: 480px) {
-    .stageJourney::after { animation-name: followWorkflowVertical; }
-    @keyframes followWorkflowVertical { 0%, 100% { transform: scaleY(0); } 60%, 92% { transform: scaleY(1); } }
+}
+@media (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .workflowRunway[data-motion="true"] { min-height: max(730px, 115vh); }
+  .workflowRunway[data-motion="true"] .workflowExplorer { position: sticky; top: 100px; }
+  .workflowRunway[data-motion="true"][data-paused="false"] .assemblyLayer {
+    transform: translate3d(calc(var(--shift) * var(--spread)), calc(var(--lift) * var(--spread)), 0);
   }
+  .workflowRunway[data-motion="true"][data-paused="false"] .assemblyLayer:nth-child(1) { --spread: clamp(0, 1 - var(--assembly) * 3, 1); }
+  .workflowRunway[data-motion="true"][data-paused="false"] .assemblyLayer:nth-child(2) { --spread: clamp(0, 2 - var(--assembly) * 3, 1); }
+  .workflowRunway[data-motion="true"][data-paused="false"] .assemblyLayer:nth-child(3) { --spread: clamp(0, 3 - var(--assembly) * 3, 1); }
 }
