@@ -6,8 +6,8 @@ import { ConsultingWorkflow } from '@/components/sections/ConsultingWorkflow'
 import { getDiscoveryBookingUrl } from '@/lib/discovery-booking'
 
 export const metadata: Metadata = {
-  title: 'Ashkan Faraa | AI Consulting & Business Automation',
-  description: 'Practical AI and automation to save time, reduce manual work and help your business grow. Start with a free 20-minute call.',
+  title: 'Ashkan Faraa | Technology Consultant',
+  description: 'Technology consulting for business systems, workflow design and practical automation. Start with a free 20-minute call.',
 }
 
 const opportunities = [
@@ -29,7 +29,7 @@ const projects = [
 const faqs = [
   ['Is the first call really free?', 'Yes. The 20-minute call is free, with no obligation to proceed. Detailed assessments, solution design, implementation and ongoing support are paid services.'],
   ['Do we need to replace our current software?', 'Often we can start with the tools you already use. We’ll look at how they fit together and flag any gaps before you commit to a project.'],
-  ['Do I need to know how AI works?', 'No. Bring a task that takes too much time. I’ll ask how it works today and explain the options in plain English.'],
+  ['Do I need to know the technology?', 'No. Bring a task that takes too much time. I’ll ask how it works today and explain practical options in plain English.'],
   ['Can my team approve important actions?', 'Yes. We can design approval steps for sensitive actions, such as sending customer replies or changing a business record.'],
 ]
 
@@ -42,9 +42,9 @@ export default function Home() {
       <div className={styles.shell}>
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>AI consulting &amp; business automation</p>
+            <p className={styles.eyebrow}>Technology consulting &amp; business systems</p>
             <h1 id="hero-title">Less busywork.<br /><em>More business.</em></h1>
-            <p className={styles.lead}>I help businesses save time, reduce manual work and grow with practical AI and automation solutions.</p>
+            <p className={styles.lead}>I help businesses choose and connect the right technology, simplify how work moves and reduce manual admin.</p>
             <div className={styles.actions}>
               <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
               <a className={styles.textLink} href="#work">See what’s possible</a>
@@ -53,7 +53,7 @@ export default function Home() {
           </div>
           <figure className={styles.portrait}>
             <Image src="/images/portrait.jpg" alt="Ashkan Faraa seated in his study" fill preload sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1250px) 53vw, 650px" />
-            <figcaption><strong>Ashkan Faraa</strong><span>AI consultant · Melbourne, Australia</span></figcaption>
+            <figcaption><strong>Ashkan Faraa</strong><span>Technology consultant · Melbourne, Australia</span></figcaption>
           </figure>
         </section>
 
@@ -68,7 +68,7 @@ export default function Home() {
         </section>
 
         <section id="opportunities" className={styles.section} aria-labelledby="opportunities-title">
-          <h2 id="opportunities-title">What could AI take off your plate?</h2>
+          <h2 id="opportunities-title">Where can better systems help?</h2>
           <div className={styles.opportunities}>
             {opportunities.map(([title, description]) => (
               <article key={title}><h3>{title}</h3><p>{description}</p></article>
@@ -82,7 +82,8 @@ export default function Home() {
         </section>
 
         <section id="work" className={styles.section} aria-labelledby="work-title">
-          <h2 id="work-title">Selected work and examples</h2>
+          <h2 id="work-title">Portfolio</h2>
+          <p className={styles.portfolioIntro}>One built internal project, followed by clearly labelled illustrative scenarios.</p>
           <div className={styles.projects}>
             {projects.map(project => (
               <article key={project.title}>
@@ -125,10 +126,10 @@ export default function Home() {
         <section id="discovery" className={`${styles.discovery} ${styles.discoveryWithPhoto}`} aria-labelledby="discovery-title">
           <div className={styles.discoveryCopy}>
             <p className={styles.eyebrow}>Free 20-minute discovery call</p>
-            <h2 id="discovery-title">Discover what AI could do for your business.</h2>
+            <h2 id="discovery-title">Find the right technology improvement for your business.</h2>
             <ul>
               <li>Talk about the tasks that take up too much of your time.</li>
-              <li>Identify where AI and automation could help.</li>
+              <li>Identify where better systems, integration or automation could help.</li>
               <li>Discuss practical next steps.</li>
             </ul>
             <p>No technical knowledge required. No obligation to proceed. You’ll leave with practical ideas tailored to your business.</p>
