@@ -1,150 +1,109 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { DiscoveryAttribution, DiscoveryForm, DiscoveryLink } from '@/components/sections/DiscoveryForm'
-import styles from './consulting.module.css'
 import { ConsultingWorkflow } from '@/components/sections/ConsultingWorkflow'
 import { getDiscoveryBookingUrl } from '@/lib/discovery-booking'
+import styles from './consulting.module.css'
 
 export const metadata: Metadata = {
   title: 'Ashkan Faraa | AI Consulting & Business Automation',
-  description: 'Practical AI and automation to save time, reduce manual work and help your business grow. Start with a free 20-minute call.',
+  description: 'Practical AI and automation for teams that want to spend less time on admin. Book a free 20-minute discovery call.',
 }
 
-const opportunities = [
-  ['Customer enquiries', 'Bring customer messages into one place and draft replies for your team to check.'],
-  ['Leads and follow-ups', 'Keep track of new leads and remind the right person when it’s time to follow up.'],
-  ['Documents and approvals', 'Send the right document, see who has signed it and follow up on what’s missing.'],
-  ['Day-to-day admin', 'Capture information once and use it across the forms and records your team needs.'],
-  ['Reports and insights', 'Put the numbers you review each week into one report and flag what has changed.'],
-  ['Connected systems', 'Pass information between the tools you already use, so the next person starts with what they need.'],
+const ideas = [
+  ['Clinic paperwork', 'Send contracts and track missing signatures.'],
+  ['Delivery assignments', 'See who owns each job and what happened last.'],
+  ['Renovation approvals', 'Keep decisions and changes with the job.'],
 ]
 
-const projects = [
-  { title: 'Customer messaging', type: 'Internal project · Built', problem: 'Consultation and course enquiries arrived through Instagram.', solution: 'Approved keywords get a predefined reply. Other enquiries can be drafted for human review.', benefit: 'Routine questions have a clear response, and a person can check replies that need judgement.' },
-  { title: 'Clinic contracts and signatures', type: 'Illustrative scenario', problem: 'Staff spend time checking who has signed and chasing missing paperwork.', solution: 'Use a shared checklist to send the right documents and flag outstanding signatures.', benefit: 'Staff can see what’s ready and who needs a reminder.' },
-  { title: 'Logistics assignments', type: 'Illustrative scenario', problem: 'Dispatchers look through scattered messages for assignments and past deliveries.', solution: 'Keep each assignment and its delivery history in one place.', benefit: 'Dispatchers can see who owns a job and look up what happened.' },
-  { title: 'Renovation handoffs', type: 'Illustrative scenario', problem: 'Approvals and changes get buried in long message threads.', solution: 'Put decisions, documents and next steps into one shared job record.', benefit: 'The team can find the latest decision before starting the next task.' },
-]
-
-const faqs = [
-  ['Is the first call really free?', 'Yes. The 20-minute call is free, with no obligation to proceed. Detailed assessments, solution design, implementation and ongoing support are paid services.'],
-  ['Do we need to replace our current software?', 'Often we can start with the tools you already use. We’ll look at how they fit together and flag any gaps before you commit to a project.'],
-  ['Do I need to know how AI works?', 'No. Bring a task that takes too much time. I’ll ask how it works today and explain the options in plain English.'],
-  ['Can my team approve important actions?', 'Yes. We can design approval steps for sensitive actions, such as sending customer replies or changing a business record.'],
+const questions = [
+  ['Is the call free?', 'Yes. The first 20 minutes are free. Detailed assessments, implementation and ongoing support are paid services.'],
+  ['Can we keep our current tools?', 'Often, yes. We start with what your team already uses and flag any gaps before you commit.'],
 ]
 
 export default function Home() {
   const bookingUrl = getDiscoveryBookingUrl()
   const callLabel = bookingUrl ? 'Book a free 20-minute call' : 'Request a free 20-minute call'
+
   return (
     <main id="main-content" className={styles.page}>
       <DiscoveryAttribution />
       <div className={styles.shell}>
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>AI consulting &amp; business automation</p>
+            <p className={styles.eyebrow}>AI consulting &amp; automation</p>
             <h1 id="hero-title">Less busywork.<br /><em>More business.</em></h1>
-            <p className={styles.lead}>I help businesses save time, reduce manual work and grow with practical AI and automation solutions.</p>
+            <p className={styles.lead}>I build practical automations for the work that slows your team down.</p>
             <div className={styles.actions}>
               <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
-              <a className={styles.textLink} href="#work">See what’s possible</a>
+              <a className={styles.textLink} href="#approach">See a workflow in action</a>
             </div>
-            <p className={styles.reassurance}>No pressure. No obligation. Just a conversation about your business.</p>
           </div>
           <figure className={styles.portrait}>
-            <Image src="/images/portrait.jpg" alt="Ashkan Faraa seated in his study" fill preload sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1250px) 53vw, 650px" />
-            <figcaption><strong>Ashkan Faraa</strong><span>AI consultant · Melbourne, Australia</span></figcaption>
+            <Image src="/images/portrait.jpg" alt="Ashkan Faraa seated in his study" fill preload sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1250px) 54vw, 685px" />
+            <figcaption><strong>Ashkan Faraa</strong><span>AI consultant · Melbourne</span></figcaption>
           </figure>
         </section>
 
-        <section className={styles.problem} aria-labelledby="problems-title">
-          <h2 id="problems-title">Where does the week go?</h2>
-          <ul>
-            <li>Copying the same information into different tools.</li>
-            <li>Chasing documents, approvals and signatures.</li>
-            <li>Finding missed enquiries and overdue follow-ups.</li>
-            <li>Pulling numbers together for the same weekly report.</li>
-          </ul>
+        <section id="opportunities" className={styles.opportunityStrip} aria-label="What you can automate">
+          <p>Faster replies<span>Enquiries &amp; follow-ups</span></p>
+          <p>Less manual admin<span>Documents &amp; approvals</span></p>
+          <p>Tools that work together<span>Data entry &amp; reporting</span></p>
         </section>
 
-        <section id="opportunities" className={styles.section} aria-labelledby="opportunities-title">
-          <h2 id="opportunities-title">What could AI take off your plate?</h2>
-          <div className={styles.opportunities}>
-            {opportunities.map(([title, description]) => (
-              <article key={title}><h3>{title}</h3><p>{description}</p></article>
-            ))}
+        <section id="approach" className={styles.approach} aria-labelledby="approach-title">
+          <div className={styles.sectionIntro}>
+            <h2 id="approach-title">Start with one workflow.</h2>
+            <p>Pick one repetitive task. I’ll help you simplify it, test it with your team and improve it over time.</p>
           </div>
-          <ol className={styles.workflow} aria-label="Example customer enquiry workflow">
-            <li><strong>Enquiry arrives</strong><span>Capture a new message.</span></li>
-            <li><strong>Reply is prepared</strong><span>Use the details already on hand.</span></li>
-            <li><strong>Your team approves</strong><span>Check the reply before it goes out.</span></li>
-          </ol>
-        </section>
-
-        <section id="work" className={styles.section} aria-labelledby="work-title">
-          <h2 id="work-title">Selected work and examples</h2>
-          <div className={styles.projects}>
-            {projects.map(project => (
-              <article key={project.title}>
-                <p className={styles.eyebrow}>{project.type}</p>
-                <h3>{project.title}</h3>
-                <dl>
-                  <div><dt>Problem</dt><dd>{project.problem}</dd></div>
-                  <div><dt>Solution</dt><dd>{project.solution}</dd></div>
-                  <div><dt>Benefit</dt><dd>{project.benefit}</dd></div>
-                </dl>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="approach" className={styles.section} aria-labelledby="approach-title">
-          <h2 id="approach-title">Start with one workflow.</h2>
           <ConsultingWorkflow />
         </section>
 
-        <section className={styles.about} aria-labelledby="about-title">
-          <div>
-            <p className={styles.eyebrow}>Meet your consultant</p>
-            <h2 id="about-title">I’m Ashkan Faraa.</h2>
-          </div>
-          <div>
-            <p>I work directly with business owners and operations teams. My job is to understand what slows your team down and help you build a simpler way to do the work.</p>
-            <p>I’m based in Melbourne and work with teams online.</p>
-            <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
-          </div>
-        </section>
-
-        <section className={styles.faq} aria-labelledby="faq-title">
-          <h2 id="faq-title">Frequently asked questions</h2>
-          <div>
-            {faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+        <section id="work" className={styles.work} aria-labelledby="work-title">
+          <h2 id="work-title">What this looks like.</h2>
+          <article className={styles.featuredWork}>
+            <div>
+              <p className={styles.eyebrow}>Built for my business</p>
+              <h3>Instagram enquiries</h3>
+              <p>Common questions get an approved reply. Messages that need judgement can go to a human for review.</p>
+            </div>
+            <ol className={styles.branch} aria-label="Instagram enquiry routing">
+              <li>Incoming message</li>
+              <li><span>Known question</span>Approved reply</li>
+              <li><span>Needs judgement</span>Draft for review</li>
+            </ol>
+          </article>
+          <div className={styles.examples}>
+            <p className={styles.eyebrow}>Illustrative examples</p>
+            <ul>
+              {ideas.map(([title, description]) => (
+                <li key={title}><strong>{title}</strong><span>{description}</span></li>
+              ))}
+            </ul>
           </div>
         </section>
 
         <section id="discovery" className={`${styles.discovery} ${styles.discoveryWithPhoto}`} aria-labelledby="discovery-title">
-          <div className={styles.discoveryCopy}>
-            <p className={styles.eyebrow}>Free 20-minute discovery call</p>
-            <h2 id="discovery-title">Discover what AI could do for your business.</h2>
-            <ul>
-              <li>Talk about the tasks that take up too much of your time.</li>
-              <li>Identify where AI and automation could help.</li>
-              <li>Discuss practical next steps.</li>
-            </ul>
-            <p>No technical knowledge required. No obligation to proceed. You’ll leave with practical ideas tailored to your business.</p>
-          </div>
-          <div className={styles.discoveryBooking}>
-          {bookingUrl ? (
-            <div className={styles.formPanel}>
-              <p>Choose an available time in the calendar and confirm with your name and email.</p>
-              <DiscoveryLink bookingUrl={bookingUrl}>Book my free call</DiscoveryLink>
-              <p className={styles.formNote}>Already booked? <a className={styles.textLink} href="/en/discovery/preparation">Share a few details before we meet</a> (optional).</p>
-            </div>
-          ) : <DiscoveryForm />}
-          </div>
           <figure className={styles.discoveryPhoto}>
-            <Image src="/images/card-consultation.png" alt="Ashkan Faraa writing in an open notebook at his desk" fill sizes="(max-width: 760px) calc(100vw - 80px), (max-width: 1250px) 40vw, 460px" />
+            <Image src="/images/card-consultation.png" alt="Ashkan Faraa writing in an open notebook at his desk" fill sizes="(max-width: 760px) calc(100vw - 60px), (max-width: 1250px) 40vw, 460px" />
           </figure>
+          <div className={styles.discoveryCopy}>
+            <p className={styles.eyebrow}>Free discovery call · 20 minutes</p>
+            <h2 id="discovery-title">Bring me one task.</h2>
+            <p>I’ll help you work out whether it’s worth automating and what a sensible first step could be.</p>
+            {bookingUrl ? (
+              <div className={styles.actions}>
+                <DiscoveryLink bookingUrl={bookingUrl}>Book my free call</DiscoveryLink>
+                <p className={styles.formNote}>Already booked? <a className={styles.textLink} href="/en/discovery/preparation">Optional call preparation</a></p>
+              </div>
+            ) : <DiscoveryForm />}
+          </div>
+        </section>
+
+        <section className={styles.faq} aria-labelledby="faq-title">
+          <h2 id="faq-title">Before we talk</h2>
+          <div>{questions.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+          <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
         </section>
 
         <footer className={styles.footer}>

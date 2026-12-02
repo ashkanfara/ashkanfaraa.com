@@ -11,7 +11,7 @@ export default function DiscoveryPreparationPage() {
   return (
     <main id="main-content" className={styles.page}>
       <div className={styles.shell}>
-        <section className={styles.discovery}>
+        <section className={`${styles.discovery} ${styles.preparation}`}>
           <div>
             <p className={styles.eyebrow}>Optional preparation</p>
             <h1 className={styles.prepTitle}>Before we meet</h1>
