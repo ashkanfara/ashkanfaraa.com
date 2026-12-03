@@ -11,6 +11,7 @@ const projects: {
   brand: string
   brief: string
   solution: string
+  benefit: string
   note?: string
   preview?: string
   screens?: string[][]
@@ -23,6 +24,7 @@ const projects: {
     brand: 'Harbour Build',
     brief: 'New applications were competing for attention in one inbox.',
     solution: 'The CRM captures applications, flags priority leads and prepares a reply so the team can review it and respond sooner.',
+    benefit: 'The team can spot priority enquiries sooner and start from a draft instead of a blank reply.',
     note: 'Based on a CRM we built. Harbour Build and the information shown are sample data.',
     screens: [
       ['Prioritise leads', 'lead-desk', 'Lead inbox showing application details and reasons for prioritising a lead.'],
@@ -35,6 +37,7 @@ const projects: {
     brand: 'Lomana Renovation',
     brief: 'In this sample renovation, a homeowner wants to see what an older Melbourne kitchen could become before committing.',
     solution: 'The studio pairs the existing photo with a new design, keeps contractor review and client sign-off in order, and gives the client a visual PDF proposal.',
+    benefit: 'The homeowner can compare designs before committing, and the contractor has one approved version to work from.',
     preview: 'kitchen-melbourne',
     demo: RenovationDemo,
   },
@@ -44,6 +47,7 @@ const projects: {
     brand: 'Paperbark Advisory',
     brief: 'In this sample advisory practice, staff spend time checking which clients still owe documents.',
     solution: 'The portal gives clients a checklist and shows staff what’s missing, so they can send reminders and move complete cases into review.',
+    benefit: 'Staff can see which cases are ready for review and follow up only on outstanding documents.',
     note: 'Illustrative screens with sample data.',
     screens: [
       ['Collect documents', 'client-documents', 'Client checklist showing received and missing documents.'],
@@ -58,6 +62,7 @@ const projects: {
     brand: 'Southern Track Freight',
     brief: 'A small transport business needs to check whether a driver is suitable before offering them a job.',
     solution: 'Vet Gate checks licence class and site induction, then shows dispatch which checks still need attention.',
+    benefit: 'Dispatch can catch an incomplete driver check before offering the job.',
     demo: FreightDemo,
   },
   {
@@ -67,6 +72,7 @@ const projects: {
     brand: 'Ashkan Faraa',
     brief: 'People asked about consultations and courses on Instagram, often using the same phrases.',
     solution: 'Our internal workflow sends approved replies for known keywords and prepares other messages for human review.',
+    benefit: 'Routine enquiries get an approved answer and the team can focus on messages that need judgment.',
     steps: [
       ['Read the message', 'A follower messages the business asking how to book a consultation.'],
       ['Match an approved reply', 'An approved keyword can trigger an existing reply with the booking information.'],
@@ -80,6 +86,7 @@ const projects: {
     brand: 'Wattle Works',
     brief: 'In this sample field-services team, details from approved jobs get passed around in messages.',
     solution: 'The workflow creates a job brief from the agreed scope, flags missing details and assigns an owner.',
+    benefit: 'Field staff start with the scope and access details in one place, reducing the need to chase them.',
     steps: [
       ['Accept the job', 'The customer accepts a service estimate for a site visit.'],
       ['Build a brief', 'The address, access instructions and agreed work are carried into one job record.'],
@@ -93,6 +100,7 @@ const projects: {
     brand: 'Banksia Supply',
     brief: 'In this sample wholesale business, the team rebuilds the same spreadsheet every Monday.',
     solution: 'The workflow gathers the latest figures in one report and surfaces orders that need attention.',
+    benefit: 'The team can start the week by checking exceptions instead of rebuilding the report.',
     steps: [
       ['Gather the data', 'Bring open orders and shipment updates into the weekly report.'],
       ['Flag exceptions', 'Mark orders without a delivery date and highlight items that slipped since last week.'],
@@ -106,6 +114,7 @@ const projects: {
     brand: 'Psychology practice',
     brief: 'A psychology practice needed client documents, session notes and Medicare administration in one workflow.',
     solution: 'The workflow files documents and notes in the client record and connects the clinic’s Medicare administration so staff can track the response.',
+    benefit: 'Staff can find the relevant documents, notes and submission status from the same workflow.',
     note: 'Recreated workflow with fictional records. This walkthrough uses sample data.',
     steps: [
       ['File documents', 'An intake form and referral are filed under the sample client record.'],
@@ -120,6 +129,7 @@ const projects: {
     brand: 'Personal Health & Content',
     brief: 'Personal health notes and meal logs can end up in different apps, while ideas for content get lost in separate notes.',
     solution: 'Atlas brings everyday tracking into one view and turns a topic you choose into content ideas and a practical filming plan.',
+    benefit: 'A content idea becomes a filming plan with a location, shot list and next steps.',
     note: 'Walkthrough with fictional entries. Content ideas can be reviewed before sharing.',
     steps: [
       ['Log a meal', 'Add a sample lunch to the daily log alongside your personal notes.'],
@@ -193,7 +203,7 @@ function PortfolioRail() {
                 {preview ? <Image src={`/images/work/${preview}.webp`} alt="" fill sizes="(max-width: 480px) 72vw, 320px" />
                   : <div className={styles.railGraphic}><span>{project.mark}</span><span>{project.steps?.[0][0] ?? 'Driver checks'}</span></div>}
               </div>
-              <div className={styles.railCaption}><strong>{project.name}</strong><span aria-hidden="true">↗</span></div>
+              <div className={styles.railCaption}><strong>{project.name}</strong><span>View demo <span aria-hidden="true">↗</span></span></div>
             </a>
           )
         })}
@@ -208,12 +218,13 @@ function ShowcaseProject({ project }: { project: (typeof projects)[number] }) {
   const id = projectId(project.name)
 
   return (
-    <section id={id} className={styles.showcaseProject} aria-labelledby={`${id}-title`}>
+    <section id={id} className={styles.showcaseProject} tabIndex={-1} aria-labelledby={`${id}-title`}>
       <p className={styles.eyebrow}>{project.brand}</p>
       <h3 id={`${id}-title`}>{project.name}</h3>
       <dl className={styles.showcaseSummary}>
-        <div><dt>Project objective</dt><dd>{project.brief}</dd></div>
-        <div><dt>The solution</dt><dd>{project.solution}</dd></div>
+        <div><dt>What the project needed</dt><dd>{project.brief}</dd></div>
+        <div><dt>How the solution works</dt><dd>{project.solution}</dd></div>
+        <div><dt>Practical benefit</dt><dd>{project.benefit}</dd></div>
       </dl>
       {project.preview && project.preview !== 'kitchen-melbourne' && (
         <figure className={styles.projectPreview}>
@@ -227,6 +238,7 @@ function ShowcaseProject({ project }: { project: (typeof projects)[number] }) {
       ) : project.screens && (
         <ShowcaseScreens screens={project.screens} note={project.note ?? ''} screen={screen} onSelect={setScreen} />
       )}
+      <a className={styles.demoBack} href="#showcase">↑ Back to all demos</a>
     </section>
   )
 }

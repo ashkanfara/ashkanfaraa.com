@@ -362,3 +362,8 @@
   border-radius: 6px;
   overflow: hidden;
 }
+
+.portfolioRail { scroll-margin-top: 96px; }
+.railCaption { align-items: baseline; flex-wrap: wrap; }
+.railCaption > span { color: #ffe4b5; font-size: .8rem; white-space: nowrap; }
+.demoBack { display: inline-block; margin-top: 18px; text-decoration: underline; }
