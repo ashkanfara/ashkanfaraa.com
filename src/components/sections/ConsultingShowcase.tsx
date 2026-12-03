@@ -1,7 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import dynamic from 'next/dynamic'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { FreightDemo, RenovationDemo, WorkflowExample } from './ShowcaseDemos'
 import styles from '@/app/consulting.module.css'
 
@@ -145,12 +146,20 @@ function projectId(name: string) {
   return `demo-${name.toLowerCase().replaceAll(' ', '-')}`
 }
 
+const PortfolioScene = dynamic(() => import('./PortfolioScene'), { ssr: false, loading: () => <p>Loading 3D gallery…</p> })
+const sceneCards = projects.flatMap(project => {
+  const image = project.preview ?? project.screens?.[0][1]
+  return image ? [{ name: project.name, href: `#${projectId(project.name)}`, image: `/images/work/${image}.webp` }] : []
+})
+
 function subscribeToHash(onChange: () => void) {
   window.addEventListener('hashchange', onChange)
   return () => window.removeEventListener('hashchange', onChange)
 }
 
 export function ConsultingShowcase({ bookingAction }: { bookingAction: ReactNode }) {
+  const [mode, setMode] = useState<'cards' | '3d' | 'unavailable'>('cards')
+  const onUnavailable = useCallback(() => setMode('unavailable'), [])
   const hash = useSyncExternalStore(subscribeToHash, () => window.location.hash, () => '')
   const project = projects.find(({ name }) => hash === `#${projectId(name)}`)
 
@@ -167,7 +176,14 @@ export function ConsultingShowcase({ bookingAction }: { bookingAction: ReactNode
         <h2 id="showcase-title">Portfolio</h2>
         {bookingAction}
       </div>
-      <PortfolioRail />
+      <div id="showcase" className={styles.sceneSwitcher}>
+        <button type="button" aria-pressed={mode === '3d'} disabled={mode === 'unavailable'}
+          onClick={() => setMode(mode === '3d' ? 'cards' : '3d')}>
+          {mode === '3d' ? 'Back to card view' : 'Explore in 3D'}
+        </button>
+        {mode === 'unavailable' && <p role="status">3D is unavailable on this device. Browse the project cards below.</p>}
+      </div>
+      {mode === '3d' ? <PortfolioScene cards={sceneCards} onUnavailable={onUnavailable} /> : <PortfolioRail />}
       {project && <ShowcaseProject key={project.name} project={project} />}
     </section>
   )
@@ -203,7 +219,7 @@ function PortfolioRail() {
   }
 
   return (
-    <nav id="showcase" className={styles.portfolioRail} aria-label="Browse portfolio demos">
+    <nav className={styles.portfolioRail} aria-label="Browse portfolio demos">
       <div className={styles.railControls}>
         <button type="button" onClick={() => move(active - 1)} disabled={active === 0} aria-label="Previous project">←</button>
         <span aria-live="polite">{active + 1} / {projects.length}</span>
