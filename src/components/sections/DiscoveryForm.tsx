@@ -2,27 +2,40 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { clarityEvent, clarityTag } from '@/lib/clarity'
+import { detectDiscoverySource, isDiscoverySource } from '@/lib/discovery-source'
 import styles from '@/app/consulting.module.css'
 
 export function DiscoveryLink({ children, bookingUrl }: { children: ReactNode; bookingUrl?: string }) {
   return <a className={styles.button} href={bookingUrl ? '/en/discovery/intake' : '#discovery'} onClick={() => {
+    clarityTag('discovery_traffic_source', discoverySource())
     clarityEvent('discovery_cta_clicked')
     if (bookingUrl) clarityEvent('discovery_intake_started')
   }}>{children}</a>
 }
 
+const sourceKey = 'discovery-traffic-source'
+
+function discoverySource() {
+  const detected = detectDiscoverySource(new URLSearchParams(window.location.search), document.referrer)
+  try {
+    if (detected) sessionStorage.setItem(sourceKey, detected)
+    const saved = sessionStorage.getItem(sourceKey)
+    return detected ?? (isDiscoverySource(saved) ? saved : 'direct_or_unknown')
+  } catch {
+    return detected ?? 'direct_or_unknown'
+  }
+}
+
 export function DiscoveryAttribution() {
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    const host = document.referrer ? new URL(document.referrer).hostname : ''
-    if (params.get('utm_source')?.toLowerCase() !== 'linkedin' && host !== 'linkedin.com' && !host.endsWith('.linkedin.com')) return
+    const source = discoverySource()
     if (window.clarity) {
-      clarityTag('discovery_traffic_source', 'linkedin')
+      clarityTag('discovery_traffic_source', source)
       return
     }
     const timer = window.setInterval(() => {
       if (!window.clarity) return
-      clarityTag('discovery_traffic_source', 'linkedin')
+      clarityTag('discovery_traffic_source', source)
       window.clearInterval(timer)
     }, 250)
     const stop = window.setTimeout(() => window.clearInterval(timer), 5000)
@@ -52,6 +65,7 @@ export function DiscoveryForm({ preparation = false, intake = false, bookingUrl 
     const data = Object.fromEntries(new FormData(event.currentTarget))
     if (preparation) data.kind = 'preparation'
     if (intake) data.kind = 'intake'
+    if (!preparation) data.trafficSource = discoverySource()
     pending.current = true
     setStatus('sending')
     try {
@@ -68,6 +82,7 @@ export function DiscoveryForm({ preparation = false, intake = false, bookingUrl 
       }
       if (intake && bookingUrl) {
         clarityEvent('discovery_intake_received')
+        clarityEvent('discovery_calendar_opened')
         window.location.assign(bookingUrl)
         return
       }

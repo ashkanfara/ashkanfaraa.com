@@ -1,3 +1,4 @@
+import { isDiscoverySource } from '@/lib/discovery-source'
 import { createConsultationApp } from '@/lib/notion-en'
 
 const contactLimits = { name: 100, email: 254 }
@@ -76,7 +77,8 @@ export async function POST(request: Request) {
       ? [fields.business && `Business: ${fields.business}`, fields.role && `Role: ${fields.role}`, fields.timing && `Timeframe: ${fields.timing}`]
       : [`Preferred meeting time: ${fields.preferredTime}`]
     const title = preparation ? 'Technology consulting · Discovery call preparation' : intake ? 'Technology consulting · Pre-booking discovery questionnaire' : 'Technology consulting · Free 20-minute discovery call'
-    const reason = [title, ...details, notes.trim()]
+    const source = !preparation && isDiscoverySource(input.trafficSource) ? `Traffic source: ${input.trafficSource}` : ''
+    const reason = [title, source, ...details, notes.trim()]
       .filter(Boolean).join('\n')
     await createConsultationApp({ name: fields.name, email: fields.email, instagram: '', reason }, 'discovery')
     return Response.json({ ok: true }, { status: 201 })

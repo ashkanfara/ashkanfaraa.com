@@ -72,6 +72,7 @@ export default function Home() {
 
         <section id="opportunities" className={styles.section} aria-labelledby="opportunities-title">
           <h2 id="opportunities-title">Where can better systems help?</h2>
+          <a className={styles.textLink} href="/en/enquiry-automation-melbourne">Explore enquiry automation in Melbourne</a>
           <div className={styles.opportunities}>
             {opportunities.map(([title, description]) => (
               <article key={title}><h3>{title}</h3><p>{description}</p></article>
