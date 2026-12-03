@@ -36,14 +36,14 @@ export default function Home() {
       <div className={styles.shell}>
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Technology consulting &amp; business systems</p>
-            <h1 id="hero-title">Less busywork.<br /><em>More business.</em></h1>
-            <p className={styles.lead}>I build websites, client portals and AI automations that help growing teams spend less time on admin and handle more work.</p>
+            <p className={styles.eyebrow}>For service businesses</p>
+            <h1 id="hero-title">Keep customer enquiries<br /><em>from slipping through.</em></h1>
+            <p className={styles.lead}>I build systems that bring Instagram and website enquiries into one place, get urgent requests to the right person and take repeat questions off your team’s plate.</p>
             <div className={styles.actions}>
               <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
-              <a className={styles.textLink} href="#work">See what’s possible</a>
+              <a className={styles.textLink} href="#demo-dm-inbox">See the Instagram system I built</a>
             </div>
-            <p className={styles.reassurance}>No pressure. No obligation. Just a conversation about your business.</p>
+            <p className={styles.reassurance}>Bring one enquiry workflow. We’ll discuss what to fix first and what it would take to build.</p>
           </div>
           <figure className={styles.portrait}>
             <Image src="/images/portrait.jpg" alt="Ashkan Faraa seated in his study" fill preload sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1250px) 53vw, 650px" />
