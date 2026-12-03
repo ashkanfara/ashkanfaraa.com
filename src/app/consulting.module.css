@@ -192,3 +192,104 @@
   .workflowTabs button, .button { transition: background-color .18s ease, color .18s ease; }
   @keyframes consultingEnter { from { opacity: 0; transform: translateY(6px); } }
 }
+.showcase {
+  scroll-margin-top: 96px;
+  padding-block: clamp(40px, 7vw, 88px);
+  border-top: 1px solid var(--rule);
+}
+.showcasePicker, .showcaseSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 20px;
+}
+.showcasePicker a, .showcaseSteps button {
+  padding: 10px 14px;
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.showcasePicker a:hover, .showcaseSteps button[aria-pressed="true"] {
+  border-color: #d6ae6f;
+  background: #30271e;
+  color: #ffe4b5;
+}
+.showcasePicker span {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-inline-end: 8px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: .7rem;
+  letter-spacing: .08em;
+}
+.showcaseGrid { display: grid; gap: 24px; }
+.showcaseProject {
+  scroll-margin-top: 96px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: clamp(14px, 3.5vw, 42px);
+}
+.showcaseProject h3 { margin-block: 6px; }
+.showcaseProject figure { margin: 0; }
+.showcaseProject figure a { display: block; }
+.showcaseProject img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.showcaseProject figcaption {
+  margin-top: 10px;
+  color: var(--muted-text);
+  font-size: .875rem;
+}
+
+.demoPanel {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.demoStages, .demoChecks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0;
+  margin-block: 16px;
+  list-style: none;
+}
+.demoStages li, .demoChecks div {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.demoStages li[aria-current] {
+  border-color: #d6ae6f;
+  color: #ffe4b5;
+}
+.demoChecks dt, .demoNote { color: var(--muted-text); font-size: .875rem; }
+.demoChecks dd { margin: 0; }
+.showcaseProject .demoComparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.demoPanel figure + p { margin-top: 16px; }
+.demoPanel .showcaseSteps a { align-self: center; text-decoration: underline; }
+
+.showcaseSummary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 16px 28px;
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+.showcaseSummary dt { font-weight: 650; }
+.showcaseSummary dd { margin: 4px 0 0; color: var(--muted-text); }

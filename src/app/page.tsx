@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { DiscoveryAttribution, DiscoveryForm, DiscoveryLink } from '@/components/sections/DiscoveryForm'
 import styles from './consulting.module.css'
+import { ConsultingShowcase } from '@/components/sections/ConsultingShowcase'
 import { ConsultingWorkflow } from '@/components/sections/ConsultingWorkflow'
 import { getDiscoveryBookingUrl } from '@/lib/discovery-booking'
 
@@ -17,13 +18,6 @@ const opportunities = [
   ['Day-to-day admin', 'Capture information once and use it across the forms and records your team needs.'],
   ['Reports and insights', 'Put the numbers you review each week into one report and flag what has changed.'],
   ['Connected systems', 'Pass information between the tools you already use, so the next person starts with what they need.'],
-]
-
-const projects = [
-  { title: 'Customer messaging', type: 'Internal project · Built', problem: 'Consultation and course enquiries arrived through Instagram.', solution: 'Approved keywords get a predefined reply. Other enquiries can be drafted for human review.', benefit: 'Routine questions have a clear response, and a person can check replies that need judgement.' },
-  { title: 'Clinic contracts and signatures', type: 'Illustrative scenario', problem: 'Staff spend time checking who has signed and chasing missing paperwork.', solution: 'Use a shared checklist to send the right documents and flag outstanding signatures.', benefit: 'Staff can see what’s ready and who needs a reminder.' },
-  { title: 'Logistics assignments', type: 'Illustrative scenario', problem: 'Dispatchers look through scattered messages for assignments and past deliveries.', solution: 'Keep each assignment and its delivery history in one place.', benefit: 'Dispatchers can see who owns a job and look up what happened.' },
-  { title: 'Renovation handoffs', type: 'Illustrative scenario', problem: 'Approvals and changes get buried in long message threads.', solution: 'Put decisions, documents and next steps into one shared job record.', benefit: 'The team can find the latest decision before starting the next task.' },
 ]
 
 const faqs = [
@@ -81,23 +75,7 @@ export default function Home() {
           </ol>
         </section>
 
-        <section id="work" className={styles.section} aria-labelledby="work-title">
-          <h2 id="work-title">Portfolio</h2>
-          <p className={styles.portfolioIntro}>One built internal project, followed by clearly labelled illustrative scenarios.</p>
-          <div className={styles.projects}>
-            {projects.map(project => (
-              <article key={project.title}>
-                <p className={styles.eyebrow}>{project.type}</p>
-                <h3>{project.title}</h3>
-                <dl>
-                  <div><dt>Problem</dt><dd>{project.problem}</dd></div>
-                  <div><dt>Solution</dt><dd>{project.solution}</dd></div>
-                  <div><dt>Benefit</dt><dd>{project.benefit}</dd></div>
-                </dl>
-              </article>
-            ))}
-          </div>
-        </section>
+        <ConsultingShowcase />
 
         <section id="approach" className={styles.section} aria-labelledby="approach-title">
           <h2 id="approach-title">Start with one workflow.</h2>

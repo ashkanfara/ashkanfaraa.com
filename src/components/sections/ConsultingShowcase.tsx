@@ -1,0 +1,197 @@
+'use client'
+
+import Image from 'next/image'
+import { useState } from 'react'
+import { FreightDemo, RenovationDemo, WorkflowExample } from './ShowcaseDemos'
+import styles from '@/app/consulting.module.css'
+
+const projects: {
+  name: string
+  mark: string
+  brand: string
+  brief: string
+  solution: string
+  note?: string
+  screens?: string[][]
+  demo?: typeof FreightDemo
+  steps?: [string, string][]
+}[] = [
+  {
+    name: 'Lead Desk',
+    mark: 'LD',
+    brand: 'Harbour Build',
+    brief: 'New applications were competing for attention in one inbox.',
+    solution: 'The CRM captures applications, flags priority leads and prepares a reply so the team can review it and respond sooner.',
+    note: 'Based on a CRM we built. Harbour Build and the information shown are sample data.',
+    screens: [
+      ['Prioritise leads', 'lead-desk', 'Lead inbox showing application details and reasons for prioritising a lead.'],
+      ['Review an AI draft', 'lead-reply', 'Editable reply alongside the original application, with options to approve or assign it.'],
+    ],
+  },
+  {
+    name: 'Renovation Studio',
+    mark: 'RS',
+    brand: 'Lomana Renovation',
+    brief: 'In this sample renovation, a homeowner wants to see what an older Melbourne kitchen could become before committing.',
+    solution: 'The studio pairs the existing photo with a new design, keeps contractor review and client sign-off in order, and gives the client a visual PDF proposal.',
+    demo: RenovationDemo,
+  },
+  {
+    name: 'Client Portal',
+    mark: 'CP',
+    brand: 'Paperbark Advisory',
+    brief: 'In this sample advisory practice, staff spend time checking which clients still owe documents.',
+    solution: 'The portal gives clients a checklist and shows staff what’s missing, so they can send reminders and move complete cases into review.',
+    note: 'Illustrative screens with sample data.',
+    screens: [
+      ['Collect documents', 'client-documents', 'Client checklist showing received and missing documents.'],
+      ['Track client cases', 'client-overview', 'Team dashboard showing case status and outstanding items.'],
+      ['Prepare reminders', 'document-workflow', 'Document workflow that checks requirements and prepares a reminder.'],
+    ],
+  },
+  {
+    name: 'Vet Gate',
+    mark: 'VG',
+    brand: 'Southern Track Freight',
+    brief: 'A small transport business needs to check whether a driver is suitable before offering them a job.',
+    solution: 'Vet Gate checks licence class and site induction, then shows dispatch which checks still need attention.',
+    demo: FreightDemo,
+  },
+  {
+    name: 'DM Inbox',
+    mark: 'DM',
+    brand: 'Ashkan Faraa',
+    brief: 'People asked about consultations and courses on Instagram, often using the same phrases.',
+    solution: 'Our internal workflow sends approved replies for known keywords and prepares other messages for human review.',
+    steps: [
+      ['Read the message', 'A follower messages the business asking how to book a consultation.'],
+      ['Match an approved reply', 'An approved keyword can trigger an existing reply with the booking information.'],
+      ['Route for review', 'A question outside the approved replies goes into the review queue as a draft.'],
+    ],
+  },
+  {
+    name: 'Job Handover',
+    mark: 'JH',
+    brand: 'Wattle Works',
+    brief: 'In this sample field-services team, details from approved jobs get passed around in messages.',
+    solution: 'The workflow creates a job brief from the agreed scope, flags missing details and assigns an owner.',
+    steps: [
+      ['Accept the job', 'The customer accepts a service estimate for a site visit.'],
+      ['Build a brief', 'The address, access instructions and agreed work are carried into one job record.'],
+      ['Hand over', 'The coordinator checks missing details and assigns the job to the field team.'],
+    ],
+  },
+  {
+    name: 'Weekly Operations',
+    mark: 'WO',
+    brand: 'Banksia Supply',
+    brief: 'In this sample wholesale business, the team rebuilds the same spreadsheet every Monday.',
+    solution: 'The workflow gathers the latest figures in one report and surfaces orders that need attention.',
+    steps: [
+      ['Gather the data', 'Bring open orders and shipment updates into the weekly report.'],
+      ['Flag exceptions', 'Mark orders without a delivery date and highlight items that slipped since last week.'],
+      ['Review and share', 'The operations lead checks the report before sharing it with the team.'],
+    ],
+  },
+  {
+    name: 'Clinic Records',
+    mark: 'CR',
+    brand: 'Psychology practice',
+    brief: 'A psychology practice needed client documents, session notes and Medicare administration in one workflow.',
+    solution: 'The workflow files documents and notes in the client record and connects the clinic’s Medicare administration so staff can track the response.',
+    note: 'Recreated workflow with fictional records. This walkthrough uses sample data.',
+    steps: [
+      ['File documents', 'An intake form and referral are filed under the sample client record.'],
+      ['Save a session note', 'A fictional session note is saved alongside the relevant appointment.'],
+      ['Track Medicare status', 'The walkthrough shows a sample submission moving from sent to response received.'],
+    ],
+  },
+  {
+    name: 'Atlas',
+    mark: 'AT',
+    brand: 'Personal Health & Content',
+    brief: 'Personal health notes and meal logs can end up in different apps, while ideas for content get lost in separate notes.',
+    solution: 'Atlas brings everyday tracking into one view and turns a topic you choose into content ideas and a practical filming plan.',
+    note: 'Walkthrough with fictional entries. Content ideas can be reviewed before sharing.',
+    steps: [
+      ['Log a meal', 'Add a sample lunch to the daily log alongside your personal notes.'],
+      ['Review the week', 'See meals and routines together and pick a topic, such as preparing lunches ahead.'],
+      ['Create content ideas', 'Turn the selected topic into ideas for a short video, a checklist or a post. Only the chosen topic is used in this example.'],
+      ['Plan the shoot', 'For a lunch-prep video, film on the kitchen bench near a window. Start with a wide shot of the ingredients, capture the prep from overhead, then finish with a close-up of the packed lunch.'],
+      ['Prepare to publish', 'Record the clips, pick a cover frame and review the caption before choosing when to post.'],
+    ],
+  },
+]
+
+function projectId(name: string) {
+  return `demo-${name.toLowerCase().replaceAll(' ', '-')}`
+}
+
+export function ConsultingShowcase() {
+  return (
+    <section id="work" className={styles.showcase} aria-labelledby="showcase-title">
+      <h2 id="showcase-title">Portfolio</h2>
+      <nav id="showcase" className={styles.showcasePicker} aria-label="Jump to a demo">
+        {projects.map(({ name, mark }) => (
+          <a key={name} href={`#${projectId(name)}`}>
+            <span aria-hidden="true">{mark}</span>{name}
+          </a>
+        ))}
+      </nav>
+      <div className={styles.showcaseGrid}>
+        {projects.map(project => <ShowcaseProject key={project.name} project={project} />)}
+      </div>
+    </section>
+  )
+}
+
+function ShowcaseProject({ project }: { project: (typeof projects)[number] }) {
+  const [screen, setScreen] = useState(0)
+  const Demo = project.demo
+  const id = projectId(project.name)
+
+  return (
+    <section id={id} className={styles.showcaseProject} aria-labelledby={`${id}-title`}>
+      <p className={styles.eyebrow}>{project.brand}</p>
+      <h3 id={`${id}-title`}>{project.name}</h3>
+      {Demo ? <Demo /> : project.steps ? (
+        <WorkflowExample steps={project.steps} note={project.note} />
+      ) : project.screens && (
+        <ShowcaseScreens screens={project.screens} note={project.note ?? ''} screen={screen} onSelect={setScreen} />
+      )}
+      <dl className={styles.showcaseSummary}>
+        <div><dt>The brief</dt><dd>{project.brief}</dd></div>
+        <div><dt>What it does</dt><dd>{project.solution}</dd></div>
+      </dl>
+    </section>
+  )
+}
+
+function ShowcaseScreens({ screens, note, screen, onSelect }: {
+  screens: string[][]
+  note: string
+  screen: number
+  onSelect: (screen: number) => void
+}) {
+  const [screenName, file, alt] = screens[screen]
+  const src = `/images/work/${file}.webp`
+
+  return (
+    <>
+      <div className={styles.showcaseSteps} role="group" aria-label="Choose a screen">
+        {screens.map(([name], index) => (
+          <button key={name} type="button" aria-pressed={index === screen} onClick={() => onSelect(index)}>
+            {name}
+          </button>
+        ))}
+      </div>
+      <figure>
+        <a href={src} target="_blank" rel="noreferrer" aria-label={`Open full-size image: ${screenName} (new tab)`}>
+          <Image src={src} alt={alt} width={1536} height={1024}
+            sizes="(max-width: 760px) calc(100vw - 60px), 1100px" />
+        </a>
+        <figcaption>{note}</figcaption>
+      </figure>
+    </>
+  )
+}
