@@ -27,7 +27,7 @@ const projects: {
     benefit: 'The team can spot priority enquiries sooner and start from a draft instead of a blank reply.',
     note: 'Based on a CRM we built. Harbour Build and the information shown are sample data.',
     screens: [
-      ['Prioritise leads', 'lead-desk', 'Lead inbox showing application details and reasons for prioritising a lead.'],
+      ['Prioritise leads', 'lead-desk-aud', 'Lead inbox showing priority reasons and an estimated project value of 2.2 million Australian dollars.'],
       ['Review an AI draft', 'lead-reply', 'Editable reply alongside the original application, with options to approve or assign it.'],
     ],
   },
