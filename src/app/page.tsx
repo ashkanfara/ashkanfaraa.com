@@ -38,7 +38,7 @@ export default function Home() {
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>Technology consulting &amp; business systems</p>
             <h1 id="hero-title">Less busywork.<br /><em>More business.</em></h1>
-            <p className={styles.lead}>I help businesses choose and connect the right technology, simplify how work moves and reduce manual admin.</p>
+            <p className={styles.lead}>I build websites, client portals and AI automations that help growing teams spend less time on admin and handle more work.</p>
             <div className={styles.actions}>
               <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
               <a className={styles.textLink} href="#work">See what’s possible</a>
@@ -49,6 +49,15 @@ export default function Home() {
             <Image src="/images/portrait.jpg" alt="Ashkan Faraa seated in his study" fill preload sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1250px) 53vw, 650px" />
             <figcaption><strong>Ashkan Faraa</strong><span>Technology consultant · Melbourne, Australia</span></figcaption>
           </figure>
+        </section>
+
+        <section className={styles.section} aria-labelledby="services-title">
+          <h2 id="services-title">What I can build for your business</h2>
+          <div className={styles.opportunities}>
+            <article><h3>Websites &amp; client portals</h3><p>Give customers a clear way to enquire, book or submit documents. Build internal apps for work your existing tools can’t handle.</p></article>
+            <article><h3>AI &amp; workflow automation</h3><p>Cut repeat admin, keep work moving between people and leave important decisions with your team.</p></article>
+            <article><h3>Technology consulting</h3><p>Choose the right platforms, connect the tools you already use and plan what to improve first.</p></article>
+          </div>
         </section>
 
         <section className={styles.problem} aria-labelledby="problems-title">
@@ -75,7 +84,24 @@ export default function Home() {
           </ol>
         </section>
 
+        <section className={styles.section} aria-labelledby="built-title">
+          <p className={styles.eyebrow}>Built for my own business</p>
+          <h2 id="built-title">A faster way to handle Instagram enquiries.</h2>
+          <p>I built a workflow that sends approved answers to common booking and course questions. When a message needs judgment, it prepares a draft for a person to review.</p>
+          <a className={styles.textLink} href="#demo-dm-inbox">See how it works</a>
+        </section>
+
         <ConsultingShowcase />
+
+        <section className={styles.section} aria-labelledby="next-title">
+          <h2 id="next-title">From first call to handover</h2>
+          <ol className={styles.workflow}>
+            <li><strong>Pick the first project</strong><span>In 20 minutes, we’ll identify what’s worth building or improving first.</span></li>
+            <li><strong>Agree the scope and price</strong><span>If there’s a fit, I’ll outline what I’d build and quote the agreed work before you decide.</span></li>
+            <li><strong>Test and hand over</strong><span>We test with examples from your team, then I show them how to use what we built.</span></li>
+          </ol>
+          <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
+        </section>
 
         <section id="approach" className={styles.section} aria-labelledby="approach-title">
           <h2 id="approach-title">Start with one workflow.</h2>

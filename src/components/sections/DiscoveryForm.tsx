@@ -99,8 +99,9 @@ export function DiscoveryForm({ preparation = false, intake = false, bookingUrl 
                 <label>Business<input name="business" autoComplete="organization" maxLength={120} required={intake} /></label>
                 <label>Your role<input name="role" autoComplete="organization-title" maxLength={100} required={intake} /></label>
               </div>
-              <label>What repeats, and how often?
-                <textarea name="workflow" rows={4} maxLength={1300} required />
+              <label>{intake ? 'What would you like to build or improve?' : 'What repeats, and how often?'}
+                <textarea name="workflow" rows={4} maxLength={1300} required
+                  placeholder={intake ? 'For example, a website that brings in enquiries, a client portal, or a task your team repeats every week.' : undefined} />
               </label>
               <label>When would you like to start?
                 <select name="timing" defaultValue="">
