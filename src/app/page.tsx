@@ -54,9 +54,9 @@ export default function Home() {
         <section className={styles.section} aria-labelledby="services-title">
           <h2 id="services-title">What I can build for your business</h2>
           <div className={styles.opportunities}>
-            <article><h3>Websites &amp; client portals</h3><p>Give customers a clear way to enquire, book or submit documents. Build internal apps for work your existing tools can’t handle.</p></article>
-            <article><h3>AI &amp; workflow automation</h3><p>Cut repeat admin, keep work moving between people and leave important decisions with your team.</p></article>
-            <article><h3>Technology consulting</h3><p>Choose the right platforms, connect the tools you already use and plan what to improve first.</p></article>
+            <article><h3>Websites &amp; client portals</h3><p>Get a website that brings in enquiries or a portal where customers can upload documents and your team can see what’s missing.</p></article>
+            <article><h3>AI &amp; workflow automation</h3><p>Get a workflow that prepares replies, sends reminders or passes work to the right person, with your team approving important steps.</p></article>
+            <article><h3>Technology consulting</h3><p>Get a clear plan for which tools to keep, what to connect and what’s worth building first.</p></article>
           </div>
         </section>
 
@@ -86,8 +86,8 @@ export default function Home() {
 
         <section className={styles.section} aria-labelledby="built-title">
           <p className={styles.eyebrow}>Built for my own business</p>
-          <h2 id="built-title">A faster way to handle Instagram enquiries.</h2>
-          <p>I built a workflow that sends approved answers to common booking and course questions. When a message needs judgment, it prepares a draft for a person to review.</p>
+          <h2 id="built-title">An Instagram enquiry system I built for my business.</h2>
+          <p>I designed the rules for common booking and course questions and built the workflow that sends approved answers. For unfamiliar questions, it prepares a draft for someone to check.</p>
           <a className={styles.textLink} href="#demo-dm-inbox">See how it works</a>
         </section>
 
@@ -99,7 +99,7 @@ export default function Home() {
           <h2 id="next-title">From first call to handover</h2>
           <ol className={styles.workflow}>
             <li><strong>Pick the first project</strong><span>In 20 minutes, we’ll identify what’s worth building or improving first.</span></li>
-            <li><strong>Agree the scope and price</strong><span>If there’s a fit, I’ll outline what I’d build and quote the agreed work before you decide.</span></li>
+            <li><strong>Agree the scope and price</strong><span>I’ll explain what’s included, give you a quote and discuss timing before you decide.</span></li>
             <li><strong>Test and hand over</strong><span>We test with examples from your team, then I show them how to use what we built.</span></li>
           </ol>
           <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
@@ -138,7 +138,7 @@ export default function Home() {
               <li>Identify where better systems, integration or automation could help.</li>
               <li>Discuss practical next steps.</li>
             </ul>
-            <p>No technical knowledge required. No obligation to proceed. You’ll leave with practical ideas tailored to your business.</p>
+            <p>Bring one task your team keeps repeating, or one tool you wish you had. In 20 minutes, we’ll identify what’s worth building or improving first and what you’d need to get started.</p>
           </div>
           <div className={styles.discoveryBooking}>
           {bookingUrl ? (
