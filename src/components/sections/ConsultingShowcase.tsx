@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { FreightDemo, RenovationDemo, WorkflowExample } from './ShowcaseDemos'
 import styles from '@/app/consulting.module.css'
 
@@ -12,6 +12,7 @@ const projects: {
   brief: string
   solution: string
   note?: string
+  preview?: string
   screens?: string[][]
   demo?: typeof FreightDemo
   steps?: [string, string][]
@@ -34,6 +35,7 @@ const projects: {
     brand: 'Lomana Renovation',
     brief: 'In this sample renovation, a homeowner wants to see what an older Melbourne kitchen could become before committing.',
     solution: 'The studio pairs the existing photo with a new design, keeps contractor review and client sign-off in order, and gives the client a visual PDF proposal.',
+    preview: 'kitchen-melbourne',
     demo: RenovationDemo,
   },
   {
@@ -131,17 +133,66 @@ export function ConsultingShowcase() {
   return (
     <section id="work" className={styles.showcase} aria-labelledby="showcase-title">
       <h2 id="showcase-title">Portfolio</h2>
-      <nav id="showcase" className={styles.showcasePicker} aria-label="Jump to a demo">
-        {projects.map(({ name, mark }) => (
-          <a key={name} href={`#${projectId(name)}`}>
-            <span aria-hidden="true">{mark}</span>{name}
-          </a>
-        ))}
-      </nav>
+      <PortfolioRail />
       <div className={styles.showcaseGrid}>
         {projects.map(project => <ShowcaseProject key={project.name} project={project} />)}
       </div>
     </section>
+  )
+}
+
+function PortfolioRail() {
+  const rail = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+
+  function move(index: number) {
+    const track = rail.current
+    const card = track?.children[index]
+    if (track && card instanceof HTMLElement) {
+      track.scrollTo({ left: card.offsetLeft + (card.offsetWidth - track.clientWidth) / 2 })
+    }
+  }
+
+  function updateActive() {
+    const track = rail.current
+    if (!track) return
+    const centre = track.scrollLeft + track.clientWidth / 2
+    let nearest = 0
+    let distance = Infinity
+    Array.from(track.children).forEach((card, index) => {
+      if (!(card instanceof HTMLElement)) return
+      const gap = Math.abs(card.offsetLeft + card.offsetWidth / 2 - centre)
+      if (gap < distance) {
+        nearest = index
+        distance = gap
+      }
+    })
+    setActive(nearest)
+  }
+
+  return (
+    <nav id="showcase" className={styles.portfolioRail} aria-label="Browse portfolio demos">
+      <div className={styles.railControls}>
+        <button type="button" onClick={() => move(active - 1)} disabled={active === 0} aria-label="Previous project">←</button>
+        <span aria-live="polite">{active + 1} / {projects.length}</span>
+        <button type="button" onClick={() => move(active + 1)} disabled={active === projects.length - 1} aria-label="Next project">→</button>
+      </div>
+      <div ref={rail} className={styles.railTrack} onScroll={updateActive}>
+        {projects.map((project, index) => {
+          const preview = project.preview ?? project.screens?.[0][1]
+          return (
+            <a key={project.name} href={`#${projectId(project.name)}`} className={styles.railCard}
+              data-active={index === active} onFocus={() => move(index)}>
+              <div className={styles.railVisual} aria-hidden="true">
+                {preview ? <Image src={`/images/work/${preview}.webp`} alt="" fill sizes="(max-width: 480px) 72vw, 320px" />
+                  : <div className={styles.railGraphic}><span>{project.mark}</span><span>{project.steps?.[0][0] ?? 'Driver checks'}</span></div>}
+              </div>
+              <div className={styles.railCaption}><strong>{project.name}</strong><span aria-hidden="true">↗</span></div>
+            </a>
+          )
+        })}
+      </div>
+    </nav>
   )
 }
 

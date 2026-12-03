@@ -197,13 +197,13 @@
   padding-block: clamp(40px, 7vw, 88px);
   border-top: 1px solid var(--rule);
 }
-.showcasePicker, .showcaseSteps {
+.showcaseSteps {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-block: 20px;
 }
-.showcasePicker a, .showcaseSteps button {
+.showcaseSteps button {
   padding: 10px 14px;
   min-height: 44px;
   border: 1px solid var(--rule);
@@ -214,21 +214,10 @@
   text-align: left;
   cursor: pointer;
 }
-.showcasePicker a:hover, .showcaseSteps button[aria-pressed="true"] {
+.showcaseSteps button[aria-pressed="true"] {
   border-color: #d6ae6f;
   background: #30271e;
   color: #ffe4b5;
-}
-.showcasePicker span {
-  display: inline-grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  margin-inline-end: 8px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  font-size: .7rem;
-  letter-spacing: .08em;
 }
 .showcaseGrid { display: grid; gap: 24px; }
 .showcaseProject {
@@ -293,3 +282,75 @@
 }
 .showcaseSummary dt { font-weight: 650; }
 .showcaseSummary dd { margin: 4px 0 0; color: var(--muted-text); }
+
+.portfolioRail { margin-block: 18px 34px; }
+.railControls { display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
+.railControls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #675039;
+  border-radius: 50%;
+  background: transparent;
+  color: #ffe4b5;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.railControls button:disabled { opacity: .42; cursor: default; }
+.railControls span { font-variant-numeric: tabular-nums; color: var(--muted-text); }
+.railTrack {
+  --card-width: min(72vw, 320px);
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding: 30px max(0px, calc((100% - var(--card-width)) / 2)) 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #725842 transparent;
+}
+.railCard {
+  position: relative;
+  flex: 0 0 var(--card-width);
+  min-width: 0;
+  border: 1px solid #675039;
+  border-radius: 10px;
+  background: #1c1815;
+  color: #f5e9d6;
+  text-decoration: none;
+  scroll-snap-align: center;
+  transform: perspective(900px) rotateY(-8deg) scale(.92);
+  transition: transform 280ms ease, border-color 280ms ease;
+}
+.railCard::before {
+  content: '';
+  position: absolute;
+  top: -19px;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 19px;
+  border: 1px solid #a5845e;
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+}
+.railCard[data-active='true'], .railCard:hover, .railCard:focus-visible {
+  transform: none;
+  border-color: #d6ae6f;
+}
+.railVisual { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 9px 9px 0 0; }
+.railVisual img { object-fit: cover; }
+.railGraphic {
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  height: 100%;
+  text-align: center;
+  background: radial-gradient(ellipse at top, #62492d, #201814 72%);
+  color: #ffe4b5;
+}
+.railGraphic span:first-child { font-size: 3rem; line-height: 1; }
+.railCaption { display: flex; justify-content: space-between; gap: 10px; padding: 13px 16px; }
+@media (prefers-reduced-motion: reduce) {
+  .railTrack { scroll-behavior: auto; }
+  .railCard { transform: none; transition: none; }
+}
