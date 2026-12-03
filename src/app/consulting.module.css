@@ -369,7 +369,7 @@
 .demoBack { display: inline-block; margin-top: 18px; text-decoration: underline; }
 
 .sceneSwitcher { scroll-margin-top: 96px; margin-top: 18px; }
-.sceneSwitcher button, .sceneControls button {
+.sceneControls button {
   min-width: 44px;
   min-height: 44px;
   padding: 8px 14px;
@@ -379,14 +379,12 @@
   color: #ffe4b5;
   cursor: pointer;
 }
-.sceneSwitcher button:disabled, .sceneControls button:disabled { opacity: .5; cursor: default; }
+.sceneControls button:disabled { opacity: .5; cursor: default; }
 .sceneGallery { margin-block: 18px 32px; }
 .sceneStage {
   height: clamp(220px, 43vw, 450px);
   overflow: hidden;
-  border: 1px solid #675039;
-  border-radius: 10px;
-  background: radial-gradient(ellipse at 50% 65%, #543820, #191412 72%);
+  background: radial-gradient(ellipse at 50% 65%, #3d2b1e, transparent 72%);
   touch-action: pan-y;
   cursor: grab;
 }

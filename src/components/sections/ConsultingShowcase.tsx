@@ -146,7 +146,7 @@ function projectId(name: string) {
   return `demo-${name.toLowerCase().replaceAll(' ', '-')}`
 }
 
-const PortfolioScene = dynamic(() => import('./PortfolioScene'), { ssr: false, loading: () => <p>Loading 3D gallery…</p> })
+const PortfolioScene = dynamic(() => import('./PortfolioScene'), { ssr: false, loading: () => <PortfolioRail /> })
 const sceneCards = projects.flatMap(project => {
   const image = project.preview ?? project.screens?.[0][1]
   return image ? [{ name: project.name, href: `#${projectId(project.name)}`, image: `/images/work/${image}.webp` }] : []
@@ -158,8 +158,21 @@ function subscribeToHash(onChange: () => void) {
 }
 
 export function ConsultingShowcase({ bookingAction }: { bookingAction: ReactNode }) {
-  const [mode, setMode] = useState<'cards' | '3d' | 'unavailable'>('cards')
-  const onUnavailable = useCallback(() => setMode('unavailable'), [])
+  const gallery = useRef<HTMLDivElement>(null)
+  const [showScene, setShowScene] = useState(false)
+  const onUnavailable = useCallback(() => setShowScene(false), [])
+
+  useEffect(() => {
+    const element = gallery.current
+    if (!element || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      setShowScene(true)
+      observer.disconnect()
+    }, { rootMargin: '180px' })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
   const hash = useSyncExternalStore(subscribeToHash, () => window.location.hash, () => '')
   const project = projects.find(({ name }) => hash === `#${projectId(name)}`)
 
@@ -176,14 +189,9 @@ export function ConsultingShowcase({ bookingAction }: { bookingAction: ReactNode
         <h2 id="showcase-title">Portfolio</h2>
         {bookingAction}
       </div>
-      <div id="showcase" className={styles.sceneSwitcher}>
-        <button type="button" aria-pressed={mode === '3d'} disabled={mode === 'unavailable'}
-          onClick={() => setMode(mode === '3d' ? 'cards' : '3d')}>
-          {mode === '3d' ? 'Back to card view' : 'Explore in 3D'}
-        </button>
-        {mode === 'unavailable' && <p role="status">3D is unavailable on this device. Browse the project cards below.</p>}
+      <div id="showcase" ref={gallery} className={styles.sceneSwitcher}>
+        {showScene ? <PortfolioScene cards={sceneCards} onUnavailable={onUnavailable} /> : <PortfolioRail />}
       </div>
-      {mode === '3d' ? <PortfolioScene cards={sceneCards} onUnavailable={onUnavailable} /> : <PortfolioRail />}
       {project && <ShowcaseProject key={project.name} project={project} />}
     </section>
   )
@@ -222,7 +230,6 @@ function PortfolioRail() {
     <nav className={styles.portfolioRail} aria-label="Browse portfolio demos">
       <div className={styles.railControls}>
         <button type="button" onClick={() => move(active - 1)} disabled={active === 0} aria-label="Previous project">←</button>
-        <span aria-live="polite">{active + 1} / {projects.length}</span>
         <button type="button" onClick={() => move(active + 1)} disabled={active === projects.length - 1} aria-label="Next project">→</button>
       </div>
       <div ref={rail} className={styles.railTrack} onScroll={updateActive}>
