@@ -53,6 +53,7 @@ const projects: {
   },
   {
     name: 'Vet Gate',
+    preview: 'vet-gate',
     mark: 'VG',
     brand: 'Southern Track Freight',
     brief: 'A small transport business needs to check whether a driver is suitable before offering them a job.',
@@ -61,6 +62,7 @@ const projects: {
   },
   {
     name: 'DM Inbox',
+    preview: 'dm-inbox',
     mark: 'DM',
     brand: 'Ashkan Faraa',
     brief: 'People asked about consultations and courses on Instagram, often using the same phrases.',
@@ -73,6 +75,7 @@ const projects: {
   },
   {
     name: 'Job Handover',
+    preview: 'job-handover',
     mark: 'JH',
     brand: 'Wattle Works',
     brief: 'In this sample field-services team, details from approved jobs get passed around in messages.',
@@ -85,6 +88,7 @@ const projects: {
   },
   {
     name: 'Weekly Operations',
+    preview: 'weekly-operations',
     mark: 'WO',
     brand: 'Banksia Supply',
     brief: 'In this sample wholesale business, the team rebuilds the same spreadsheet every Monday.',
@@ -97,6 +101,7 @@ const projects: {
   },
   {
     name: 'Clinic Records',
+    preview: 'clinic-records',
     mark: 'CR',
     brand: 'Psychology practice',
     brief: 'A psychology practice needed client documents, session notes and Medicare administration in one workflow.',
@@ -110,6 +115,7 @@ const projects: {
   },
   {
     name: 'Atlas',
+    preview: 'atlas',
     mark: 'AT',
     brand: 'Personal Health & Content',
     brief: 'Personal health notes and meal logs can end up in different apps, while ideas for content get lost in separate notes.',
@@ -205,15 +211,22 @@ function ShowcaseProject({ project }: { project: (typeof projects)[number] }) {
     <section id={id} className={styles.showcaseProject} aria-labelledby={`${id}-title`}>
       <p className={styles.eyebrow}>{project.brand}</p>
       <h3 id={`${id}-title`}>{project.name}</h3>
+      <dl className={styles.showcaseSummary}>
+        <div><dt>Project objective</dt><dd>{project.brief}</dd></div>
+        <div><dt>The solution</dt><dd>{project.solution}</dd></div>
+      </dl>
+      {project.preview && project.preview !== 'kitchen-melbourne' && (
+        <figure className={styles.projectPreview}>
+          <Image src={`/images/work/${project.preview}.webp`} alt={`${project.name} interface mockup`}
+            width={512} height={512} sizes="(max-width: 600px) 88vw, 512px" />
+          <figcaption>Illustrative interface with sample data.</figcaption>
+        </figure>
+      )}
       {Demo ? <Demo /> : project.steps ? (
         <WorkflowExample steps={project.steps} note={project.note} />
       ) : project.screens && (
         <ShowcaseScreens screens={project.screens} note={project.note ?? ''} screen={screen} onSelect={setScreen} />
       )}
-      <dl className={styles.showcaseSummary}>
-        <div><dt>The brief</dt><dd>{project.brief}</dd></div>
-        <div><dt>What it does</dt><dd>{project.solution}</dd></div>
-      </dl>
     </section>
   )
 }

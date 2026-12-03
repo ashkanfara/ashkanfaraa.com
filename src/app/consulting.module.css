@@ -354,3 +354,11 @@
   .railTrack { scroll-behavior: auto; }
   .railCard { transform: none; transition: none; }
 }
+
+.showcaseProject .projectPreview {
+  margin-top: 20px;
+  max-width: 512px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
