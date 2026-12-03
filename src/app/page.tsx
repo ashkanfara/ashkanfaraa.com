@@ -38,12 +38,12 @@ export default function Home() {
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>For service businesses</p>
             <h1 id="hero-title">Keep customer enquiries<br /><em>from slipping through.</em></h1>
-            <p className={styles.lead}>I build systems that bring Instagram and website enquiries into one place, get urgent requests to the right person and take repeat questions off your team’s plate.</p>
+            <p className={styles.lead}>Bring website and Instagram enquiries into one inbox. Send routine replies automatically, flag urgent requests and let your team handle conversations that need a person.</p>
             <div className={styles.actions}>
-              <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
-              <a className={styles.textLink} href="#demo-dm-inbox">See the Instagram system I built</a>
+              <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{bookingUrl ? 'Book a free 20-minute enquiry review' : 'Request a free 20-minute enquiry review'}</DiscoveryLink>
+              <a className={styles.textLink} href="#demo-dm-inbox">See the Instagram workflow I built</a>
             </div>
-            <p className={styles.reassurance}>Bring one enquiry workflow. We’ll discuss what to fix first and what it would take to build.</p>
+            <p className={styles.reassurance}>Bring one missed or delayed enquiry. We’ll identify what’s worth fixing first and what it would take to build.</p>
           </div>
           <figure className={styles.portrait}>
             <Image src="/images/portrait.jpg" alt="Ashkan Faraa seated in his study" fill preload sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1250px) 53vw, 650px" />
@@ -88,6 +88,7 @@ export default function Home() {
           <p className={styles.eyebrow}>Built for my own business</p>
           <h2 id="built-title">An Instagram enquiry system I built for my business.</h2>
           <p>I designed the rules for common booking and course questions and built the workflow that sends approved answers. For unfamiliar questions, it prepares a draft for someone to check.</p>
+          <p>A first project could give your team one inbox, tested replies for common questions and a clear way to hand urgent requests to the right person.</p>
           <a className={styles.textLink} href="#demo-dm-inbox">See how it works</a>
         </section>
 
