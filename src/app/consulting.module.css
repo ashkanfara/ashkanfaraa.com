@@ -219,7 +219,7 @@
   background: #30271e;
   color: #ffe4b5;
 }
-.showcaseGrid { display: grid; gap: 24px; }
+.showcaseHeading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
 .showcaseProject {
   scroll-margin-top: 96px;
   border: 1px solid var(--rule);

@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { FreightDemo, RenovationDemo, WorkflowExample } from './ShowcaseDemos'
 import styles from '@/app/consulting.module.css'
 
@@ -145,14 +145,30 @@ function projectId(name: string) {
   return `demo-${name.toLowerCase().replaceAll(' ', '-')}`
 }
 
-export function ConsultingShowcase() {
+function subscribeToHash(onChange: () => void) {
+  window.addEventListener('hashchange', onChange)
+  return () => window.removeEventListener('hashchange', onChange)
+}
+
+export function ConsultingShowcase({ bookingAction }: { bookingAction: ReactNode }) {
+  const hash = useSyncExternalStore(subscribeToHash, () => window.location.hash, () => '')
+  const project = projects.find(({ name }) => hash === `#${projectId(name)}`)
+
+  useEffect(() => {
+    if (!project) return
+    const section = document.getElementById(projectId(project.name))
+    section?.focus({ preventScroll: true })
+    section?.scrollIntoView({ block: 'start' })
+  }, [project])
+
   return (
     <section id="work" className={styles.showcase} aria-labelledby="showcase-title">
-      <h2 id="showcase-title">Portfolio</h2>
-      <PortfolioRail />
-      <div className={styles.showcaseGrid}>
-        {projects.map(project => <ShowcaseProject key={project.name} project={project} />)}
+      <div className={styles.showcaseHeading}>
+        <h2 id="showcase-title">Portfolio</h2>
+        {bookingAction}
       </div>
+      <PortfolioRail />
+      {project && <ShowcaseProject key={project.name} project={project} />}
     </section>
   )
 }

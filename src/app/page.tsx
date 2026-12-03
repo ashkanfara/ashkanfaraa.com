@@ -91,7 +91,9 @@ export default function Home() {
           <a className={styles.textLink} href="#demo-dm-inbox">See how it works</a>
         </section>
 
-        <ConsultingShowcase />
+        <ConsultingShowcase bookingAction={
+          <DiscoveryLink bookingUrl={bookingUrl ?? undefined}>{callLabel}</DiscoveryLink>
+        } />
 
         <section className={styles.section} aria-labelledby="next-title">
           <h2 id="next-title">From first call to handover</h2>
