@@ -22,8 +22,8 @@ const projects: {
     name: 'Lead Desk',
     mark: 'LD',
     brand: 'Harbour Build',
-    brief: 'New applications were competing for attention in one inbox.',
-    solution: 'The CRM captures applications, flags priority leads and prepares a reply so the team can review it and respond sooner.',
+    brief: 'New customer requests landed in the same inbox, and urgent ones were easy to miss.',
+    solution: 'The app collects requests, highlights the ones that need attention first and writes a reply for the team to check.',
     benefit: 'The team can spot priority enquiries sooner and start from a draft instead of a blank reply.',
     note: 'Based on a CRM we built. Harbour Build and the information shown are sample data.',
     screens: [
@@ -36,7 +36,7 @@ const projects: {
     mark: 'RS',
     brand: 'Lomana Renovation',
     brief: 'In this sample renovation, a homeowner wants to see what an older Melbourne kitchen could become before committing.',
-    solution: 'The studio pairs the existing photo with a new design, keeps contractor review and client sign-off in order, and gives the client a visual PDF proposal.',
+    solution: 'The app shows the old kitchen beside a proposed design. The builder checks it first, then the homeowner can review the PDF and approve the design.',
     benefit: 'The homeowner can compare designs before committing, and the contractor has one approved version to work from.',
     preview: 'kitchen-melbourne',
     demo: RenovationDemo,
@@ -61,7 +61,7 @@ const projects: {
     mark: 'VG',
     brand: 'Southern Track Freight',
     brief: 'A small transport business needs to check whether a driver is suitable before offering them a job.',
-    solution: 'Vet Gate checks licence class and site induction, then shows dispatch which checks still need attention.',
+    solution: 'The app shows whether the driver has the right licence and has finished the required site briefing. The person assigning the delivery can see what still needs checking.',
     benefit: 'Dispatch can catch an incomplete driver check before offering the job.',
     demo: FreightDemo,
   },
@@ -71,7 +71,7 @@ const projects: {
     mark: 'DM',
     brand: 'Ashkan Faraa',
     brief: 'People asked about consultations and courses on Instagram, often using the same phrases.',
-    solution: 'Our internal workflow sends approved replies for known keywords and prepares other messages for human review.',
+    solution: 'Common questions get a ready-made answer. If the question is different, the app drafts a reply for a person to check.',
     benefit: 'Routine enquiries get an approved answer and the team can focus on messages that need judgment.',
     steps: [
       ['Read the message', 'A follower messages the business asking how to book a consultation.'],
@@ -85,7 +85,7 @@ const projects: {
     mark: 'JH',
     brand: 'Wattle Works',
     brief: 'In this sample field-services team, details from approved jobs get passed around in messages.',
-    solution: 'The workflow creates a job brief from the agreed scope, flags missing details and assigns an owner.',
+    solution: 'The app puts what the customer agreed to, the address and the access instructions in one place, then shows who is responsible for the job.',
     benefit: 'Field staff start with the scope and access details in one place, reducing the need to chase them.',
     steps: [
       ['Accept the job', 'The customer accepts a service estimate for a site visit.'],
@@ -99,7 +99,7 @@ const projects: {
     mark: 'WO',
     brand: 'Banksia Supply',
     brief: 'In this sample wholesale business, the team rebuilds the same spreadsheet every Monday.',
-    solution: 'The workflow gathers the latest figures in one report and surfaces orders that need attention.',
+    solution: 'The app pulls orders and shipment updates into one report and points out which orders are late or missing a delivery date.',
     benefit: 'The team can start the week by checking exceptions instead of rebuilding the report.',
     steps: [
       ['Gather the data', 'Bring open orders and shipment updates into the weekly report.'],
@@ -113,7 +113,7 @@ const projects: {
     mark: 'CR',
     brand: 'Psychology practice',
     brief: 'A psychology practice needed client documents, session notes and Medicare administration in one workflow.',
-    solution: 'The workflow files documents and notes in the client record and connects the clinic’s Medicare administration so staff can track the response.',
+    solution: 'The app keeps each client’s paperwork and appointment notes together. Staff can also see whether Medicare has responded.',
     benefit: 'Staff can find the relevant documents, notes and submission status from the same workflow.',
     note: 'Recreated workflow with fictional records. This walkthrough uses sample data.',
     steps: [
@@ -128,7 +128,7 @@ const projects: {
     mark: 'AT',
     brand: 'Personal Health & Content',
     brief: 'Personal health notes and meal logs can end up in different apps, while ideas for content get lost in separate notes.',
-    solution: 'Atlas brings everyday tracking into one view and turns a topic you choose into content ideas and a practical filming plan.',
+    solution: 'Atlas keeps meal logs and personal notes together. Pick a topic and it suggests what to film, where to film it and which shots to capture.',
     benefit: 'A content idea becomes a filming plan with a location, shot list and next steps.',
     note: 'Walkthrough with fictional entries. Content ideas can be reviewed before sharing.',
     steps: [
@@ -222,9 +222,9 @@ function ShowcaseProject({ project }: { project: (typeof projects)[number] }) {
       <p className={styles.eyebrow}>{project.brand}</p>
       <h3 id={`${id}-title`}>{project.name}</h3>
       <dl className={styles.showcaseSummary}>
-        <div><dt>What the project needed</dt><dd>{project.brief}</dd></div>
-        <div><dt>How the solution works</dt><dd>{project.solution}</dd></div>
-        <div><dt>Practical benefit</dt><dd>{project.benefit}</dd></div>
+        <div><dt>The problem</dt><dd>{project.brief}</dd></div>
+        <div><dt>How it helps</dt><dd>{project.solution}</dd></div>
+        <div><dt>What gets easier</dt><dd>{project.benefit}</dd></div>
       </dl>
       {project.preview && project.preview !== 'kitchen-melbourne' && (
         <figure className={styles.projectPreview}>
