@@ -81,7 +81,7 @@ export function DiscoveryForm({ preparation = false, bookingUrl }: { preparation
   return (
     <div className={styles.formPanel}>
       <p role="status" className={status === 'sent' ? styles.confirmation : undefined}>
-        {status === 'sent' && (preparation ? 'Thanks. I’ll read your notes before our call.' : intake ? 'Details saved. Opening the calendar…' : 'Request received. I’ll email you to confirm a time for your free 20-minute call.')}
+        {status === 'sent' && (preparation ? 'Thanks. I’ll read your notes before our call.' : intake ? 'Details saved. Opening the calendar…' : 'Request received. I’ll email you to confirm a time for your free 20-minute discovery call.')}
       </p>
       {status === 'sent' && intake && <a className={styles.button} href={bookingUrl}>Open booking calendar</a>}
       {status !== 'sent' && (
@@ -140,7 +140,7 @@ export function DiscoveryForm({ preparation = false, bookingUrl }: { preparation
           <p className={styles.formNote}>I’ll use these details to respond. Please leave out confidential information.</p>
           {status === 'error' && <p role="alert" className={styles.error}>{error}</p>}
           <button className={styles.button} type="submit" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Sending…' : preparation ? 'Send my notes' : intake ? 'Continue to calendar' : 'Request my free call'}
+            {status === 'sending' ? 'Sending…' : preparation ? 'Send my notes' : intake ? 'Continue to calendar' : 'Request a free discovery call'}
           </button>
         </form>
       )}

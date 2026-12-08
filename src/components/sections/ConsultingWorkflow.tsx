@@ -62,7 +62,7 @@ export function ConsultingWorkflow() {
         ))}
       </ol>
       <div className={styles.workflowOutcome}>
-        <a className={styles.textLink} href="#discovery">Find your first workflow to scale</a>
+        <a className={styles.textLink} href="#discovery">Book a free discovery call</a>
       </div>
     </div>
   )

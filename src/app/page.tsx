@@ -2,12 +2,13 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { DiscoveryAttribution, DiscoveryForm, DiscoveryLink } from '@/components/sections/DiscoveryForm'
 import { ConsultingWorkflow } from '@/components/sections/ConsultingWorkflow'
+import { DemoGallery } from '@/components/sections/DemoGallery'
 import { getDiscoveryBookingUrl } from '@/lib/discovery-booking'
 import styles from './consulting.module.css'
 
 export const metadata: Metadata = {
   title: 'Ashkan Faraa | AI Consulting & Business Automation',
-  description: 'Take on more work without chasing every job. Book a free, no-obligation 20-minute workflow review with Ashkan Faraa.',
+  description: 'Take on more work without chasing every job. Book a free, no-obligation 20-minute discovery call with Ashkan Faraa.',
 }
 
 const businessExamples = [
@@ -30,16 +31,18 @@ export default function Home() {
             <h1 id="hero-title">Take on more work<br /><em>without chasing every job.</em></h1>
             <p className={styles.lead}>I connect your tools and build the workflows your team needs to keep approvals, handoffs and delivery moving as you grow.</p>
             <div className={styles.actions}>
-              <DiscoveryLink>Book a free workflow review</DiscoveryLink>
+              <DiscoveryLink>Book a free 20-minute discovery call</DiscoveryLink>
               <a className={styles.textLink} href="#approach">See how the work flows</a>
             </div>
-            <p className={styles.heroNote}>20 minutes with Ashkan · No obligation</p>
+            <p className={styles.heroNote}>20 minutes · A fit check, not a technical consultation · No obligation</p>
           </div>
           <figure className={styles.portrait}>
             <Image src="/images/portrait.jpg" alt="Ashkan Faraa seated in his study" fill preload sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1250px) 54vw, 685px" />
             <figcaption><strong>Ashkan Faraa</strong><span>AI consultant · Melbourne</span></figcaption>
           </figure>
         </section>
+
+        <DemoGallery />
 
         <section id="opportunities" className={styles.opportunityStrip} aria-label="What you can automate">
           <p>Fix the recurring bottleneck<span>Workflow design</span></p>
@@ -69,9 +72,9 @@ export default function Home() {
 
         <section id="work" className={styles.work} aria-labelledby="work-title">
           <div className={styles.measureIntro}>
-            <p className={styles.eyebrow}>On your free call</p>
-            <h2 id="work-title">Leave with a clear first step.</h2>
-            <p>If jobs are increasing and handoffs still rely on someone remembering to chase them, bring that process. In 20 minutes, we’ll identify one workflow to improve and what a first build would need to do.</p>
+            <p className={styles.eyebrow}>Free discovery call · 20 minutes</p>
+            <h2 id="work-title">See if there’s a fit to work together.</h2>
+            <p>We’ll talk about your goals and the kind of support you need. This is a short fit check—not a workflow audit, technical plan or implementation session. If a paid project makes sense, we can agree its scope separately.</p>
           </div>
           <dl className={styles.measurements}>
             <div><dt>Agree the scope</dt><dd>If you choose to go ahead, we agree what the system should do before I build it.</dd></div>
@@ -84,9 +87,9 @@ export default function Home() {
             <Image src="/images/card-consultation.png" alt="Ashkan Faraa writing in an open notebook at his desk" fill sizes="(max-width: 760px) calc(100vw - 60px), (max-width: 1250px) 40vw, 460px" />
           </figure>
           <div className={styles.discoveryCopy}>
-            <p className={styles.eyebrow}>Free workflow review · 20 minutes</p>
-            <h2 id="discovery-title">Find the workflow to improve first.</h2>
-            <p>Describe one process before you book so we can get straight to what would help your team.</p>
+            <p className={styles.eyebrow}>Free discovery call · 20 minutes</p>
+            <h2 id="discovery-title">Talk through your goals and next step.</h2>
+            <p>Share a little context so we can focus on fit and the kind of support that may make sense. Detailed diagnosis and recommendations belong in a separately scoped paid engagement.</p>
             <DiscoveryForm bookingUrl={bookingUrl ?? undefined} />
           </div>
         </section>
