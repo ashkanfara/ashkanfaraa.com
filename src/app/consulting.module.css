@@ -391,3 +391,22 @@
 .sceneStage:active { cursor: grabbing; }
 .sceneStage canvas { display: block; }
 .sceneControls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
+
+
+.projectVideo {
+  max-width: 380px;
+  margin: 20px 0 0;
+}
+.projectVideo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #0e0c0a;
+}
+.projectVideo figcaption {
+  margin-top: 10px;
+  color: var(--muted-text);
+  font-size: .875rem;
+}

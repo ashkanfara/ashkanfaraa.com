@@ -15,6 +15,8 @@ const projects: {
   benefit: string
   note?: string
   preview?: string
+  cardImage?: string
+  video?: { src: string; poster: string }
   screens?: string[][]
   demo?: typeof FreightDemo
   steps?: [string, string][]
@@ -140,6 +142,39 @@ const projects: {
       ['Prepare to publish', 'Record the clips, pick a cover frame and review the caption before choosing when to post.'],
     ],
   },
+  {
+    name: 'Restaurant Website',
+    mark: 'RW',
+    brand: 'Restaurant web concept',
+    brief: 'A hospitality concept uses a visual story to introduce the food, atmosphere and craft behind the business.',
+    solution: 'A short scroll-led walkthrough moves from the cooking scene to the finished meal and details of the experience.',
+    benefit: 'The demo shows how motion and imagery can make a restaurant website feel more memorable.',
+    note: 'Silent design concept demo; not a client case study.',
+    cardImage: '/images/work/restaurant-web-concept-poster.jpg',
+    video: { src: '/videos/restaurant-web-concept-silent.mp4', poster: '/images/work/restaurant-web-concept-poster.jpg' },
+  },
+  {
+    name: 'Retail Storefront',
+    mark: 'RS',
+    brand: 'Retail web concept',
+    brief: 'A retail storefront concept explores an editorial way to browse a product collection.',
+    solution: 'The walkthrough moves through the collection and a product detail view, showing how browsing can feel more tactile.',
+    benefit: 'The demo highlights product presentation and motion in a storefront experience.',
+    note: 'Independent design concept; the brand shown in the video is not presented as a client or endorsement.',
+    cardImage: '/images/work/retail-web-concept-poster.jpg',
+    video: { src: '/videos/retail-web-concept-silent.mp4', poster: '/images/work/retail-web-concept-poster.jpg' },
+  },
+  {
+    name: 'Barbershop Website',
+    mark: 'BW',
+    brand: 'Barbershop web concept',
+    brief: 'A premium barbershop concept uses a dramatic transformation to introduce the service.',
+    solution: 'The scroll-led demo moves from the old look to the finished cut, then shows the shop and its details.',
+    benefit: 'A short visual story makes the service and brand easier to remember.',
+    note: 'Silent design concept demo; not a client case study.',
+    cardImage: '/images/work/barbershop-web-concept-poster.jpg',
+    video: { src: '/videos/barbershop-web-concept-silent.mp4', poster: '/images/work/barbershop-web-concept-poster.jpg' },
+  },
 ]
 
 function projectId(name: string) {
@@ -147,9 +182,15 @@ function projectId(name: string) {
 }
 
 const PortfolioScene = dynamic(() => import('./PortfolioScene'), { ssr: false, loading: () => <PortfolioRail /> })
-const sceneCards = projects.flatMap(project => {
+function projectCardImage(project: (typeof projects)[number]) {
+  if (project.cardImage) return project.cardImage
   const image = project.preview ?? project.screens?.[0][1]
-  return image ? [{ name: project.name, href: `#${projectId(project.name)}`, image: `/images/work/${image}.webp` }] : []
+  return image ? `/images/work/${image}.webp` : null
+}
+
+const sceneCards = projects.flatMap(project => {
+  const image = projectCardImage(project)
+  return image ? [{ name: project.name, href: `#${projectId(project.name)}`, image }] : []
 })
 
 function subscribeToHash(onChange: () => void) {
@@ -234,12 +275,12 @@ function PortfolioRail() {
       </div>
       <div ref={rail} className={styles.railTrack} onScroll={updateActive}>
         {projects.map((project, index) => {
-          const preview = project.preview ?? project.screens?.[0][1]
+          const preview = projectCardImage(project)
           return (
             <a key={project.name} href={`#${projectId(project.name)}`} className={styles.railCard}
               data-active={index === active} onFocus={() => move(index)}>
               <div className={styles.railVisual} aria-hidden="true">
-                {preview ? <Image src={`/images/work/${preview}.webp`} alt="" fill sizes="(max-width: 480px) 72vw, 320px" />
+                {preview ? <Image src={preview} alt="" fill sizes="(max-width: 480px) 72vw, 320px" />
                   : <div className={styles.railGraphic}><span>{project.mark}</span><span>{project.steps?.[0][0] ?? 'Driver checks'}</span></div>}
               </div>
               <div className={styles.railCaption}><strong>{project.name}</strong><span>View demo <span aria-hidden="true">↗</span></span></div>
@@ -272,7 +313,16 @@ function ShowcaseProject({ project }: { project: (typeof projects)[number] }) {
           <figcaption>Illustrative interface with sample data.</figcaption>
         </figure>
       )}
-      {Demo ? <Demo /> : project.steps ? (
+      {project.video ? (
+        <figure className={styles.projectVideo}>
+          <video controls playsInline muted preload="none" poster={project.video.poster}
+            aria-label={`Silent website demo: ${project.name}`}>
+            <source src={project.video.src} type="video/mp4" />
+            Your browser does not support embedded video.
+          </video>
+          <figcaption>{project.note ?? 'Silent design concept demo.'}</figcaption>
+        </figure>
+      ) : Demo ? <Demo /> : project.steps ? (
         <WorkflowExample steps={project.steps} note={project.note} />
       ) : project.screens && (
         <ShowcaseScreens screens={project.screens} note={project.note ?? ''} screen={screen} onSelect={setScreen} />
