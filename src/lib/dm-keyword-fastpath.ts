@@ -1,7 +1,7 @@
 import { createHash } from 'crypto'
 import { classifyDmKeyword, containsKeywordLink, KEYWORD_REPLIES, type KeywordEvent, type KeywordRoute } from './dm-keyword-contract'
 import { sendViaEngine } from './dm-send-engine'
-import { saveDmFeedback } from './supabase'
+import { claimDmForSend, saveDmFeedback } from './supabase'
 
 const GRAPH = 'https://graph.instagram.com/v25.0'
 const DAY = 24 * 60 * 60 * 1000
@@ -201,7 +201,6 @@ export async function handleKeywordEvent(event: KeywordEvent) {
         response_text: text, final_response_text: text, draft_source: SOURCE, sending_started_at: startedAt }),
     })
     if (!claimed.length) return stop('duplicate_or_prior_attempt')
-    await supersedeOlderDrafts(event, id)
     // Re-check contact controls immediately before the only outbound intent.
     const finalAccess = await accessCheck(event.sender_id)
     const concurrent = await localSendGuard(event.sender_id, route, id)
@@ -213,8 +212,18 @@ export async function handleKeywordEvent(event: KeywordEvent) {
       })
       return stop(finalAccess.denied || concurrent || 'newer_conversation_activity')
     }
-    const result = await sendViaEngine({ dmId: id, senderId: event.sender_id, finalText: text, sendingStartedAt: startedAt })
+    const sendClaim = await claimDmForSend(id, text, null, 'keyword').catch(() => null)
+    if (!sendClaim) {
+      await database(`instagram_dm_buffer?id=eq.${id}&failed_reason=eq.SENDING&response_sent=eq.false` +
+        `&draft_source=eq.${SOURCE}&generation_id=is.null&sending_started_at=eq.${encodeURIComponent(startedAt)}`, {
+        method: 'PATCH', body: JSON.stringify({ failed_reason: 'KEYWORD_GUARD_SUPPRESSED' }),
+      })
+      return stop('conversation_claim_rejected')
+    }
+    const result = await sendViaEngine({ dmId: id, senderId: event.sender_id, finalText: text,
+      sendingStartedAt: sendClaim.sendingStartedAt, generationId: sendClaim.generationId })
     if (result.outcome === 'sent') {
+      await supersedeOlderDrafts(event, id).catch(() => {})
       // Canonical confirmed outgoing history, using the same helper as existing sends.
       await saveDmFeedback({ bufferId: id, senderId: event.sender_id, inboundContext: event.text,
         originalDraft: text, finalSentResponse: text, draftSource: SOURCE, wasEdited: false,

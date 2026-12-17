@@ -886,7 +886,7 @@ export async function claimDmForSend(
   id: string,
   finalText: string,
   expectedGenerationId: string | null,
-  sendMode: 'manual' | 'auto' = 'manual',
+  sendMode: 'manual' | 'auto' | 'keyword' = 'manual',
 ): Promise<{
   senderId: string; createdAt: string; responseText: string | null
   messageText: string | null; draftSource: string | null; sendingStartedAt: string

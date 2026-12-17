@@ -24,7 +24,7 @@ DECLARE
   v_started_at timestamptz;
 BEGIN
   IF p_ig_account_id IS DISTINCT FROM 'default'
-     OR p_send_mode IS NULL OR p_send_mode NOT IN ('manual', 'auto')
+     OR p_send_mode IS NULL OR p_send_mode NOT IN ('manual', 'auto', 'keyword')
      OR p_final_text IS NULL OR btrim(p_final_text) = '' THEN
     RETURN NULL;
   END IF;
@@ -49,10 +49,22 @@ BEGIN
     WHERE b.id = p_buffer_id FOR UPDATE;
   IF NOT FOUND OR v_row.sender_id IS DISTINCT FROM v_sender_id
      OR v_row.response_sent IS DISTINCT FROM false
-     OR v_row.failed_reason IS NULL
-     OR v_row.failed_reason NOT IN ('PENDING_REVIEW', 'AI_RECOMMENDED_IGNORE')
      OR v_row.created_at IS NULL
      OR v_row.generation_id::text IS DISTINCT FROM p_expected_generation_id THEN
+    RETURN NULL;
+  END IF;
+
+  IF p_send_mode = 'keyword' THEN
+    -- The deterministic keyword reservation already selected one winning caller.
+    -- Validate its existing reservation; retain the original finalization token.
+    IF p_expected_generation_id IS NOT NULL OR v_row.generation_id IS NOT NULL
+       OR v_row.failed_reason IS DISTINCT FROM 'SENDING'
+       OR v_row.draft_source IS DISTINCT FROM 'KEYWORD_FASTPATH_v1'
+       OR v_row.response_text IS DISTINCT FROM p_final_text
+       OR v_row.final_response_text IS DISTINCT FROM p_final_text
+       OR v_row.sending_started_at IS NULL THEN RETURN NULL; END IF;
+  ELSIF v_row.failed_reason IS NULL
+        OR v_row.failed_reason NOT IN ('PENDING_REVIEW', 'AI_RECOMMENDED_IGNORE') THEN
     RETURN NULL;
   END IF;
 
@@ -61,7 +73,9 @@ BEGIN
   IF EXISTS (
     SELECT 1 FROM public.instagram_dm_buffer AS b
     WHERE b.sender_id = v_sender_id AND b.id <> v_row.id
-      AND (b.created_at IS NULL OR (b.created_at, b.id) > (v_row.created_at, v_row.id))
+      AND (b.created_at IS NULL
+           OR (p_send_mode = 'keyword' AND b.created_at > v_row.created_at)
+           OR (p_send_mode <> 'keyword' AND (b.created_at, b.id) > (v_row.created_at, v_row.id)))
   ) THEN RETURN NULL; END IF;
 
   -- An uncertain prior attempt must be reconciled, never bypassed via a sibling.
@@ -74,15 +88,16 @@ BEGIN
   IF EXISTS (SELECT 1 FROM public.dm_blocklist AS bl WHERE bl.sender_id = v_sender_id)
   THEN RETURN NULL; END IF;
 
+  IF p_send_mode IN ('auto', 'keyword') AND EXISTS (
+    SELECT 1 FROM public.conversation_state AS cs
+    WHERE cs.sender_id = v_sender_id AND cs.conversation_owner = 'human_temp'
+  ) THEN RETURN NULL; END IF;
+
   IF p_send_mode = 'auto' THEN
     IF v_row.admin_regen IS TRUE
        OR v_row.failed_reason IS DISTINCT FROM 'PENDING_REVIEW'
        OR v_row.draft_source IS DISTINCT FROM 'CLAUDE_ROUTINE_v1'
        OR v_row.response_text IS DISTINCT FROM p_final_text
-       OR EXISTS (
-         SELECT 1 FROM public.conversation_state AS cs
-         WHERE cs.sender_id = v_sender_id AND cs.conversation_owner = 'human_temp'
-       )
        OR NOT EXISTS (
          SELECT 1 FROM public.dm_auto_mode AS am
          WHERE am.sender_id = v_sender_id AND am.ig_account_id = 'default'
@@ -90,11 +105,15 @@ BEGIN
        ) THEN RETURN NULL; END IF;
   END IF;
 
-  v_started_at := clock_timestamp();
-  UPDATE public.instagram_dm_buffer AS b
-    SET failed_reason = 'SENDING', final_response_text = p_final_text,
-        sending_started_at = v_started_at
-    WHERE b.id = v_row.id;
+  IF p_send_mode = 'keyword' THEN
+    v_started_at := v_row.sending_started_at;
+  ELSE
+    v_started_at := clock_timestamp();
+    UPDATE public.instagram_dm_buffer AS b
+      SET failed_reason = 'SENDING', final_response_text = p_final_text,
+          sending_started_at = v_started_at
+      WHERE b.id = v_row.id;
+  END IF;
 
   RETURN jsonb_build_object(
     'sender_id', v_row.sender_id, 'created_at', v_row.created_at,
