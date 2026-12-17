@@ -310,6 +310,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     prompt_version:       DM_PROMPT_VERSION,
     message_text:         row.message_text ?? '',
     combined_message:     combinedMessage,
+    covered_buffer_ids:   [...seen],
     bundle_size:          allTexts.length,
     is_story_reply:       row.is_story_reply ?? false,
     is_story_mention:     false,

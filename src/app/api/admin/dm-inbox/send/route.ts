@@ -47,7 +47,6 @@ import {
   claimDmForSend,
   getBlockedSenderIds,
   saveDmFeedback,
-  supersedeBundleSiblings,
 } from '@/lib/supabase'
 import { requireAdminSession, validateSameOrigin } from '@/lib/adminSession'
 import { sendViaEngine } from '@/lib/dm-send-engine'
@@ -122,7 +121,7 @@ export async function POST(req: NextRequest) {
         hint: 'A new message arrived. Refresh the inbox before approving this reply.',
       }, { status: 409 })
     }
-    claimed = await claimDmForSend(id, finalText)
+    claimed = await claimDmForSend(id, finalText, rowMeta.generationId, 'manual')
   } catch {
     // No Instagram request has started; a database failure is never a sent receipt.
     return NextResponse.json({ ok: false, error: 'Could not verify the send state. Refresh and try again.' }, { status: 503 })
@@ -131,7 +130,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: 'Message already handled or changed. Refresh the inbox.' }, { status: 409 })
   }
 
-  const { senderId, createdAt, responseText: originalDraft, messageText, draftSource } = claimed
+  const { senderId, responseText: originalDraft, messageText, draftSource } = claimed
 
   // ── 5. Re-check: blocklist (server-side) ────────────────────
   // Note: messaging window is NOT checked here. Meta is the authority.
@@ -170,14 +169,12 @@ export async function POST(req: NextRequest) {
     finalText,
     isFirstReply,
     sendingStartedAt: claimed.sendingStartedAt,
+    generationId:     claimed.generationId,
   })
 
   // ── 9. Resolve outcome ───────────────────────────────────────
 
   if (result.outcome === 'sent') {
-    await supersedeBundleSiblings(senderId, id, createdAt).catch(e =>
-      console.error('[dm-inbox/send] supersedeBundleSiblings failed (non-fatal):', e)
-    )
     try {
       await saveDmFeedback({
         bufferId: id, senderId, inboundContext: messageText,

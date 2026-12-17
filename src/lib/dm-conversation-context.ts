@@ -77,6 +77,8 @@ export interface ConversationTurn {
   inbound:       string  // customer message text (from dm_response_feedback.inbound_context)
   outbound:      string  // sent reply text (from dm_response_feedback.final_sent_response)
   createdAt:     string
+  igMessageId?:  string | null
+  sendState?:    string | null
 }
 
 // A flat event in the merged timeline (customer message OR Ashkan response)
@@ -96,8 +98,9 @@ export async function fetchDmConversationTurns(senderId: string): Promise<Conver
   const rows = await fetchAllContextRows<{
     buffer_id: string | null; inbound_context: string | null;
     final_sent_response: string | null; created_at: string
+    ig_message_id: string | null; send_state: string | null
   }>(`dm_response_feedback?sender_id=eq.${encodeURIComponent(senderId)}` +
-    '&select=id,buffer_id,inbound_context,final_sent_response,created_at&order=created_at.asc,id.asc')
+    '&select=id,buffer_id,inbound_context,final_sent_response,created_at,ig_message_id,send_state&order=created_at.asc,id.asc')
   return rows
     .filter(r => r.final_sent_response?.trim())
     .map(r => ({
@@ -105,6 +108,8 @@ export async function fetchDmConversationTurns(senderId: string): Promise<Conver
       inbound:   r.inbound_context?.trim() ?? '',
       outbound:  r.final_sent_response!.trim(),
       createdAt: r.created_at,
+      igMessageId: r.ig_message_id,
+      sendState: r.send_state,
     }))
 }
 
@@ -130,14 +135,19 @@ export async function fetchDmConversationTurns(senderId: string): Promise<Conver
  * `created_at` timestamp (unusual but possible in rapid bundles). Stable sort in the caller
  * then preserves this DB-level sequence during in-memory merging.
  */
-export async function fetchHistoricalInbound(senderId: string): Promise<{ id: string; text: string; ts: string; confirmed: boolean }[]> {
+export async function fetchHistoricalInbound(senderId: string): Promise<{ id: string; text: string; ts: string; confirmed: boolean; outbound: string; sentAt: string | null; igMessageId: string | null }[]> {
   const rows = await fetchAllContextRows<{
     id: string; message_text: string | null; created_at: string; response_sent: boolean
+    final_response_text: string | null; response_text: string | null
+    response_sent_at: string | null; ig_message_id: string | null
   }>(`instagram_dm_buffer?sender_id=eq.${encodeURIComponent(senderId)}` +
     '&or=(response_sent.eq.true,failed_reason.eq.SUPERSEDED)' +
-    '&select=id,message_text,created_at,response_sent&order=created_at.asc,id.asc')
+    '&select=id,message_text,created_at,response_sent,final_response_text,response_text,response_sent_at,ig_message_id&order=created_at.asc,id.asc')
   return rows
-    .map(r => ({ id: r.id, text: r.message_text?.trim() || '', ts: r.created_at, confirmed: r.response_sent === true }))
+    .map(r => ({ id: r.id, text: r.message_text?.trim() || '', ts: r.created_at,
+      confirmed: r.response_sent === true && !!r.ig_message_id && !!r.response_sent_at,
+      outbound: (r.final_response_text ?? r.response_text)?.trim() || '',
+      sentAt: r.response_sent_at, igMessageId: r.ig_message_id }))
 }
 
 /**
@@ -216,8 +226,27 @@ export async function assembleDmConversationHistory(senderId: string): Promise<s
     fetchHistoricalInbound(senderId),
     fetchDmConversationTurns(senderId),
   ])
-  const confirmed = new Set(inboundRows.filter(r => r.confirmed).map(r => r.id))
-  return buildMergedHistory(inboundRows, feedbackTurns.filter(t => t.bufferId && confirmed.has(t.bufferId)))
+  const confirmed = new Map(inboundRows.filter(r => r.confirmed).map(r => [r.id, r]))
+  const turns = new Map<string, ConversationTurn>()
+  const messageIds = new Set<string>()
+  // A response_sent completion alone is not delivery proof (some legacy
+  // no-reply rows also set it). Require a provider ID and confirmed send time.
+  for (const turn of feedbackTurns) {
+    const row = turn.bufferId ? confirmed.get(turn.bufferId) : undefined
+    if (!row || turn.igMessageId !== row.igMessageId || messageIds.has(row.igMessageId!)) continue
+    if (turn.sendState && turn.sendState !== 'SENT') continue
+    turns.set(row.id, { ...turn, createdAt: row.sentAt!, igMessageId: row.igMessageId })
+    messageIds.add(row.igMessageId!)
+  }
+  // Auto sends historically updated the confirmed buffer but omitted feedback.
+  // Read that existing proof without backfilling or replaying customer messages.
+  for (const row of confirmed.values()) {
+    if (turns.has(row.id) || !row.outbound || messageIds.has(row.igMessageId!)) continue
+    turns.set(row.id, { bufferId: row.id, inbound: row.text, outbound: row.outbound,
+      createdAt: row.sentAt!, igMessageId: row.igMessageId, sendState: 'SENT' })
+    messageIds.add(row.igMessageId!)
+  }
+  return buildMergedHistory(inboundRows, [...turns.values()])
 }
 
 // ── Durable memory write (instagram_dm_memory) ────────────────────────────────

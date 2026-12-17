@@ -869,52 +869,61 @@ export async function getDmInbox(): Promise<{
 }
 
 /**
- * Atomically claim a PENDING_REVIEW or AI_RECOMMENDED_IGNORE row for sending.
+ * Atomically claim the latest conversation turn through the send-claim RPC.
  *
- * The claim PATCH also persists final_response_text immediately so that
+ * The claim also persists final_response_text immediately so that
  * if the server dies between claim and markDmSent, the intended text is
  * recorded and the item transitions to SEND_STATUS_UNKNOWN (not silently lost).
  *
  * Returns { senderId, createdAt, responseText } or null if already handled.
- * Uses conditional PATCH: only updates if failed_reason is PENDING_REVIEW or AI_RECOMMENDED_IGNORE.
+ * The database serializes competing claims for this legacy single-account sender,
+ * checks the expected generation, and reserves this attempt. Covered siblings
+ * are retired only after the finalize RPC records a confirmed provider receipt.
  * AI_RECOMMENDED_IGNORE items can be sent via "Write Reply" in the admin UI.
  *
  */
-export async function claimDmForSend(id: string, finalText: string): Promise<{
+export async function claimDmForSend(
+  id: string,
+  finalText: string,
+  expectedGenerationId: string | null,
+  sendMode: 'manual' | 'auto' = 'manual',
+): Promise<{
   senderId: string; createdAt: string; responseText: string | null
   messageText: string | null; draftSource: string | null; sendingStartedAt: string
+  generationId: string | null
 } | null> {
-  const sendingStartedAt = new Date().toISOString()
-  const patchBody: Record<string, string | null> = {
-    failed_reason:       'SENDING',
-    final_response_text: finalText,
-    sending_started_at:  sendingStartedAt,
-  }
   const res = await fetch(
-    `${base()}/rest/v1/instagram_dm_buffer` +
-    `?id=eq.${encodeURIComponent(id)}&response_sent=eq.false&failed_reason=in.(PENDING_REVIEW,AI_RECOMMENDED_IGNORE)` +
-    `&select=sender_id,created_at,response_text,message_text,draft_source`,
+    `${base()}/rest/v1/rpc/claim_dm_conversation_send`,
     {
-      method:  'PATCH',
-      headers: { ...headers(), Prefer: 'return=representation' },
-      body:    JSON.stringify(patchBody),
+      method: 'POST',
+      headers: headers(),
+      body: JSON.stringify({
+        p_buffer_id: id,
+        p_final_text: finalText,
+        p_expected_generation_id: expectedGenerationId,
+        p_ig_account_id: 'default',
+        p_send_mode: sendMode,
+      }),
     }
   )
   if (!res.ok) {
     throw new Error(`Send claim failed (${res.status})`)
   }
-  const rows = await res.json() as {
+  const row = await res.json() as {
     sender_id: string; created_at: string; response_text: string | null
-    message_text: string | null; draft_source: string | null
-  }[]
-  if (rows.length === 0) return null
+    message_text: string | null; draft_source: string | null; sending_started_at: string; generation_id: string | null
+  } | null
+  if (row === null) return null
+  if (!row || typeof row.sender_id !== 'string' || typeof row.created_at !== 'string' ||
+      typeof row.sending_started_at !== 'string') throw new Error('Invalid send claim receipt')
   return {
-    senderId:         rows[0].sender_id,
-    createdAt:        rows[0].created_at,
-    responseText:     rows[0].response_text,
-    messageText:      rows[0].message_text  ?? null,
-    draftSource:      rows[0].draft_source  ?? null,
-    sendingStartedAt,
+    senderId:         row.sender_id,
+    createdAt:        row.created_at,
+    responseText:     row.response_text,
+    messageText:      row.message_text ?? null,
+    draftSource:      row.draft_source ?? null,
+    sendingStartedAt: row.sending_started_at,
+    generationId:     row.generation_id ?? null,
   }
 }
 
@@ -1002,16 +1011,16 @@ async function writeForensicFeedbackMeta(feedbackId: string, data: DmFeedbackRec
  * Read a single dm_buffer row for the send route's pre-claim staleness check.
  * Returns { senderId, createdAt } or null if not found.
  */
-export async function fetchDmRowMeta(id: string): Promise<{ senderId: string; createdAt: string } | null> {
+export async function fetchDmRowMeta(id: string): Promise<{ senderId: string; createdAt: string; generationId: string | null } | null> {
   const res = await fetch(
     `${base()}/rest/v1/instagram_dm_buffer` +
-    `?id=eq.${encodeURIComponent(id)}&select=sender_id,created_at&limit=1`,
+    `?id=eq.${encodeURIComponent(id)}&select=sender_id,created_at,generation_id&limit=1`,
     { headers: headers() }
   )
   if (!res.ok) throw new Error(`Message lookup failed (${res.status})`)
-  const rows = await res.json() as { sender_id: string; created_at: string }[]
+  const rows = await res.json() as { sender_id: string; created_at: string; generation_id: string | null }[]
   if (rows.length === 0) return null
-  return { senderId: rows[0].sender_id, createdAt: rows[0].created_at }
+  return { senderId: rows[0].sender_id, createdAt: rows[0].created_at, generationId: rows[0].generation_id ?? null }
 }
 
 /**
@@ -1119,7 +1128,8 @@ async function writeForensicBufferMeta(
 }
 
 /**
- * Mark a row SENT after confirmed Instagram success.
+ * Finalize a matching reserved attempt after confirmed Instagram success.
+ * The RPC records SENT and retires only the stored draft coverage atomically.
  * Preserves response_text (original AI draft) — only writes final_response_text.
  *
  * Returns true on DB success, false on failure.
@@ -1130,28 +1140,32 @@ export async function markDmSent(
   id: string,
   finalText: string,
   messageId: string | null,
+  expectedGenerationId: string | null,
+  sendingStartedAt: string,
   igHttpStatus: number | null = null,
   igResponseBody: string | null = null,
   isFirstReply: boolean | null = null,
 ): Promise<boolean> {
   const res = await fetch(
-    `${base()}/rest/v1/instagram_dm_buffer?id=eq.${encodeURIComponent(id)}`,
+    `${base()}/rest/v1/rpc/finalize_dm_conversation_send`,
     {
-      method:  'PATCH',
+      method:  'POST',
       headers: headers(),
       body:    JSON.stringify({
-        failed_reason:       'SENT',
-        response_sent:       true,
-        response_sent_at:    new Date().toISOString(),
-        final_response_text: finalText,
-        ig_message_id:       messageId ?? null,
+        p_buffer_id: id,
+        p_final_text: finalText,
+        p_message_id: messageId,
+        p_expected_generation_id: expectedGenerationId,
+        p_sending_started_at: sendingStartedAt,
+        p_ig_account_id: 'default',
       }),
     }
   )
   if (!res.ok) {
-    console.error('[supabase/markDmSent] PATCH failed:', res.status, await res.text())
+    console.error('[supabase/markDmSent] finalization failed:', res.status)
     return false
   }
+  if (await res.json() !== true) return false
   // Forensic columns written separately — safe before migration is applied
   void writeForensicBufferMeta(id, { igHttpStatus, igResponseBody, isFirstReply })
   return true
@@ -1260,7 +1274,7 @@ export async function markDmStatusUnknown(
   igResponseBody: string | null = null,
 ): Promise<void> {
   await fetch(
-    `${base()}/rest/v1/instagram_dm_buffer?id=eq.${encodeURIComponent(id)}`,
+    `${base()}/rest/v1/instagram_dm_buffer?id=eq.${encodeURIComponent(id)}&failed_reason=eq.SENDING&response_sent=eq.false`,
     {
       method: 'PATCH',
       headers: headers(),

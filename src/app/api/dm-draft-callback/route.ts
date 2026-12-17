@@ -6,9 +6,9 @@ import { DM_ROUTINE_PROMPT_VERSION } from '@/lib/dm-routine-contract'
  * then transitions the authoritative instagram_dm_buffer row from
  * DRAFT_GENERATING → PENDING_REVIEW.
  *
- * INVARIANT: This route makes ZERO Instagram sends. It is a pure DB write.
- * After this route completes, the row is in PENDING_REVIEW and the human must
- * still explicitly click Approve & Send.
+ * Saves the complete draft for review. Eligible enrolled conversations can send
+ * automatically only through the shared atomic conversation claim. Regeneration
+ * and drafts beyond the automatic length limit remain for human review.
  *
  * Auth:
  *   Authorization: Bearer <DM_WORKER_CALLBACK_SECRET or legacy DM_CALLBACK_SECRET>
@@ -39,6 +39,7 @@ import {
   getAutoModeRecord,
   upsertAutoModeEnrollment,
   claimDmForSend,
+  saveDmFeedback,
 } from '@/lib/supabase'
 import { sendViaEngine } from '@/lib/dm-send-engine'
 import { writeConversationMemoryDurable } from '@/lib/dm-conversation-context'
@@ -53,6 +54,10 @@ const SUPABASE_HEADERS = () => ({
 const EXPECTED_PROMPT_VERSION = DM_ROUTINE_PROMPT_VERSION
 const EXPECTED_DRAFT_SOURCE   = 'CLAUDE_ROUTINE_v1'
 const MAX_DRAFT_LENGTH        = 1000
+// Preserve the complete draft for review when it exceeds the automatic-send limit.
+const MAX_AUTO_SEND_LENGTH    = 400
+const MAX_COVERED_BUFFER_IDS  = 1000
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 // ── Auth ─────────────────────────────────────────────────────────────────────
 
 function verifyBearer(req: NextRequest): boolean {
@@ -118,8 +123,10 @@ async function isBlocked(senderId: string): Promise<boolean> {
     `&select=sender_id&limit=1`,
     { headers: SUPABASE_HEADERS() }
   )
-  if (!res.ok) return false
+  if (!res.ok) throw new Error('Blocklist check unavailable')
   const rows = await res.json() as { sender_id: string }[]
+  if (!Array.isArray(rows) || rows.length > 1 || rows.some(r => typeof r.sender_id !== 'string'))
+    throw new Error('Invalid blocklist check receipt')
   return rows.length > 0
 }
 
@@ -130,8 +137,11 @@ async function fetchConvState(senderId: string): Promise<ConvState | null> {
     `&select=conversation_owner&limit=1`,
     { headers: SUPABASE_HEADERS() }
   )
-  if (!res.ok) return null
+  if (!res.ok) throw new Error('Conversation ownership check unavailable')
   const rows = await res.json() as ConvState[]
+  if (!Array.isArray(rows) || rows.length > 1 || rows.some(r =>
+    r.conversation_owner !== null && typeof r.conversation_owner !== 'string'))
+    throw new Error('Invalid conversation ownership check receipt')
   return rows[0] ?? null
 }
 
@@ -169,6 +179,13 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ ok: false, error: 'generation_id is required' }, { status: 422 })
   if (!draft_text)
     return NextResponse.json({ ok: false, error: 'draft_text is required' }, { status: 422 })
+  // Metadata is copied by the trusted worker from its input, never model-authored.
+  // Legacy callbacks cover only their primary row. Invalid coverage is rejected.
+  const coveredIds = body.covered_buffer_ids === undefined ? [buffer_id] : body.covered_buffer_ids
+  if (!Array.isArray(coveredIds) || coveredIds.length === 0 || coveredIds.length > MAX_COVERED_BUFFER_IDS ||
+      coveredIds.some(id => typeof id !== 'string' || !UUID_PATTERN.test(id)) ||
+      new Set(coveredIds).size !== coveredIds.length || !coveredIds.includes(buffer_id))
+    return NextResponse.json({ ok: false, error: 'Invalid covered_buffer_ids' }, { status: 422 })
   if (draft_text.length > MAX_DRAFT_LENGTH)
     return NextResponse.json({ ok: false, error: `draft_text too long (max ${MAX_DRAFT_LENGTH} chars)` }, { status: 422 })
   if (prompt_version !== EXPECTED_PROMPT_VERSION)
@@ -219,12 +236,18 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     }, { status: 409 })
 
   // ── 11. Blocklist check ───────────────────────────────────────
-  const blocked = await isBlocked(row.sender_id)
+  let blocked: boolean
+  let convState: ConvState | null
+  try {
+    blocked = await isBlocked(row.sender_id)
+    convState = await fetchConvState(row.sender_id)
+  } catch {
+    return NextResponse.json({ ok: false, error: 'Send safety checks unavailable' }, { status: 503 })
+  }
   if (blocked)
     return NextResponse.json({ ok: false, error: 'Sender is blocked' }, { status: 409 })
 
   // ── 13. human_temp takeover check ────────────────────────────
-  const convState = await fetchConvState(row.sender_id)
   if (convState?.conversation_owner === 'human_temp')
     return NextResponse.json({ ok: false, error: 'Conversation is under human takeover' }, { status: 409 })
 
@@ -248,6 +271,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         processing:            false,
         processing_started_at: null,
         response_sent:         false,
+        draft_context_ids:     coveredIds,
         // generation_id is intentionally NOT cleared — preserved for idempotency detection
       }),
     }
@@ -317,6 +341,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   if (row.admin_regen)
     return NextResponse.json({ ok: true })
 
+  if (draft_text.length > MAX_AUTO_SEND_LENGTH)
+    return NextResponse.json({ ok: true, review_required: true, reason: 'auto_reply_too_long' })
+
   if (routine_auto_approved) {
     // If Routine provided a classification reason, enroll (or renew) this sender.
     // This is the ONLY enrollment path for new senders: the Routine's LLM output is
@@ -342,16 +369,18 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         `[dm-draft-callback] Auto-mode send | buffer_id=${buffer_id} sender=${row.sender_id}`
       )
       // Claim: PENDING_REVIEW → SENDING (atomic)
-      const claimed = await claimDmForSend(buffer_id, draft_text).catch(() => null)
+      const claimed = await claimDmForSend(buffer_id, draft_text, generation_id, 'auto').catch(() => null)
       if (claimed) {
         // Awaited: IG send + outcome DB write must complete before we return.
         // The Routine receives ok:true only after we know the outcome is persisted.
+        const sendAttemptTs = new Date().toISOString()
         const result = await sendViaEngine({
           dmId:             buffer_id,
           senderId:         row.sender_id,
           finalText:        draft_text,
           isFirstReply:     false,
           sendingStartedAt: claimed.sendingStartedAt,
+          generationId:     claimed.generationId,
         }).catch(e => {
           console.error('[dm-draft-callback] sendViaEngine threw:', e)
           return null
@@ -360,9 +389,19 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
           `[dm-draft-callback] Auto-send result | buffer_id=${buffer_id}` +
           ` outcome=${result?.outcome ?? 'error'} http=${result?.igHttpStatus ?? 'n/a'}`
         )
-        // Durable: write this auto-mode turn to instagram_dm_memory.
-        // dm_response_feedback is the canonical record (written by sendViaEngine→markDmSent).
-        // instagram_dm_memory write makes context available to n8n BRP on next inbound.
+        // Record confirmed automatic replies in the same canonical history used
+        // by human-approved sends. markDmSent updates the buffer only.
+        if (result?.outcome === 'sent') {
+          await saveDmFeedback({
+            bufferId: buffer_id, senderId: row.sender_id, inboundContext: row.message_text,
+            originalDraft: draft_text, finalSentResponse: draft_text,
+            draftSource: EXPECTED_DRAFT_SOURCE, wasEdited: false,
+            feedbackRating: null, feedbackCategory: null, feedbackNote: null,
+            igMessageId: result.igMessageId ?? null, igHttpStatus: result.igHttpStatus ?? null,
+            approvalTs: claimed.sendingStartedAt, sendAttemptTs, sendState: 'SENT', isFirstReply: false,
+          }).catch(() => console.error('[dm-draft-callback] confirmed reply feedback write failed'))
+        }
+        // Durable: also write this auto-mode turn to instagram_dm_memory.
         if (result?.outcome === 'sent' && row.message_text) {
           await writeConversationMemoryDurable(
             row.sender_id,
@@ -374,7 +413,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         // Return the send outcome to the Routine for observability (non-essential)
         return NextResponse.json({
           ok:          true,
-          auto_sent:   true,
+          auto_sent:   result?.outcome === 'sent',
           send_outcome: result?.outcome ?? 'error',
         })
       } else {

@@ -41,7 +41,8 @@ export interface SendEngineInput {
   senderId:        string
   finalText:       string       // exact text to send
   isFirstReply?:   boolean      // for forensic audit (defaults false)
-  sendingStartedAt?: string     // ISO timestamp from claimDmForSend, for feedback records
+  sendingStartedAt: string      // Exact claim timestamp, retained as a finalization token
+  generationId:    string | null
 }
 
 export interface SendEngineResult {
@@ -103,7 +104,7 @@ export async function sendViaEngine(input: SendEngineInput): Promise<SendEngineR
   // ── Record outcome ────────────────────────────────────────────────────────
 
   if (igOutcome === 'success') {
-    const markOk = await markDmSent(dmId, finalText, igMessageId, igHttpStatus, igResponseBody, isFirstReply)
+    const markOk = await markDmSent(dmId, finalText, igMessageId, input.generationId, input.sendingStartedAt, igHttpStatus, igResponseBody, isFirstReply).catch(() => false)
     if (!markOk) {
       // IG sent but DB write failed — must not mark SENT
       await markDmStatusUnknown(dmId, igHttpStatus, igResponseBody)
